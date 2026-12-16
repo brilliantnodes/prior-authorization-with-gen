@@ -147,7 +147,9 @@ def result(r):
             payload = json.loads(payload["readable"])
         except Exception:
             payload = payload["readable"]
-    return {"status": r.get("status_name") or r.get("status"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {}}
+    return {"status": r.get("status_name") or r.get("status"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {},
+            "rounds": {k: r.get(k) for k in ("num_of_initial_validators", "rotation_count", "leader_only", "appealed",
+                                             "config_rotation_rounds", "last_round", "rotations_left", "initial_rotations") if k in r}}
 
 
 def deploy(role, code: str, cargs):
@@ -182,11 +184,36 @@ def send(role, addr, fn, fargs, value=0):
     return tx, result(wait(c, tx))
 
 
-def send_tx(role, addr, fn, fargs, value=0):
-    """v0.4 runner: the send alone. Returns the transaction hash; raises only if no transaction was taken."""
+class Taken(Exception):
+    """The node took the transaction (the account's nonce moved) but no transaction id came back. Never send again."""
+
+
+def _nonce(c, a):
+    return c.w3.eth.get_transaction_count(a.address, "pending")
+
+
+def send_tx(role, addr, fn, fargs, value=0, rotations=None):
+    """The send alone, at most once. Returns the transaction id. If the send raises, the account's pending nonce is
+    read again: if it moved, the node took the transaction and Taken is raised (the caller must never send again);
+    if it did not move, nothing was taken and the error is raised as it is. rotations: the most leader rotations
+    the network may use for this transaction (None = genlayer-py's default, 3 on studionet)."""
     c, a = ACCTS[role]
     fees = _backoff(lambda: _fees(c, a, addr, fn, fargs, value), "fee estimate")
-    return _backoff(lambda: c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=fees), fn)
+    n0 = _backoff(lambda: _nonce(c, a), "nonce")
+    kw = {} if rotations is None else {"consensus_max_rotations": rotations}
+    try:
+        return c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=fees, **kw)
+    except Exception as e:
+        for _ in range(6):
+            time.sleep(10)
+            try:
+                n1 = _nonce(c, a)
+                break
+            except Exception:
+                n1 = None
+        if n1 is None or n1 > n0:
+            raise Taken(f"nonce {n0} -> {n1}: {str(e)[:160]}")
+        raise
 
 
 def wait_result(role, tx, seconds=1800):

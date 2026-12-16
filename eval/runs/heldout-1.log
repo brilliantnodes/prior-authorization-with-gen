@@ -1,0 +1,66 @@
+2026-12-16 06:33:43 lung: deployed 0x5913d86c4130B3AfD031f31dE2a4F3d467cDEf09 (ACCEPTED)
+2026-12-16 06:33:58 bari: deployed 0xea62f93f8b80ACf5a57BEd36930fA44C132aD53e (ACCEPTED)
+2026-12-16 06:34:12 cpap: deployed 0xF68c73722d4648074ba60De6b170C24f96c7ffF5 (ACCEPTED)
+2026-12-16 06:34:48 heldout-bari-01 PA-000001: NOT_COVERED ['C2'] (expected NOT_COVERED ['C2']) 21 s
+2026-12-16 06:34:53 heldout-lung-01 PA-000001: COVERED [] (expected COVERED []) 20 s
+2026-12-16 06:35:18 heldout-cpap-01 PA-000001: COVERED [] (expected COVERED []) 24 s
+2026-12-16 06:35:32 heldout-bari-02 PA-000002: NOT_COVERED ['SERVICE'] (expected NOT_COVERED ['SERVICE']) 25 s
+2026-12-16 06:35:33 heldout-lung-02 PA-000002: COVERED [] (expected COVERED []) 21 s
+2026-12-16 06:35:58 heldout-cpap-02 PA-000002: COVERED [] (expected COVERED []) 20 s
+2026-12-16 06:36:22 heldout-bari-03 PA-000003: NOT_COVERED ['SERVICE'] (expected NOT_COVERED ['SERVICE']) 35 s
+2026-12-16 06:36:29 heldout-cpap-03 PA-000003: MISSING_INFO ['C2'] (expected MISSING_INFO ['C2']) 16 s
+2026-12-16 06:36:45 heldout-lung-03 PA-000003: MISSING_INFO ['C3'] (expected MISSING_INFO ['C3']) 57 s
+2026-12-16 06:36:53 heldout-bari-04 PA-000004: NOT_COVERED ['SERVICE'] (expected NOT_COVERED ['SERVICE']) 11 s
+2026-12-16 06:37:02 heldout-cpap-04 PA-000004: COVERED [] (expected COVERED []) 11 s
+2026-12-16 06:37:26 heldout-lung-04 PA-000004: NOT_COVERED ['C5', 'C6'] (expected NOT_COVERED ['C5', 'C6']) 20 s
+2026-12-16 06:37:28 heldout-bari-05 PA-000005: COVERED [] (expected COVERED []) 16 s
+2026-12-16 06:37:40 heldout-cpap-05 PA-000005: COVERED [] (expected COVERED []) 17 s
+2026-12-16 06:37:58 heldout-bari-06 PA-000006: COVERED [] (expected COVERED []) 11 s
+2026-12-16 06:38:15 heldout-cpap-06 PA-000006: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 20 s
+2026-12-16 06:38:32 heldout-lung-05 PA-000005: NOT_COVERED ['C4'] (expected NOT_COVERED ['C4']) 51 s
+2026-12-16 06:38:36 heldout-bari-07 PA-000007: COVERED [] (expected COVERED []) 20 s
+2026-12-16 06:38:58 heldout-cpap-07 PA-000007: COVERED [] (expected COVERED []) 20 s
+2026-12-16 06:39:11 heldout-lung-06 PA-000006: COVERED [] (expected COVERED []) 24 s
+2026-12-16 06:39:11 heldout-bari-08 PA-000008: COVERED [] (expected COVERED []) 21 s
+2026-12-16 06:40:04 heldout-bari-09 PA-000009: COVERED [] (expected COVERED []) 12 s
+2026-12-16 06:40:10 heldout-cpap-08 PA-000008: MISSING_INFO ['C2'] (expected MISSING_INFO ['C2']) 27 s
+2026-12-16 06:40:20 heldout-lung-07 PA-000007: COVERED [] (expected COVERED []) 33 s
+2026-12-16 06:40:33 heldout-bari-10 PA-000010: COVERED [] (expected COVERED []) 15 s
+2026-12-16 06:42:50 heldout-cpap-09 PA-000009: COVERED [] (expected COVERED []) 145 s
+2026-12-16 06:42:56 heldout-lung-08 PA-000008: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 141 s
+2026-12-16 06:43:24 heldout-bari-11 PA-000011: COVERED [] (expected COVERED []) 26 s
+2026-12-16 06:43:35 heldout-cpap-10 PA-000010: COVERED [] (expected COVERED []) 25 s
+2026-12-16 06:43:54 heldout-bari-12 PA-000012: COVERED [] (expected COVERED []) 12 s
+2026-12-16 06:44:25 heldout-bari-13 PA-000013: COVERED [] (expected COVERED []) 16 s
+2026-12-16 06:44:34 heldout-cpap-11 PA-000011: COVERED [] (expected COVERED []) 20 s
+2026-12-16 06:44:58 heldout-lung-09 PA-000009: COVERED [] (expected COVERED []) 33 s
+2026-12-16 06:45:00 heldout-cpap-12 PA-000012: MISSING_INFO ['C2'] (expected MISSING_INFO ['C2']) 12 s
+2026-12-16 06:45:00 heldout-bari-14 PA-000014: COVERED [] (expected COVERED []) 16 s
+2026-12-16 06:45:33 heldout-lung-10 PA-000010: NOT_COVERED ['C7'] (expected NOT_COVERED ['C7']) 20 s
+2026-12-16 06:45:40 heldout-bari-15 PA-000015: NOT_COVERED ['SERVICE'] (expected NOT_COVERED ['SERVICE']) 20 s
+2026-12-16 06:46:08 heldout-cpap-13 PA-000013: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 51 s
+2026-12-16 06:46:11 heldout-bari-16 PA-000016: COVERED [] (expected COVERED []) 16 s
+2026-12-16 06:46:24 heldout-lung-11 PA-000011: NOT_COVERED ['C5', 'C6'] (expected NOT_COVERED ['C5', 'C6']) 29 s
+2026-12-16 06:46:39 heldout-cpap-14 PA-000014: COVERED [] (expected COVERED []) 16 s
+2026-12-16 06:47:27 heldout-bari-17 PA-000017: COVERED [] (expected COVERED []) 11 s
+2026-12-16 06:47:42 heldout-lung-12 PA-000012: COVERED [] (expected COVERED []) 29 s
+2026-12-16 06:47:47 heldout-cpap-15 PA-000015: COVERED [] (expected COVERED []) 33 s
+2026-12-16 06:47:57 heldout-bari-18 PA-000018: COVERED [] (expected COVERED []) 16 s
+2026-12-16 06:48:12 heldout-lung-13 PA-000013: COVERED [] (expected COVERED []) 16 s
+2026-12-16 06:48:26 heldout-cpap-16 PA-000016: COVERED [] (expected COVERED []) 25 s
+2026-12-16 06:48:27 heldout-bari-19 PA-000019: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 12 s
+2026-12-16 06:48:47 heldout-lung-14 PA-000014: NOT_COVERED ['C3', 'C5', 'C6'] (expected NOT_COVERED ['C3', 'C5', 'C6']) 16 s
+2026-12-16 06:48:57 heldout-bari-20 PA-000020: NOT_COVERED ['C1'] (expected NOT_COVERED ['C1']) 12 s
+2026-12-16 06:49:36 heldout-lung-15 PA-000015: NOT_COVERED ['C5', 'C6'] (expected NOT_COVERED ['C5', 'C6']) 35 s
+2026-12-16 06:49:37 heldout-cpap-17 PA-000017: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 51 s
+2026-12-16 06:50:29 heldout-lung-16 PA-000016: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 34 s
+2026-12-16 06:50:33 heldout-cpap-18 PA-000018: MISSING_INFO ['C2'] (expected MISSING_INFO ['C2']) 42 s
+2026-12-16 06:50:46 heldout-cpap-18 baseline: no transaction taken (1/3) eth_getTransactionReceipt returned invalid JSON: Expecting value: line 1 column 1 (char 0). Response content: <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-
+2026-12-16 06:51:41 heldout-cpap-19 PA-000019: NOT_COVERED ['C4', 'C5'] (expected NOT_COVERED ['C4', 'C5']) 12 s
+2026-12-16 06:51:43 heldout-lung-17 PA-000017: COVERED [] (expected COVERED []) 59 s
+2026-12-16 06:52:26 heldout-cpap-20 PA-000020: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 25 s
+2026-12-16 06:52:37 heldout-lung-18 PA-000018: COVERED [] (expected COVERED []) 38 s
+2026-12-16 06:53:12 heldout-lung-19 PA-000019: NOT_COVERED ['C1'] (expected NOT_COVERED ['C1']) 16 s
+2026-12-16 06:54:05 heldout-lung-20 PA-000020: NOT_COVERED ['C3'] (expected NOT_COVERED ['C3']) 30 s
+2026-12-16 06:55:33 done

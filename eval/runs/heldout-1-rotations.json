@@ -1,0 +1,1082 @@
+{
+ "0x7399b98c1ea6abfac557ea7dce0e60781ae8dc1bd5b8b030adc56b6a8d3b1aa6": {
+  "case": "heldout-bari-01",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x5572ee78f809701f050b6a4483fb6627b063ec56656f2f32a72a1c5d04141870": {
+  "case": "heldout-lung-01",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x48bdca61b10cb7697d2a101a27fcb06b214c76f56f60e86972f1ef02bdce7eaa": {
+  "case": "heldout-bari-01",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x3221709578faa38803c9c8244144ae966fa5ccd8189602b20cb47b7e163816d1": {
+  "case": "heldout-lung-01",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x4c56133363e0cb238830f52b127e5505f84f0141c9793eb3463f4b871cbaf9b6": {
+  "case": "heldout-cpap-01",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x3ae0bb23e4b161b2c683d420537d679ad5e9a5dc8277e846740a4fa49b415cf0": {
+  "case": "heldout-cpap-01",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x6db0f9866b843b323d66fa58920309e9129ebade2e7af0ac1e3713a2fbbdee46": {
+  "case": "heldout-bari-02",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x7a39cc618c7bec62b59f9e1f01d7549751785e207c5f3aad0a4b471654a8a363": {
+  "case": "heldout-lung-02",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xb7623531f312dc4b727a257fe74bd9b27dbc8b17eaf29def8e7ac1e14624c99c": {
+  "case": "heldout-bari-02",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xed6e915f0f7b129f848ff957d8f7f26d667af57bc073001a6a78f4e049548066": {
+  "case": "heldout-lung-02",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xfe5a5416d5d993d9733ab1254809c1590d8e0033b7a979638f56e0c8b1b6af62": {
+  "case": "heldout-cpap-02",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xa8190d40aea394fa7bcf7b81c007895f2bd289569520ca6f09e118e3381a176c": {
+  "case": "heldout-cpap-02",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x005ffdabd6e1f8af7dc27b683ba82ed76418e18cb3e66419383a654b9bac675f": {
+  "case": "heldout-bari-03",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x2353a2950a3d51d53852f836e038756aed095da1cf6232eddf640e291e2c74c8": {
+  "case": "heldout-cpap-03",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xbf606285ec92b46819ba7f7ad7c0b91053a0f200471ee3db68f8161062d8f2ab": {
+  "case": "heldout-bari-03",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x6d0798c1fb92d97929bbbd2743259c39e5c17f7abc3317283984754894c0fea1": {
+  "case": "heldout-cpap-03",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x35229b128a73240076dd816a475831ea48f191f203e3cce9bd59994aa818da32": {
+  "case": "heldout-lung-03",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x784cec92a30d3a95443ed6809a4818589cb4e23be4bb24d61666d3a4639bcc65": {
+  "case": "heldout-bari-04",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xd17850c0e10acf4e0aa4b35547f6569a9b9f526fe91c00d508098183ffcad0f7": {
+  "case": "heldout-lung-03",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xda47994819c6dc760452aa01026277bf7a897dfaab3d3929963676c10e62b120": {
+  "case": "heldout-cpap-04",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xe4a612c53c5bb7519a64819d0532ab0feef6cea1ea392294c3e0edb8dff402d4": {
+  "case": "heldout-bari-04",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x77bdfbb2202c970e1269bb116e45ec09b4d205306e4acdd3cfed4916156804b1": {
+  "case": "heldout-cpap-04",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x1760994427bb7cc2b2110bbbddb7a57f4cba2a4c3e2e816d1e88af27ab1af2ab": {
+  "case": "heldout-lung-04",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x4830936594d40bfa1ba3c7f5f7684275990eda3e9786533f3397fe06ba1b2272": {
+  "case": "heldout-bari-05",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xb2b95e55a27bad21397912048db78c6188f35f9f4916e94d977d780fcad5bb38": {
+  "case": "heldout-lung-04",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x75b0b52420325c75150a6e97abfcad44a44594b0e607e2fdf1353ca7725bb7b1": {
+  "case": "heldout-bari-05",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xff20fe5490edf44c4a34e47c5563c4609d1160ca6537439dc3421957c9a4e399": {
+  "case": "heldout-cpap-05",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x6501cda8691b74039fe130f5b92e50029cc9233bb996b3b048324d4bddde5f41": {
+  "case": "heldout-cpap-05",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x2d5076287a9029ff21598abe965123f23575608801b0ec7755066ddb0b62fae8": {
+  "case": "heldout-bari-06",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x422f6e18a9924f939ba3241091cbd58287bdb758f29f106563c464a73e645c8d": {
+  "case": "heldout-bari-06",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x32ec41bb14ac068dc78ce84674aaf1dd78750f3a72c7b6a2b4565500ccfd8139": {
+  "case": "heldout-cpap-06",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x9c122b3ba1ad5c9bb44d38a60ed07168e580b135e1d95b999a48a0c7603263bb": {
+  "case": "heldout-cpap-06",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x77fc10ce3363ea836e634b87652ae3f00372b15fd1f26498175316644a520084": {
+  "case": "heldout-lung-05",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x011c3dc5ec28b4497bc2e826764c93917251d8c50f68bdfca6be9c069b7dce19": {
+  "case": "heldout-bari-07",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x7420576e12cb1411253d88b43075854a9c92d59d6e2dd9fdcbf7dc7f13c6fb83": {
+  "case": "heldout-lung-05",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xab15e563d84a93f872ac8087e0aecec1ddfca10304cafe2dc66b9d3e79fadb71": {
+  "case": "heldout-bari-07",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xd0520634efc7c98efbe7f5a80d51642e1ba59435f836d58bbb220a52e6a6caf4": {
+  "case": "heldout-cpap-07",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x8f6de52a2a51b1f937b20e089a33e215047da45beeefe2428471625a48c4dc9c": {
+  "case": "heldout-lung-06",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xc5a5b3491dceaaa7abaa2b55f374acaf3da9d85ae5e4787f8abab697582d5436": {
+  "case": "heldout-bari-08",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x779f45cc700406fda9c1fd34db9de3a8353352e63a855ab09bad83529d86e005": {
+  "case": "heldout-cpap-07",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xd549dde56a99c492fe01d1d0858df1858fb0406f3d3131169e82cbf2dd1c7189": {
+  "case": "heldout-lung-06",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xbd4efb3ec0df6221f1b9291e87e63cced68a5f6ab15c3bbc978c2205f78988cd": {
+  "case": "heldout-bari-08",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x58721e4bc56a6c9383baec903b5afeffe00fe7510bd7231276be3e924aea8034": {
+  "case": "heldout-bari-09",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xa9235803ae3edd6caf556ad4c4764ad8a4a16a158fef101f4f2f592627f36306": {
+  "case": "heldout-cpap-08",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xcab0ec9b4fa98af9bfaa8d1a5d932f288244e87de946839b2f6cf02bd53cab0c": {
+  "case": "heldout-bari-09",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x1db9814a9a63e8e8db6bc3a5ac802695c44442e70575a578cf5569176352626a": {
+  "case": "heldout-cpap-08",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x51f91f36f61219683a72ef753399283f1171a04fcd1c1b8fd4966fbec9963857": {
+  "case": "heldout-lung-07",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xd42962ba8f22a738c0330f5c75d64e075638e5715f1921d1dd8d33189ef29459": {
+  "case": "heldout-lung-07",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x7a62747f5bb3f52cd598af91e3d7e659ad6826dd97021cd4d30c973fb6ec1fb4": {
+  "case": "heldout-bari-10",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xf17a831c9b9e76520c6410a77228ea667de57dbb0a6fb1e1207872a8d672dafb": {
+  "case": "heldout-bari-10",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xfc24ad80e3a22120c53bef6d9d6fcd0848a5994f9c587abd2c21eb10f1341b8e": {
+  "case": "heldout-cpap-09",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xb4ca2e558e368818d7e59200f4c8b8c344cbada93bde86966df7493134dc5c57": {
+  "case": "heldout-lung-08",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xf1709c505b527e82ea1594a5907dbdde9f54aff25c4f01065a6f2eff1cb0b0f4": {
+  "case": "heldout-cpap-09",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xb46858c700f9a097b1a5f70b69a65c0c0635d0f4d3c68ce72a07cf99e4ca4eea": {
+  "case": "heldout-bari-11",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x13d2a9a1ad234dcd68320efcd04867754bd999e389317ca2d4b00c76c39b9a4a": {
+  "case": "heldout-cpap-10",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x06d2d36230311922aa32fc3f743e25c9e429e23aade8feb7aec375cb7d98907e": {
+  "case": "heldout-bari-11",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x0c6ad170e32b5f2d05c2ce9d36b1cd0b281e922e75fd405d38ad35c097309d6b": {
+  "case": "heldout-cpap-10",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x09dcd15dc4cd5ceae9fbf93a1e0774750266ab10a8768cf58f48e2e716501396": {
+  "case": "heldout-bari-12",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x331d6997d51d00e33b012aaee6c2b0b2d43d762833acfc5188aa4bc6e8e5d7fb": {
+  "case": "heldout-bari-12",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x1af027cc9b4523d949856333902b3f6000679f0f709c68e4d4742f656b0b15a2": {
+  "case": "heldout-lung-08",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xa2b26b0dd0029f777528a488db184a8aeb694ccc0f2096868331babc00f161fb": {
+  "case": "heldout-bari-13",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xa5a87b52efaa8e243e1a95ab959c81d69718f13b3da0b665796cc46a82d9f3e6": {
+  "case": "heldout-cpap-11",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xd2978ef1ab228b186d59005e28e4b8707ca042b4914452c3d66f26f46c0acd3d": {
+  "case": "heldout-bari-13",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x7506f1a2533630ee4a43e065401618134146060c47b092c71cfa575312ea396b": {
+  "case": "heldout-cpap-11",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x290c324112b23f6216d2b33aa74709b457c766f0b06ce583a5df147eb2b369d8": {
+  "case": "heldout-lung-09",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x08f0694e464d39c4d99263d722c5c14344e700bb15d4288a2f1f5dac1057b557": {
+  "case": "heldout-cpap-12",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x0f0ed40629524a8b8adbba87c891f4640c57a55c0c06a068cd4a1608266b7dee": {
+  "case": "heldout-bari-14",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x87239016fc48bf6a1bfa9d4920ba4f803d54669618ece325cb79e8a98827e16e": {
+  "case": "heldout-lung-09",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x4288561023f94a7874bfcc10528af5239d8ea1644841aa4d5c1cb6e06a0d7a8a": {
+  "case": "heldout-cpap-12",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xc2627c4730ddda4d050f60d824aa7755b6dbbd1bafd018fcf611d0c138f55105": {
+  "case": "heldout-bari-14",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x580a815e5ce6c5d2e11c409dc8a3029b5aaf6d144a9220f12e736007460da369": {
+  "case": "heldout-lung-10",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x492f34ecaf001d994dfeddea2ba9eb5f71abcf7bd5054d2734abb6085f9de4ee": {
+  "case": "heldout-bari-15",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x958831c2d0165c91d83baf7c29bee2d116e36104340bf8230a37125ba4462152": {
+  "case": "heldout-lung-10",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x43cbbf485c3510d59abfc7a3333ec5b7866fe35c1643b346d1e48b27f09b24ff": {
+  "case": "heldout-bari-15",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x16c6cf518bec5d7b86df8c21ed79289231ae449bd7f8c0ab50a66d71ab332223": {
+  "case": "heldout-cpap-13",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x0033835292dd2c5e6e9853ce8104e95a3f230a4f6524bd9bd7a335b50e2c7f92": {
+  "case": "heldout-bari-16",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xf3617f3f1e3688e3309b40be416a3a6493515478f52d997d355d4bea4932921a": {
+  "case": "heldout-cpap-13",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x53be642242bcd8ed0cee09111edd390a57a9a1cbc1268f3e88fb4edbcd668c83": {
+  "case": "heldout-lung-11",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x62484b5570f2d1e36c2f5e05621e39fa545f0cdeed0f69cf8fd47e307eac7b79": {
+  "case": "heldout-lung-11",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x15dcdfd0e3cee8e0a27f7f5c97fc1f991abc1c58727e71a065cbe8f94d84c7a4": {
+  "case": "heldout-cpap-14",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x8e57bf07b10d8e50295a8ae3831d482a1e2e1feb8c3a4f8b88e00afeb336d231": {
+  "case": "heldout-cpap-14",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x99078a152b0f25d74012b6b48960c6bd69d192ec15213e87fc2d1d2c2b50f8f2": {
+  "case": "heldout-bari-16",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x8a7b077521c852e44e3afb0297d9c7c0ef52cabad20a09d22ac460d880bc443a": {
+  "case": "heldout-bari-17",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x51bd6d830c1f2f3363b9b91da087f40b012a6be160d91756ff2d23f8e5d63eb2": {
+  "case": "heldout-bari-17",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xc2ac2ecfe7d15b476e322f0bab49dc4d88a8faea5023bf158eed08740b4513af": {
+  "case": "heldout-lung-12",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xe4621b990a79cd46f171f17bb85f3d75f6740071d4f2a9cb1159f3889bf62e62": {
+  "case": "heldout-cpap-15",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x21f9a5e994cf94dd474db06343277b8401ede0edb286a0b2aba8ae098decce7d": {
+  "case": "heldout-lung-12",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x35f7fbdbb877e34db55754428956def90c2e3e395e4a184c8f3c08f7a189c01b": {
+  "case": "heldout-cpap-15",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x0e27035faf66009e6ad7ec33535141a7fffedf43b49821914d0b6e7ceadf9542": {
+  "case": "heldout-bari-18",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xd51add0e24897b4466aa70685310d4d9d3dfdaf9522a07f0af4e8dcaab027679": {
+  "case": "heldout-bari-18",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x75a3fe84458b2e0c299acd953aa140f32831e80cc4284ac612d82883684917f0": {
+  "case": "heldout-lung-13",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x50d5794bccd37b24ec91627ef8d2d0496e923c7b9871d2d97f7f4001c791bf85": {
+  "case": "heldout-lung-13",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xb46052f7aa6bcbf73b40b4b7156cc4ebd868edfe7ae1879f5c604e01ce9ed4b4": {
+  "case": "heldout-cpap-16",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x94f4c28246f786d9fadbd0c9afbe91d4b04c88b17985721d86791877271430bf": {
+  "case": "heldout-bari-19",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xba1ab615756b402c92220f7b0e21b72e19605cad53ec4f3ad2cef7803232de61": {
+  "case": "heldout-cpap-16",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xcbd867b5cfe9f2057a4781f4c2c295d0e4eade1098e3b5f9ed5267922bc9bd62": {
+  "case": "heldout-bari-19",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x3aaaa37fa904a6afb41ae50ca6eff1e7411569d31f900d44bcdaac59353164a3": {
+  "case": "heldout-lung-14",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x6790ebbe118637c6d54c8ba3141b0e3efea72f67a2c4b020ca0ca16db7ac30a7": {
+  "case": "heldout-lung-14",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xd1c5fd321c16fc8469f465178da7c3f39e98a507882dd6f885638df77f7fe0fe": {
+  "case": "heldout-bari-20",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x89296ae3a9502eee8c5b199413eddf7e81906178b15db1f2246613d821a9b61c": {
+  "case": "heldout-bari-20",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x9a84cfd59d0eec8bc5ffae7862b9a8705a96e45c97aa88065bf621a1ce414832": {
+  "case": "heldout-lung-15",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xcaa2124dd69d81a1f16db32d69b81f2c290228a03d730175e193b66f4b710a11": {
+  "case": "heldout-cpap-17",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x22e647d5d9311782e75e64d0e18d4101cf1fd42cada127ab8fb2abae622060a9": {
+  "case": "heldout-cpap-17",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xb3d5c95189b3d50699b7ad4fc77f1aaa80582b8aeafa4349b338a7e953f330df": {
+  "case": "heldout-lung-15",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x1a4465c0b2e57420a2dcb9f62b7bf8bd7d9105541270cc9533bd900e4d91b888": {
+  "case": "heldout-lung-16",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x99508105ffa82202ba47cc544bf8db827516eccef5c452be7124336626add56d": {
+  "case": "heldout-cpap-18",
+  "what": "review",
+  "rotation_count": 1,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x5e7b54e3b5e2f3af65a68911938d0a6573710003d73db7c58bfbfb7bcfea8a2c": {
+  "case": "heldout-lung-16",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x4072cf11aaf43b92d7db9dde5bc5b14f9e237995642a4746604d5b30243d023c": {
+  "case": "heldout-cpap-18",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x1d3aca02a0e11104c64cf5de56734ec6c9313ab8e1510d914c03be5631f38dbe": {
+  "case": "heldout-cpap-19",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x21383d3976ca7ae1a0f09e28c3b72242fd960272afec29789a46a328e4bcd134": {
+  "case": "heldout-lung-17",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x28bc4a312c728db2db28432c21eae19d79e15368c8c45f60c8e5b1c6a2213a47": {
+  "case": "heldout-lung-17",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xa8fc19cefe1499b8a2c61c5a30cb63446f77af5f203af76d3d9946e21ee18aa5": {
+  "case": "heldout-cpap-19",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x7484accac1cf0716b1aa079ced48ca73c6bc99fd4b91d1333b7c6e311e91ba08": {
+  "case": "heldout-cpap-20",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xa160251f0cfd3d45cb3b30deee9fd807b6a75513d56126ce0c34e6890b608025": {
+  "case": "heldout-cpap-20",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x09858f5cc5bff5d0feee3c0b9c93821d8765479d8786c0c175b2dc2274dc31d9": {
+  "case": "heldout-lung-18",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xbcf8056ce0d957c4a31b7da2ab542d664169362f7bd0ff79f6373cdf42ce82b4": {
+  "case": "heldout-lung-18",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x306c5c8ccf4db30ba627b64a8a45d34cb6224dd2a98f3d33df68348437a1af8e": {
+  "case": "heldout-lung-19",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x80286bde83e3f6bc8382738a7a8c206c176b06e35ff9659d91921eaaf1892b6e": {
+  "case": "heldout-lung-19",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0x3fd101119280172f57587fccd5c8a196efd25376ae6d796fb8b8e2dab0ef4da3": {
+  "case": "heldout-lung-20",
+  "what": "review",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ },
+ "0xc6f67cc3511d3b5497223ce73045c5715925e77e5c6ca690030f91e755e24ded": {
+  "case": "heldout-lung-20",
+  "what": "baseline",
+  "rotation_count": 0,
+  "config_rotation_rounds": 3,
+  "num_of_rounds": "0",
+  "appealed": false,
+  "status": "FINALIZED"
+ }
+}

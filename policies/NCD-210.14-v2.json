@@ -1,0 +1,170 @@
+{
+ "id": "NCD-210.14-v2",
+ "title": "Medicare NCD 210.14: Lung Cancer Screening with Low Dose Computed Tomography (LDCT), eligibility (B)",
+ "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=364",
+ "text": "B. Nationally Covered Indications\n\nEffective for claims with dates of service on or after February 10, 2022, CMS has determined that the evidence is sufficient to cover, under Medicare Part B, a lung cancer screening counseling and shared decision-making visit, and for appropriate beneficiaries, annual screening for lung cancer with LDCT, as an additional preventive service benefit under the Medicare program, only if all of the following eligibility criteria are met.\n\nBeneficiary Eligibility Criteria\n\nBeneficiaries must meet all of the following eligibility criteria:\n\nAge 50 - 77 years;\nAsymptomatic (no signs or symptoms of lung cancer);\nTobacco smoking history of at least 20 pack-years (one pack-year = smoking one pack per day for one year; 1 pack =20 cigarettes);\nCurrent smoker or one who has quit smoking within the last 15 years; and,\nReceive an order for lung cancer screening with LDCT.\n\nCounseling and Shared Decision-Making Visit\n\nBefore the beneficiary's first lung cancer LDCT screening, the beneficiary must receive a counseling and shared decision-making visit that meets all of the following criteria, and is appropriately documented in the beneficiary's medical records:\n\nDetermination of beneficiary eligibility;\nShared decision-making, including the use of one or more decision aids;\nCounseling on the importance of adherence to annual lung cancer LDCT screening, impact of comorbidities and ability or willingness to undergo diagnosis and treatment; and,\nCounseling on the importance of maintaining cigarette smoking abstinence if former smoker; or the importance of smoking cessation if current smoker and, if appropriate, furnishing of information about tobacco cessation interventions.\n",
+ "services": [
+  "LDCT_LUNG_SCREENING"
+ ],
+ "service_names": {
+  "LDCT_LUNG_SCREENING": "lung cancer screening with low dose computed tomography (LDCT)"
+ },
+ "criteria": [
+  {
+   "id": "C1",
+   "kind": "NUMBER",
+   "ask": "The patient's age at the visit is at least 50.",
+   "policy_quote": "Age 50 - 77 years",
+   "measure": "age",
+   "op": ">=",
+   "threshold": 50,
+   "unit": "years",
+   "before": [
+    "age",
+    "aged"
+   ],
+   "after": [
+    "year-old",
+    "year old",
+    "years old",
+    "years of age",
+    "yo",
+    "y/o",
+    "yr old",
+    "yr-old"
+   ],
+   "valid": [
+    0,
+    120
+   ]
+  },
+  {
+   "id": "C2",
+   "kind": "NUMBER",
+   "ask": "The patient's age at the visit is at most 77.",
+   "policy_quote": "Age 50 - 77 years",
+   "measure": "age",
+   "op": "<=",
+   "threshold": 77,
+   "unit": "years",
+   "before": [
+    "age",
+    "aged"
+   ],
+   "after": [
+    "year-old",
+    "year old",
+    "years old",
+    "years of age",
+    "yo",
+    "y/o",
+    "yr old",
+    "yr-old"
+   ],
+   "valid": [
+    0,
+    120
+   ]
+  },
+  {
+   "id": "C3",
+   "kind": "FACT",
+   "ask": "The patient has no signs or symptoms of lung cancer (for example no unexplained cough, coughing blood, weight loss or chest pain).",
+   "policy_quote": "Asymptomatic (no signs or symptoms of lung cancer)"
+  },
+  {
+   "id": "C4",
+   "kind": "NUMBER",
+   "ask": "The patient's tobacco smoking history in pack-years (packs per day times years smoked; 20 cigarettes = 1 pack).",
+   "policy_quote": "Tobacco smoking history of at least 20 pack-years",
+   "measure": "smoking history",
+   "op": ">=",
+   "threshold": 20,
+   "unit": "pack-years",
+   "derive": "pack_years",
+   "before": [
+    "pack-years",
+    "pack-year",
+    "pack years",
+    "pack year",
+    "pack-year history of"
+   ],
+   "after": [
+    "pack-year",
+    "pack-years",
+    "pack year",
+    "pack years",
+    "pack-yr",
+    "pk-yr",
+    "py"
+   ],
+   "valid": [
+    0,
+    300
+   ]
+  },
+  {
+   "id": "C5",
+   "kind": "FACT",
+   "ask": "The patient currently smokes.",
+   "policy_quote": "Current smoker"
+  },
+  {
+   "id": "C6",
+   "kind": "NUMBER",
+   "ask": "For a former smoker: years since the patient quit smoking.",
+   "policy_quote": "one who has quit smoking within the last 15 years",
+   "measure": "years since quitting",
+   "op": "<=",
+   "threshold": 15,
+   "unit": "years",
+   "derive": "years_since",
+   "before": [
+    "quit",
+    "quitting",
+    "stopped",
+    "stopped smoking",
+    "ceased",
+    "gave up",
+    "ex-smoker",
+    "former smoker",
+    "smoke-free",
+    "smoke free",
+    "abstinent"
+   ],
+   "after": [],
+   "valid": [
+    0,
+    100
+   ]
+  },
+  {
+   "id": "C7",
+   "kind": "FACT",
+   "ask": "The treating practitioner has ordered lung cancer screening with LDCT (an order given, not only discussed).",
+   "policy_quote": "Receive an order for lung cancer screening with LDCT"
+  },
+  {
+   "id": "C8",
+   "kind": "FACT",
+   "ask": "If this is the patient's first LDCT screening, the note documents a counseling and shared decision-making visit: eligibility determined, shared decision-making with one or more decision aids, counseling on yearly adherence and on comorbidities and willingness to be treated, and counseling on stopping or staying off smoking. MET also if the note shows this is not the first screening.",
+   "policy_quote": "the beneficiary must receive a counseling and shared decision-making visit"
+  }
+ ],
+ "logic": {
+  "all": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   {
+    "any": [
+     "C5",
+     "C6"
+    ]
+   },
+   "C7",
+   "C8"
+  ]
+ }
+}

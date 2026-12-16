@@ -99,7 +99,7 @@ const STEPS = [
   ["ACCEPTED", "Accepted", "A majority agreed; the new state is recorded."], ["FINALIZED", "Finalized", "The appeal window has passed."],
 ];
 const ORDER = STEPS.map((s) => s[0]);
-const BAD = { UNDETERMINED: "No majority: the validators did not agree on the verdict and its reasons, so nothing is recorded. There is no second try: after the 15-minute window, escalate the case to the human reviewer.", CANCELED: "The transaction was cancelled. Nothing changed.", LEADER_TIMEOUT: "The leader did not answer in time.", VALIDATORS_TIMEOUT: "The validators did not answer in time." };
+const BAD = { UNDETERMINED: "No majority: the validators did not agree on the verdict and its reasons, so nothing is recorded. This page does not send the review again (one leader, no rotations): after the 15-minute window, escalate the case to the human reviewer.", CANCELED: "The transaction was cancelled. Nothing changed.", LEADER_TIMEOUT: "The leader did not answer in time.", VALIDATORS_TIMEOUT: "The validators did not answer in time." };
 const statusOf = (tx) => String(tx?.statusName ?? tx?.status_name ?? "").toUpperCase();
 function drawSteps(cur, failed) {
   const ol = $("steps"); ol.replaceChildren(); const at = ORDER.indexOf(cur);
@@ -139,7 +139,7 @@ async function send(functionName, args, value, what) {
   $("life").scrollIntoView({ behavior: "smooth", block: "nearest" });
   let hash, err, fees;
   try { fees = await studioFees(functionName); } catch (e) { drawSteps("SENT", true); $("life-note").textContent = short(e); busy = false; return null; }
-  try { hash = await me.client.writeContract({ address: ADDRESS, functionName, args, value: value || 0n, fees }); } catch (e) { err = e; }
+  try { hash = await me.client.writeContract({ address: ADDRESS, functionName, args, value: value || 0n, fees, ...(functionName === "review" ? { consensusMaxRotations: 0 } : {}) }); } catch (e) { err = e; }
   if (err) { drawSteps("SENT", true); $("life-note").textContent = `The network did not confirm the send (${short(err)}). It may or may not have gone out, so this page does not resend it: press Refresh in a minute and look before trying again.`; busy = false; return null; }
   $("life-hash").append(el("span", null, "Transaction "), el("code", null, hash), el("span", null, " · "), link(`${EXPLORER}/tx/${hash}`, "view on the explorer"));
   drawSteps("SENT", false);
@@ -167,7 +167,17 @@ async function send(functionName, args, value, what) {
 }
 
 // ---------------------------------------------------------------- plan
-const SHORT = { "NCD-210.14-v1": "lung", "NCD-240.4-v1": "cpap", "NCD-100.1-v1": "bari" };
+const SHORT = { "NCD-210.14-v2": "lung", "NCD-240.4-v2": "cpap", "NCD-100.1-v2": "bari" };
+const today = () => new Date().toISOString().slice(0, 10);
+// this page sends one review per case; a review the validators do not accept is not sent again from here
+const sentReview = () => { try { return JSON.parse(store.get("pa.reviewed") || "[]"); } catch { return []; } };
+const markReview = (id) => store.set("pa.reviewed", JSON.stringify([id, ...sentReview()].slice(0, 50)));
+function reviewOnce(id, round = 1) {
+  const key = `${id}/${round}`;
+  if (sentReview().includes(key)) { $("life-note").textContent = `A review of ${id} was already sent from this page. If it was not accepted, escalate the case after the 15 minutes.`; return null; }
+  markReview(key); $("btn-review").disabled = true;
+  return send("review", [id], 0n, `Validators review ${id}`);
+}
 const planId = () => (me ? `try-${me.address.slice(2, 10).toLowerCase()}` : "");
 for (const [id, p] of Object.entries(DATA.policies)) { const o = el("option", null, p.title); o.value = id; $("policy").append(o); }
 function policyChanged() {
@@ -186,7 +196,7 @@ function policyChanged() {
 }
 function sampleChanged() {
   const x = DATA.samples.find((s) => s.id === $("sample").value); if (!x) return;
-  $("note").value = x.note; $("vdate").value = x.visit_date; $("service").value = x.service;
+  $("note").value = x.note; $("vdate").value = today(); $("service").value = x.service;
 }
 $("policy").addEventListener("change", policyChanged);
 $("sample").addEventListener("change", sampleChanged);
@@ -223,7 +233,7 @@ $("btn-open").addEventListener("click", async () => {
   const a = await send("open_case", [planId(), $("policy").value, AMOUNT.toString(), JSON.stringify(raw)], 0n, "Open the case (1 test GEN held from the pool)");
   if (a && a.case_id) { const m = myCases(); m.unshift(a.case_id); store.set("pa.cases", JSON.stringify(m.slice(0, 30))); current = a.case_id; $("btn-review").disabled = false; $("btn-base").disabled = false; refreshAll(); }
 });
-$("btn-review").addEventListener("click", () => current && send("review", [current], 0n, `Validators review ${current}`));
+$("btn-review").addEventListener("click", () => current && reviewOnce(current));
 $("btn-base").addEventListener("click", () => current && send("baseline_review", [current], 0n, `One model (baseline) on ${current}`));
 $("btn-refresh").addEventListener("click", () => refreshAll());
 
@@ -250,7 +260,7 @@ function renderCase(c) {
   const row = el("div", "row");
   const btn = (label, cls, fn) => { const b = el("button", cls, label); b.type = "button"; b.addEventListener("click", fn); row.append(b); };
   if (c.state === "OPEN") {
-    btn("Ask the validators", "go", () => { current = c.case_id; send("review", [c.case_id], 0n, `Validators review ${c.case_id}`); });
+    if (!sentReview().includes(`${c.case_id}/${c.round}`)) btn("Ask the validators", "go", () => { current = c.case_id; reviewOnce(c.case_id, c.round); });
     btn("Escalate (after 15 min)", "secondary", () => send("escalate", [c.case_id], 0n, `Escalate ${c.case_id} to the human reviewer`));
   }
   if (!c.baseline) btn("Baseline", "secondary", () => send("baseline_review", [c.case_id], 0n, `One model (baseline) on ${c.case_id}`));

@@ -22,7 +22,7 @@ def policy_raw(name):
     return json.loads((ROOT / "policies" / f"{name}.json").read_text())
 
 
-LUNG_ID, CPAP_ID, BARI_ID = "NCD-210.14-v1", "NCD-240.4-v1", "NCD-100.1-v1"
+LUNG_ID, CPAP_ID, BARI_ID = "NCD-210.14-v2", "NCD-240.4-v2", "NCD-100.1-v2"
 LUNG = C.normalise_policy(policy_raw(LUNG_ID))
 CPAP = C.normalise_policy(policy_raw(CPAP_ID))
 BARI = C.normalise_policy(policy_raw(BARI_ID))

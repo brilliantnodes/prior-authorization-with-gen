@@ -19,8 +19,10 @@ What this contract does.
     the insurer's denial (the criteria it says were not met). The amount is held from the plan's pool.
   * review(case): each validator's Artificial Intelligence Agent reads the note against each criterion and returns a
     status with the exact words of the note it rests on. Code then checks every quote is in the note, reads every
-    number and the sign or operator written before it from the NOTE's own text (so "AHI <5" can never become
-    "AHI 5"), recomputes any arithmetic (pack-years), and computes the verdict from the policy's logic:
+    number and the sign or bound written with it from the NOTE's own text (so "AHI <5" can never become "AHI 5"),
+    reads a number only when it is written plainly next to its measure's name or unit (anything else is unknown,
+    never a payment), recomputes two fixed formulas (pack-years, years since quitting), and computes the verdict from
+    the policy's logic:
       COVERED       every criterion the logic needs is shown by the note;
       NOT_COVERED   the logic fails on criteria the note shows are not met;
       MISSING_INFO  the outcome turns on criteria the note does not show (or shows two different ways);
@@ -28,8 +30,10 @@ What this contract does.
     A validator votes for the leader's result only if its own reading reaches the same verdict for the same reasons
     (the criteria that decide it). Money moves on the verdict: COVERED credits the provider, NOT_COVERED releases the
     hold back to the plan, MISSING_INFO lets the provider add one addendum for a second and last review.
-  * There is no retry. A review must be sent within REVIEW_WINDOW_MINUTES of the case (or addendum); a split network
-    leaves the case open and, after the window, anyone may escalate it to the plan's named human reviewer. A second
+  * Only the provider or the plan asks for a review, within REVIEW_WINDOW_MINUTES of the case (or addendum). A review
+    that is not accepted writes nothing, so the contract can only bound re-sends by the window; our runner and try page
+    send one review with no leader rotations. A split network leaves the case open and, after the window, anyone may
+    escalate it to the plan's named human reviewer. A second
     MISSING_INFO and every CANNOT_JUDGE also go to the human. A denial that cites a rule not in the written policy is
     flagged.
   * baseline_review(case): one model, asked the plain question with the full policy text, no quote or number checks
@@ -47,7 +51,7 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.2 (16 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.3 (16 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
@@ -55,7 +59,9 @@ OPS = (">=", ">", "<=", "<", "==")
 KINDS = ("FACT", "NUMBER")
 # why code set a criterion to unknown although the model answered (or "" when the model's answer stands)
 ITEM_CODES = ("", "M_NOT_DOCUMENTED", "M_CONFLICTING", "Q_SHORT", "Q_LONG", "Q_NOT_IN_NOTE", "Q_EDGE", "V_NOT_IN_QUOTE",
-              "V_AMBIGUOUS", "V_BAD", "F_BAD", "F_NOT_ALLOWED", "F_NUMBER_NOT_IN_QUOTE", "N_BETWEEN")
+              "V_AMBIGUOUS", "V_BAD", "F_BAD", "F_NOT_ALLOWED", "F_NUMBER_NOT_IN_QUOTE", "N_BETWEEN",
+              "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "Q_UNVERIFIED")
+DERIVE_KINDS = (False, "pack_years", "years_since")
 CASE_STATES = ("OPEN", "AWAITING_INFO", "PAID", "RELEASED", "NEEDS_HUMAN", "CLOSED_NO_INFO", "HUMAN_COVERED", "HUMAN_NOT_COVERED")
 MIN_QUOTE, MAX_QUOTE = 4, 600
 MAX_NOTE = 6000
@@ -65,6 +71,7 @@ MAX_CRITERIA = 12
 REVIEW_WINDOW_MINUTES = 15
 ADDENDUM_WINDOW_MINUTES = 60 * 24 * 7
 MAX_CASES = 5000
+VISIT_MAX_AGE_MINUTES = 365 * 24 * 60
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,40}$")
 CRIT_RE = re.compile(r"^C[0-9]{1,2}[a-z]?$")
 DATE_RE = re.compile(r"^(19|20)[0-9]{2}-[01][0-9]-[0-3][0-9]$")
@@ -90,7 +97,43 @@ BOUND_WORDS = (
     ("almost", "~"), ("circa", "~"), ("ca.", "~"),
 )
 SYMBOL_OPS = (">=", "<=", "=>", "=<", "=", ">", "<", "~", "+/-")
-NUM_RE = re.compile(r"\d+(?:\.\d+)?|\.\d+")
+NUM_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?|\.[0-9]+")
+
+
+BAD_CATEGORIES = ("Cf", "Cc", "Mn", "Me", "Zl", "Zp", "Co", "Cn", "Cs")
+FENCES = ("<note", "</note", "<policy", "</policy", "<criteria", "</criteria")
+
+
+def unsafe_text(s: str) -> str:
+    """Why a note, addendum or policy text is refused, or "". What a person sees must be what code reads: no invisible
+    or control characters, no combining marks, only ASCII digits, nothing that normalises into a digit, no prompt fences."""
+    for k, ch in enumerate(s):
+        if ch in "\n\r\t" or (ch in "\u00b2\u00b3" and k > 0 and s[k - 1].isalpha()):   # m² is a unit, 1⁵ is not
+            continue
+        cat = unicodedata.category(ch)
+        if cat in BAD_CATEGORIES:
+            return "invisible, control or combining character U+%04X" % ord(ch)
+        if ord(ch) > 127 and (cat == "Nd" or re.search(r"[0-9]", unicodedata.normalize("NFKC", ch))):
+            return "a digit that is not 0-9 (U+%04X)" % ord(ch)
+    low = s.lower()
+    for f in FENCES:
+        if f in low:
+            return "the text may not contain " + f
+    return ""
+
+
+def date_minute(d: str):
+    """'YYYY-MM-DD' to minutes since the epoch at 00:00 UTC, or None if it is not a real date."""
+    if not isinstance(d, str) or not DATE_RE.match(d):
+        return None
+    y, m, day = int(d[0:4]), int(d[5:7]), int(d[8:10])
+    if not 1 <= m <= 12:
+        return None
+    leap = y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+    dim = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+    if not 1 <= day <= dim:
+        return None
+    return tx_minute(d + "T00:00")
 
 
 def sha(s: str) -> str:
@@ -166,7 +209,9 @@ def _fmt(x: float) -> str:
 
 
 def _bound_before(text: str, start: int):
-    """The bound written just before position start in the folded note: (op, first char of the bound) or ("", start)."""
+    """The bound written just before position start in the folded note: (op, first char of the bound), ("", start)
+    when there is none, or (None, start) when what is written there is not read with certainty ("</= 15", "!= 40",
+    "5~20", an unknown symbol)."""
     k = start
     while k > 0 and text[k - 1] == " ":
         k -= 1
@@ -175,12 +220,19 @@ def _bound_before(text: str, start: int):
         if head.endswith(sym):
             j = k - len(sym)
             op = {"=>": ">=", "=<": "<=", "=": "=="}.get(sym, sym)
-            if sym == "=" and j > 0 and text[j - 1] in "<>!":
-                continue
+            p = j
+            while p > 0 and text[p - 1] == " ":
+                p -= 1
+            prev = text[p - 1] if p > 0 else " "
+            if prev in "<>=!/~+" or (sym == "~" and prev.isdigit()) or text[max(0, p - 2):p] == "or":
+                return None, start
             return op, j
     for words, op in sorted(BOUND_WORDS, key=lambda w: -len(w[0])):
         if head.endswith(words) and (len(head) == len(words) or not _word(head[-len(words) - 1])):
             return op, k - len(words)
+    prev = head[-1] if head else " "
+    if not (prev.isalnum() or prev in " ()[]:,.'\"/-"):
+        return None, start
     return "", start
 
 
@@ -193,32 +245,52 @@ def _minus_before(text: str, start: int) -> bool:
     return not (prev.isalnum() or prev in ".)")
 
 
+# words after a number that make it a bound or leave it open ("15 or less", "10 or more years", "high 30s")
+SUFFIX_BAD = re.compile(r"\bor (?:more|less|greater|higher|lower|above|below|under|over|fewer|older|younger|later|"
+                        r"earlier|so|longer|shorter|fewer|equal)\b|\band (?:above|over|up|below|under|older|younger|"
+                        r"higher|lower|more|less|greater)\b|\bplus\b|\bat (?:least|most)\b|\bor ?[<>=]|\bto [0-9]")
+SUFFIX_NOW_BAD = re.compile(r"^(?: ?\+(?!/-)|s\b|'s\b| ?\?|\.\.|,[0-9]{1,2}(?![0-9])| ?~)")
+
+
 def number_at(text: str, start: int, end: int):
     """The value written at text[start:end] (a number token in the folded note) as an interval
     (lo, lo_closed, hi, hi_closed), reading the sign, a bound, approximation and a range from the note itself.
-    Returns None when the note writes it in a way code does not read with certainty."""
+    Returns None when the note writes it in a way code does not read with certainty: code fails closed."""
     v = _num(text[start:end])
     if _minus_before(text, start):
         v, start = -v, start - 1
+    if SUFFIX_NOW_BAD.match(text[end:end + 4]):
+        return None
+    tail = re.split(r"\. |; |, ", text[end:end + 32])[0]
+    if SUFFIX_BAD.search(tail):
+        return None
     # a range written "a-b", "a - b" or "a to b": the token is one end of it. A number joined on both sides (a date such
     # as 2026-11-30) is not read.
     after = text[end:end + 12]
-    ma = re.match(r"^ ?(-|to) ?(\d+(?:\.\d+)?)", after)
-    mb = re.search(r"(\d+(?:\.\d+)?) ?(-|to) ?$", text[max(0, start - 14):start])
+    ma = re.match(r"^ ?(-|to) ?([0-9]+(?:\.[0-9]+)?)", after)
+    w0 = max(0, start - 14)
+    mb = re.search(r"([0-9]+(?:\.[0-9]+)?) ?(-|to) ?$", text[w0:start])
     if ma and mb:
         return None
     if ma:
+        if re.match(r"^-[0-9]", text[end + ma.end():end + ma.end() + 2]):
+            return None
         hi = _num(ma.group(2))
+        op, _ = _bound_before(text, start)
+        if op is None or op not in ("", "=="):
+            return None
         return None if hi < v else (v, True, hi, True)
     if mb:
+        if re.search(r"[0-9]-$", text[:w0 + mb.start()]):
+            return None
         lo = _num(mb.group(1))
         return None if lo > v else (lo, True, v, True)
     if text[end:end + 3].startswith("+/-") or text[end:end + 4].startswith(" +/-"):
         return None
     op, _ = _bound_before(text, start)
-    if op == "":
-        return (v, True, v, True)
-    if op == "==":
+    if op is None:
+        return None
+    if op == "" or op == "==":
         return (v, True, v, True)
     if op == ">=":
         return (v, True, INF, False)
@@ -238,11 +310,11 @@ def holds(interval, op: str, t: float):
     """True if every value in the interval meets 'x op t', False if none does, None if some do and some don't."""
     lo, lc, hi, hc = interval
     if op == ">=":
-        every, some = lo > t or (lo == t and lc), hi > t or (hi == t and hc)
+        every, some = lo >= t, hi > t or (hi == t and hc)
     elif op == ">":
         every, some = lo > t or (lo == t and not lc), hi > t
     elif op == "<=":
-        every, some = hi < t or (hi == t and hc), lo < t or (lo == t and lc)
+        every, some = hi <= t, lo < t or (lo == t and lc)
     elif op == "<":
         every, some = hi < t or (hi == t and not hc), lo < t
     else:
@@ -263,14 +335,58 @@ def tokens_in(text: str, start: int, end: int) -> list:
         if e < len(text) and text[e].isdigit():
             continue
         # a digit group of a number written with thousands separators ("1,200") is not a number of its own
-        if (s > 1 and text[s - 1] == "," and text[s - 2].isdigit()) or re.match(r",\d{3}(?!\d)", text[e:e + 5]):
+        if (s > 1 and text[s - 1] == "," and text[s - 2].isdigit()) or re.match(r",[0-9]{3}(?![0-9])", text[e:e + 5]):
             continue
         out.append((s, e))
     return out
 
 
-def value_in_quote(note_f: str, quote: str, value: str):
-    """Every place the quote stands in the note; in each, the number tokens equal to value. All must read the same."""
+# the words between a measure's name and its number may only be plain linking words
+LINK_OK = re.compile(r"^[a-z :,()'\"/-]{0,40}$")
+LINK_BAD = re.compile(r"\b(?:not|no|never|without|between|before|after|prior|until|till|by|cut-?off|threshold|goal|"
+                      r"target|normal|limit|if|unless|other|than|less|more|greater|fewer|under|over|below|above|"
+                      r"exceed\w*|up|least|most|approx\w*|about|around|nearly|almost|roughly|range|vs|versus|"
+                      r"expected|predicted|desired|ideal|maximum|minimum|max|min)\b")
+
+
+def _has_word(text: str, i: int, w: str) -> bool:
+    j = i + len(w)
+    return (i == 0 or not _word(text[i - 1])) and (j >= len(text) or not _word(text[j]) or not _word(w[-1]))
+
+
+def measure_ok(text: str, start: int, end: int, crit: dict) -> bool:
+    """The number at text[start:end] is tied to the criterion's measure: one of its names stands just before it,
+    joined only by plain words ("AHI 18", "AHI on PSG was 18", "BMI today 43.9", "quit in 2016"), or one of its
+    units stands right after it ("53-year-old", "20 pack-years")."""
+    s0 = start - 1 if _minus_before(text, start) else start
+    op, b = _bound_before(text, s0)
+    if op is None:
+        return False
+    for w in crit.get("after", []):
+        if re.match(r"^[ -]?" + re.escape(w), text[end:end + len(w) + 1]) and _has_word(text, text.find(w, end), w):
+            return True
+    best = -1
+    lo = max(0, b - 60)
+    for w in crit.get("before", []):
+        i = text.rfind(w, lo, b)
+        while i >= 0 and not _has_word(text, i, w):
+            i = text.rfind(w, lo, i)
+        if i >= 0:
+            best = max(best, i + len(w))
+    if best < 0:
+        return False
+    link = text[best:b]
+    return bool(LINK_OK.match(link)) and not LINK_BAD.search(link)
+
+
+def in_range(interval, crit: dict) -> bool:
+    lo, hi = crit.get("valid", [-INF, INF])
+    return all(x in (INF, -INF) or lo <= x <= hi for x in (interval[0], interval[2]))
+
+
+def value_in_quote(note_f: str, quote: str, value: str, crit: dict = None):
+    """Every place the quote stands in the note; in each, the number tokens equal to value. All must read the same,
+    and each must be tied to the criterion's measure."""
     q = fold(quote)
     try:
         want = float(str(value).strip().replace(",", ""))
@@ -278,7 +394,7 @@ def value_in_quote(note_f: str, quote: str, value: str):
         return None, "V_BAD"
     if not math.isfinite(want):
         return None, "V_BAD"
-    seen = set()
+    seen, unlinked = set(), False
     for i in find_all(note_f, q):
         for s, e in tokens_in(note_f, i, i + len(q)):
             if _num(note_f[s:e]) == abs(want):
@@ -289,113 +405,93 @@ def value_in_quote(note_f: str, quote: str, value: str):
                     continue
                 if want >= 0 and iv[0] == iv[2] and iv[0] < 0:
                     continue
+                if crit is not None and not measure_ok(note_f, s, e, crit):
+                    unlinked = True
+                    continue
                 seen.add(iv)
     if not seen:
-        return None, "V_NOT_IN_QUOTE"
+        return None, ("V_NO_MEASURE" if unlinked else "V_NOT_IN_QUOTE")
     if len(seen) > 1:
         return None, "V_AMBIGUOUS"
-    return seen.pop(), ""
+    iv = seen.pop()
+    if crit is not None and not in_range(iv, crit):
+        return None, "V_OUT_OF_RANGE"
+    return iv, ""
 
 
-# ---------------------------------------------------------------- formulas (pack-years, years since quitting)
+# ---------------------------------------------------------------- derived values (pack-years, years since quitting)
+
+RATE_RE = re.compile(r"^ ?(packs?|cigarettes?|cigs?)(?: ?(?:a|per|each|every|/) ?day\b| daily\b)|^ ?(ppd)\b")
+YEARS_RE = re.compile(r"^ ?(?:years?|yrs?)\b")
 
 
-def _ftokens(f: str) -> list:
-    return re.findall(r"VISIT_YEAR|\d+(?:\.\d+)?|[-+*/()]", f)
+def _point_tokens(note_f: str, q: str):
+    """(value, start, end) of each number token of the quote, wherever the quote stands, read as an exact point."""
+    out = []
+    for i in find_all(note_f, q):
+        for s, e in tokens_in(note_f, i, i + len(q)):
+            iv = number_at(note_f, s, e)
+            if iv is None:
+                return None
+            out.append((_num(note_f[s:e]), s, e, iv))
+    return out
 
 
-def eval_formula(f: str, names: dict):
-    toks = _ftokens(f)
-    if "".join(toks) != re.sub(r"\s+", "", f) or not toks or len(toks) > 15:
-        raise ValueError("formula")
-    pos = [0]
-
-    def peek():
-        return toks[pos[0]] if pos[0] < len(toks) else None
-
-    def take():
-        t = toks[pos[0]]
-        pos[0] += 1
-        return t
-
-    def atom():
-        t = peek()
-        if t is None:
-            raise ValueError("formula")
-        if t == "(":
-            take()
-            v = expr()
-            if take() != ")":
-                raise ValueError("formula")
-            return v
-        take()
-        if t in names:
-            return float(names[t])
-        if re.match(r"^\d", t):
-            return float(t)
-        raise ValueError("formula")
-
-    def term():
-        v = atom()
-        while peek() in ("*", "/"):
-            op = take()
-            w = atom()
-            if op == "/" and w == 0:
-                raise ValueError("formula")
-            v = v * w if op == "*" else v / w
-        return v
-
-    def expr():
-        v = term()
-        while peek() in ("+", "-"):
-            op = take()
-            w = term()
-            v = v + w if op == "+" else v - w
-        return v
-
-    v = expr()
-    if pos[0] != len(toks):
-        raise ValueError("formula")
-    return v
-
-
-def formula_value(note_f: str, quote: str, formula: str, visit_year: int, constants: list):
-    """The interval a derived value stands for, or (None, code). Every number in the formula must be a number token
-    in the quote (as the note writes it, with no bound before it) or one of the criterion's constants. A formula that
-    subtracts a year from VISIT_YEAR is only known to within one year either way."""
-    f = str(formula or "").strip()
-    if not f:
-        return None, "F_BAD"
-    try:
-        toks = _ftokens(f)
-        v = eval_formula(f, {"VISIT_YEAR": visit_year})
-    except Exception:
-        return None, "F_BAD"
-    if not math.isfinite(v):
-        return None, "F_BAD"
+def formula_value(note_f: str, quote: str, formula: str, visit_year: int, crit: dict):
+    """The interval a derived value stands for, or (None, code). Only two fixed forms exist:
+      pack_years:  P * Y (packs a day times years) or C / 20 * Y (cigarettes a day / 20 times years), where the note
+                   writes "packs a day" / "ppd" / "cigarettes a day" right after P or C and "years" right after Y;
+      years_since: VISIT_YEAR - YEAR, where YEAR is a four-digit year tied to the measure ("quit in 2016"); known only
+                   to within one year either way."""
+    kind = crit.get("derive")
+    f = re.sub(r"\s+", "", str(formula or ""))
     q = fold(quote)
-    places = find_all(note_f, q)
-    nums = [t for t in toks if re.match(r"^\d", t)]
-    consts = list(constants or [])
-    for t in nums:
-        ok = False
-        for i in places:
-            for s, e in tokens_in(note_f, i, i + len(q)):
-                if _num(note_f[s:e]) == float(t):
-                    iv = number_at(note_f, s, e)
-                    if iv is None or iv[0] != iv[2]:
-                        return None, "V_AMBIGUOUS"
-                    ok = True
-        if not ok:
-            if float(t) in [float(c) for c in consts]:
-                consts.remove(next(c for c in consts if float(c) == float(t)))
-                continue
-            return None, "F_NUMBER_NOT_IN_QUOTE"
-    if "VISIT_YEAR" in toks:
-        if not re.fullmatch(r"VISIT_YEAR-\d{4}", re.sub(r"\s+", "", f)):
+    toks = _point_tokens(note_f, q)
+    if toks is None:
+        return None, "V_AMBIGUOUS"
+    if kind == "years_since":
+        m = re.fullmatch(r"VISIT_YEAR-([0-9]{4})", f)
+        if not m:
             return None, "F_BAD"
-        return (v - 1, False, v + 1, False), ""
-    return (v, True, v, True), ""
+        y = float(m.group(1))
+        hits = [t for t in toks if t[0] == y]
+        if not hits:
+            return None, "F_NUMBER_NOT_IN_QUOTE"
+        if any(t[3][0] != t[3][2] for t in hits) or not all(measure_ok(note_f, t[1], t[2], crit) for t in hits):
+            return None, "V_NO_MEASURE"
+        if not 1900 <= y <= visit_year:
+            return None, "V_OUT_OF_RANGE"
+        v = visit_year - y
+        return ((0.0, True, 1.0, False) if v == 0 else (v - 1, False, v + 1, False)), ""
+    if kind == "pack_years":
+        m = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(/20)?\*([0-9]+(?:\.[0-9]+)?)(/20)?", f)
+        if not m or (m.group(2) and m.group(4)):
+            return None, "F_BAD"
+        a, b, per20 = float(m.group(1)), float(m.group(3)), bool(m.group(2) or m.group(4))
+        rates, years = [], []
+        for val, s, e, iv in toks:
+            if iv[0] != iv[2]:
+                continue
+            r = RATE_RE.match(note_f[e:e + 30])
+            if r:
+                rates.append((val, "cig" if (r.group(1) or "").startswith("cig") else "pack"))
+            elif YEARS_RE.match(note_f[e:e + 8]):
+                years.append(val)
+        ok = False
+        for rv, rk in rates:
+            for yv in years:
+                if {a, b} == {rv, yv} or (a == b == rv == yv):
+                    if (rk == "cig") == per20:
+                        ok = True
+        if not ok:
+            vals = [t[0] for t in toks]
+            return None, ("F_NUMBER_NOT_IN_QUOTE" if a not in vals or b not in vals else "F_UNITS")
+        v = round(a * b / (20.0 if per20 else 1.0), 9)
+        iv = (v, True, v, True)
+        if not in_range(iv, crit):
+            return None, "V_OUT_OF_RANGE"
+        return iv, ""
+    return None, "F_NOT_ALLOWED"
 
 
 # ---------------------------------------------------------------- policies
@@ -427,9 +523,15 @@ def normalise_policy(p) -> dict:
         raise ValueError("source_url: an https address")
     if not isinstance(text, str) or not 40 <= len(text) <= MAX_POLICY_TEXT:
         raise ValueError(f"text: the policy's own words, 40 to {MAX_POLICY_TEXT} characters")
+    if unsafe_text(text):
+        raise ValueError("text: " + unsafe_text(text))
     services = p.get("services")
     if not isinstance(services, list) or not 1 <= len(services) <= 12 or not all(isinstance(s, str) and ID_RE.match(s) for s in services):
         raise ValueError("services: 1 to 12 service codes the policy covers")
+    names = p.get("service_names")
+    if not isinstance(names, dict) or sorted(names) != sorted(services) or \
+            not all(isinstance(v, str) and 3 <= len(v) <= 120 and not unsafe_text(v) for v in names.values()):
+        raise ValueError("service_names: a plain name (3 to 120 characters) for each service code")
     text_f = fold(text)
     crits = p.get("criteria")
     if not isinstance(crits, list) or not 1 <= len(crits) <= MAX_CRITERIA:
@@ -456,14 +558,29 @@ def normalise_policy(p) -> dict:
                 raise ValueError(f"{cid}: op is one of " + " ".join(OPS))
             if isinstance(th, bool) or not isinstance(th, (int, float)) or not math.isfinite(float(th)):
                 raise ValueError(f"{cid}: threshold is a number")
-            if not any(_num(text_f[s0:e0]) == float(th) for s0, e0 in tokens_in(text_f, 0, len(text_f))):
-                raise ValueError(f"{cid}: the threshold must be written in the policy text")
+            pq_f = fold(pq)
+            spots = [(s0, e0) for s0, e0 in tokens_in(pq_f, 0, len(pq_f)) if _num(pq_f[s0:e0]) == float(th)]
+            if not spots:
+                raise ValueError(f"{cid}: the threshold must be written in the criterion's own policy words")
+            # where the policy words write a bound on the threshold, it must be the registered operator
+            implied = {(v[0], v[1], v[2], v[3]) for v in (number_at(pq_f, s0, e0) for s0, e0 in spots) if v is not None}
+            if implied and not any(_implies(iv, op, float(th)) for iv in implied):
+                raise ValueError(f"{cid}: op must be the bound the policy words write")
             derive = c.get("derive", False)
-            consts = c.get("constants", [])
-            if derive not in (True, False) or not isinstance(consts, list) or len(consts) > 3 or \
-                    not all(not isinstance(x, bool) and isinstance(x, (int, float)) for x in consts):
-                raise ValueError(f"{cid}: derive is true/false, constants a list of up to 3 numbers")
-            n.update({"measure": measure, "op": op, "threshold": th, "unit": str(unit)[:20], "derive": derive, "constants": consts})
+            if derive not in DERIVE_KINDS:
+                raise ValueError(f"{cid}: derive is false, \"pack_years\" or \"years_since\"")
+            before, after, valid = c.get("before", []), c.get("after", []), c.get("valid")
+            for lst in (before, after):
+                if not isinstance(lst, list) or len(lst) > 16 or \
+                        not all(isinstance(w, str) and 2 <= len(w) <= 40 and w == fold(w) for w in lst):
+                    raise ValueError(f"{cid}: before / after: up to 16 lower-case names of the measure")
+            if not before and not after:
+                raise ValueError(f"{cid}: give the names of the measure (before) or its units (after)")
+            if not isinstance(valid, list) or len(valid) != 2 or \
+                    not all(not isinstance(x, bool) and isinstance(x, (int, float)) for x in valid) or not valid[0] < valid[1]:
+                raise ValueError(f"{cid}: valid: [lowest, highest] plausible value")
+            n.update({"measure": measure, "op": op, "threshold": th, "unit": str(unit)[:20], "derive": derive,
+                      "before": before, "after": after, "valid": valid})
         ids.add(cid)
         out.append(n)
     logic = p.get("logic")
@@ -471,7 +588,21 @@ def normalise_policy(p) -> dict:
     _logic_ids(logic, used)
     if sorted(set(used)) != sorted(ids) or len(used) != len(set(used)):
         raise ValueError("logic must use every criterion exactly once")
-    return {"id": pid, "title": title, "source_url": url, "text": text, "services": services, "criteria": out, "logic": logic}
+    return {"id": pid, "title": title, "source_url": url, "text": text, "services": services, "service_names": names,
+            "criteria": out, "logic": logic}
+
+
+def _implies(iv, op: str, t: float) -> bool:
+    """The interval the policy words write around the threshold is what 'x op t' means ("at least 15" is >= 15;
+    "15" alone or "50 - 77" says nothing against any operator)."""
+    lo, lc, hi, hc = iv
+    if lo == hi:
+        return True
+    if hi == INF:
+        return op in (">=", ">") and (op == ">=") == lc
+    if lo == -INF:
+        return op in ("<=", "<") and (op == "<=") == hc
+    return True
 
 
 # ---------------------------------------------------------------- the model's reading
@@ -492,15 +623,17 @@ Rules:
 - NUMBER criteria: do NOT compare with the threshold yourself. status FOUND with "value" = the number exactly as it
   is written in your quote (digits only, no sign words), or NOT_DOCUMENTED, or CONFLICTING (two different values for
   the same measure at the same time). A bound or range is still FOUND: for "AHI <5" or "at least 15 events" give
-  the number ("5", "15") and keep the sign or words in the quote; the bound is read from the quote. If the criterion says "derive allowed", and the note gives only the parts,
-  you may instead give "formula": arithmetic with + - * / ( ) on numbers that are written in your quote (for
-  example "1.5 * 30" for 1.5 packs a day for 30 years, or "30 / 20 * 25" for 30 cigarettes a day for 25 years with
-  20 cigarettes in a pack); write VISIT_YEAR for the year of the visit (for example "VISIT_YEAR - 2014"). Then give
-  "value": "" and put the passage with all the parts in the quote.
+  the number ("5", "15") and keep the sign or words in the quote; the bound is read from the quote.
+  Put the measure's name or unit in the quote with the number ("AHI 18 events per hour", "53-year-old").
+- Derived values: if the criterion says "pack-years formula allowed" and the note gives only packs (or cigarettes) a
+  day and years smoked, give "formula": "P * Y" (for example "1.5 * 30") or "C / 20 * Y" (for example "30 / 20 * 25"),
+  with the numbers as written in your quote. If it says "year formula allowed" and the note gives only the year the
+  patient quit, give "formula": "VISIT_YEAR - 2014" (with that year). Then give "value": "" and put the passage with
+  all the parts in the quote.
 
 Answer with JSON only:
 {"criteria": [{"id": "C1", "status": "...", "quote": "...", "value": "", "formula": ""}, ...]}
-One entry per criterion, in order, every criterion exactly once.
+One entry per criterion (S0 first), in order, every criterion exactly once.
 """
 
 
@@ -510,16 +643,21 @@ def describe_criteria(policy: dict) -> str:
         if c["kind"] == "FACT":
             lines.append(f'{c["id"]} (FACT): {c["ask"]}\n   policy words: "{c["policy_quote"]}"')
         else:
-            d = " (derive allowed)" if c["derive"] else ""
+            d = {"pack_years": ", pack-years formula allowed", "years_since": ", year formula allowed"}.get(c["derive"], "")
             lines.append(f'{c["id"]} (NUMBER{d}): {c["ask"]} Measure: {c["measure"]}' + (f' in {c["unit"]}' if c["unit"] else "") +
                          f'\n   policy words: "{c["policy_quote"]}"')
     return "\n".join(lines)
 
 
+SERVICE_ASK = ('S0 (FACT): The note asks for the requested service named above. NOT_MET if the note asks for a different '
+               'procedure or service (quote it); MET if it names the requested service; NOT_DOCUMENTED if it does not say.')
+
+
 def build_prompt(policy: dict, case: dict) -> str:
     note = case["note"] + (("\n\nADDENDUM (" + case["addendum_date"] + "):\n" + case["addendum"]) if case.get("addendum") else "")
-    return (PROMPT_HEAD + "\nPolicy: " + policy["title"] + "\nRequested service: " + case["service"] +
-            "\nVisit date: " + case["visit_date"] + "\n\nCriteria:\n" + describe_criteria(policy) +
+    return (PROMPT_HEAD + "\nPolicy: " + policy["title"] + "\nRequested service: " + case["service"] + " (" +
+            policy["service_names"].get(case["service"], "not a service this policy lists") + ")" +
+            "\nVisit date: " + case["visit_date"] + "\n\nCriteria:\n" + SERVICE_ASK + "\n" + describe_criteria(policy) +
             "\n\n<note>\n" + note + "\n</note>\n")
 
 
@@ -542,9 +680,19 @@ def _parse(raw):
     return json.loads(s[i:j + 1])
 
 
+SERVICE_ITEM = "S0"
+
+
+def _quote_ok(quote: str, note_f: str) -> bool:
+    return quote_problem(quote, note_f) == ""
+
+
 def read_items(raw, policy: dict, case: dict):
-    """The model's answer to per-criterion items {id, kind, status, value(interval or None), truth, code, quote,
-    formula, raw_value}. truth is True / False / None (unknown). Returns (items, "") or (None, error code)."""
+    """The model's answer to per-criterion items {id, status, quote, value, formula, truth, code, interval}. truth is
+    True / False / None (unknown). Returns (items, "") or (None, error code). Only text code has checked is kept: a
+    quote that is not the note's own words is stored empty (Q_UNVERIFIED); unused fields are stored empty.
+    The first item, S0, says whether the note asks for a different procedure than the requested service; only a
+    quoted NOT_MET counts against the request (an absent or unsure S0 changes nothing)."""
     try:
         a = _parse(raw)
     except Exception:
@@ -558,63 +706,58 @@ def read_items(raw, policy: dict, case: dict):
         if not isinstance(e, dict) or not isinstance(e.get("id"), str) or e["id"] in by:
             return None, "M_SCHEMA"
         by[e["id"]] = e
-    if sorted(by) != sorted(want):
+    by.setdefault(SERVICE_ITEM, {"id": SERVICE_ITEM, "status": "NOT_DOCUMENTED"})
+    if sorted(by) != sorted(want + [SERVICE_ITEM]):
         return None, "M_SCHEMA"
     note_f = fold(note_text(case))
     vy = int(case["visit_date"][:4])
+    prior = case.get("prior") or {}
     items = []
-    for c in policy["criteria"]:
+    for c in [{"id": SERVICE_ITEM, "kind": "FACT"}] + policy["criteria"]:
         e = by[c["id"]]
         st = str(e.get("status", "")).strip().upper()[:20]
         quote = (e.get("quote") if isinstance(e.get("quote"), str) else "")[:MAX_QUOTE + 40]
         rv = e.get("value", "")
         rv = ("" if rv is None or isinstance(rv, (dict, list)) else str(rv).strip())[:24]
         formula = (e.get("formula") if isinstance(e.get("formula"), str) else "")[:80]
-        item = {"id": c["id"], "status": st, "quote": quote, "value": rv, "formula": formula,
-                "truth": None, "code": "", "interval": None}
-        if c["kind"] == "FACT":
-            if st not in FACT_STATUSES:
-                return None, "M_SCHEMA"
-            if st == "NOT_DOCUMENTED":
-                item["code"] = "M_NOT_DOCUMENTED"
-            elif st == "CONFLICTING":
-                item["code"] = "M_CONFLICTING"
-            else:
-                qp = quote_problem(quote, note_f)
-                if qp:
-                    item["code"] = qp
-                else:
-                    item["truth"] = st == "MET"
+        item = {"id": c["id"], "status": st, "quote": "", "value": "", "formula": "", "truth": None, "code": "",
+                "interval": None}
+        if st not in (FACT_STATUSES if c["kind"] == "FACT" else NUMBER_STATUSES):
+            return None, "M_SCHEMA"
+        if st == "NOT_DOCUMENTED":
+            item["code"] = "M_NOT_DOCUMENTED"
+        elif st == "CONFLICTING":
+            item["code"] = "M_CONFLICTING"
+            item["quote"] = quote if _quote_ok(quote, note_f) else ""
+        elif not _quote_ok(quote, note_f):
+            item["code"] = "Q_UNVERIFIED"
+        elif c["kind"] == "FACT":
+            item["quote"] = quote
+            item["truth"] = st == "MET"
         else:
-            if st not in NUMBER_STATUSES:
-                return None, "M_SCHEMA"
-            if st == "NOT_DOCUMENTED":
-                item["code"] = "M_NOT_DOCUMENTED"
-            elif st == "CONFLICTING":
-                item["code"] = "M_CONFLICTING"
+            item["quote"] = quote
+            if formula.strip() and rv == "":
+                item["formula"] = formula
+                iv, code = formula_value(note_f, quote, formula, vy, c) if c["derive"] else (None, "F_NOT_ALLOWED")
             else:
-                qp = quote_problem(quote, note_f)
-                if qp:
-                    item["code"] = qp
-                elif formula.strip() and rv == "":
-                    if not c["derive"]:
-                        item["code"] = "F_NOT_ALLOWED"
-                    else:
-                        iv, code = formula_value(note_f, quote, formula, vy, c["constants"])
-                        item["code"] = code
-                        item["interval"] = iv
-                else:
-                    # v0.2: a value written with its sign or bound ("<5", "≥15 events") is read by its number only; the
-                    # bound is always read from the note itself
-                    m = re.search(r"-?\d+(?:\.\d+)?|-?\.\d+", rv.replace(",", ""))
-                    iv, code = value_in_quote(note_f, quote, m.group(0) if m else rv)
-                    item["code"] = code
-                    item["interval"] = iv
-                if item["interval"] is not None and not item["code"]:
-                    t = holds(item["interval"], c["op"], float(c["threshold"]))
-                    item["truth"] = t
-                    if t is None:
-                        item["code"] = "N_BETWEEN"
+                # a value written with its sign or bound ("<5", ">=15 events") is read by its number only; the bound
+                # is always read from the note itself
+                item["value"] = rv
+                m = re.search(r"-?[0-9]+(?:\.[0-9]+)?|-?\.[0-9]+", rv.replace(",", ""))
+                iv, code = value_in_quote(note_f, quote, m.group(0) if m else rv, c)
+            item["code"] = code
+            item["interval"] = iv
+            if iv is not None and not code:
+                t = holds(iv, c["op"], float(c["threshold"]))
+                item["truth"] = t
+                if t is None:
+                    item["code"] = "N_BETWEEN"
+        if c["id"] == SERVICE_ITEM:
+            item["truth"] = item["truth"] is not False
+        p = prior.get(c["id"])
+        if p is not None and item["truth"] is not None and item["truth"] != p:
+            # an addendum may add what was missing, but it may not overturn what the first review read
+            item["truth"], item["code"] = None, "A_CONFLICT"
         if item["interval"] is not None:
             lo, lc, hi, hc = item["interval"]
             item["interval"] = [_fmt(lo), lc, _fmt(hi), hc]
@@ -660,12 +803,13 @@ def decide(items, policy: dict, case: dict, code: str = "") -> dict:
     if case["service"] not in policy["services"]:
         return {"verdict": "NOT_COVERED", "reasons": ["SERVICE"], "code": "", "items": items}
     truth = {i["id"]: i["truth"] for i in items}
-    v = evaluate(policy["logic"], truth)
+    logic = {"all": [SERVICE_ITEM, policy["logic"]]}
+    v = evaluate(logic, truth)
     if v is True:
         return {"verdict": "COVERED", "reasons": [], "code": "", "items": items}
     if v is False:
-        return {"verdict": "NOT_COVERED", "reasons": reasons(policy["logic"], truth, False), "code": "", "items": items}
-    return {"verdict": "MISSING_INFO", "reasons": reasons(policy["logic"], truth, None), "code": "", "items": items}
+        return {"verdict": "NOT_COVERED", "reasons": reasons(logic, truth, False), "code": "", "items": items}
+    return {"verdict": "MISSING_INFO", "reasons": reasons(logic, truth, None), "code": "", "items": items}
 
 
 def judge_raw(raw, policy: dict, case: dict) -> dict:
@@ -688,7 +832,7 @@ def result_ok(r, policy: dict, case: dict) -> bool:
     if not isinstance(r, dict) or set(r) != RESULT_KEYS or r.get("verdict") not in VERDICTS:
         return False
     if r["verdict"] == "CANNOT_JUDGE":
-        return r["items"] == [] and r["reasons"] == [] and isinstance(r["code"], str) and r["code"].startswith("M_")
+        return r["items"] == [] and r["reasons"] == [] and r["code"] in ("M_SCHEMA", "M_ERROR")
     items = r.get("items")
     if not isinstance(items, list) or not all(isinstance(i, dict) and set(i) == ITEM_KEYS for i in items):
         return False
@@ -709,7 +853,11 @@ def denial_check(denial: dict, policy: dict, result: dict) -> str:
     if v == "COVERED":
         return "DENIAL_NOT_SUPPORTED"
     if v == "NOT_COVERED":
-        return "DENIAL_SUPPORTED" if set(cited) & set(result["reasons"]) or result["reasons"] == ["SERVICE"] else "DENIED_FOR_ANOTHER_REASON"
+        if result["reasons"] == ["SERVICE"] or set(cited) == set(result["reasons"]):
+            return "DENIAL_SUPPORTED"
+        if set(cited) & set(result["reasons"]):
+            return "DENIAL_PARTLY_SUPPORTED"
+        return "DENIED_FOR_ANOTHER_REASON"
     return "UNDECIDED"
 
 
@@ -719,10 +867,12 @@ def normalise_case(raw, policy: dict) -> dict:
     service, date, note = raw.get("service"), raw.get("visit_date"), raw.get("note")
     if not isinstance(service, str) or not ID_RE.match(service):
         raise ValueError("service: a service code")
-    if not isinstance(date, str) or not DATE_RE.match(date):
-        raise ValueError("visit_date: YYYY-MM-DD")
+    if date_minute(date) is None:
+        raise ValueError("visit_date: a real date, YYYY-MM-DD")
     if not isinstance(note, str) or not 40 <= len(note) <= MAX_NOTE:
         raise ValueError(f"note: 40 to {MAX_NOTE} characters")
+    if unsafe_text(note):
+        raise ValueError("note: " + unsafe_text(note))
     ref = raw.get("ref", "")
     if not isinstance(ref, str) or (ref and not ID_RE.match(ref)):
         raise ValueError("ref: up to 40 letters, digits, _ . -")
@@ -735,10 +885,11 @@ def normalise_case(raw, policy: dict) -> dict:
         if not isinstance(cited, list) or not 1 <= len(cited) <= MAX_CRITERIA or not all(isinstance(c, str) and (c in ids or CRIT_RE.match(c)) for c in cited):
             raise ValueError("denial.criteria: the criteria the insurer says are not met (or NOT_IN_POLICY)")
         text = denial.get("text", "")
-        if not isinstance(text, str) or len(text) > 600:
-            raise ValueError("denial.text: up to 600 characters")
+        if not isinstance(text, str) or len(text) > 600 or unsafe_text(text):
+            raise ValueError("denial.text: up to 600 characters of plain text")
         denial = {"criteria": sorted(set(cited)), "text": text}
-    return {"service": service, "visit_date": date, "note": note, "ref": ref, "denial": denial, "addendum": "", "addendum_date": ""}
+    return {"service": service, "visit_date": date, "note": note, "ref": ref, "denial": denial, "addendum": "", "addendum_date": "",
+            "prior": {}}
 
 
 # ---------------------------------------------------------------- baseline (evaluation only)
@@ -972,6 +1123,7 @@ class PriorAuthorization(gl.Contract):
         plan["pool"] = str(int(plan["pool"]) - a)
         self.plans[plan_id] = canon_json(plan)
         self._credit(plan["owner"], a)
+        self._log(plan_id, "WITHDRAW_POOL", int(self.clock), {"amount": str(a)})
         return plan
 
     # ---------------------------------------------------------------- cases
@@ -998,6 +1150,9 @@ class PriorAuthorization(gl.Contract):
             raise gl.vm.UserError(str(e)[:200])
         except Exception:
             raise gl.vm.UserError("case_json must be JSON")
+        vm = date_minute(c["visit_date"])
+        if not now - VISIT_MAX_AGE_MINUTES <= vm <= now:
+            raise gl.vm.UserError("visit_date: the visit must be in the last 365 days and not in the future")
         case_id = "PA-%06d" % (len(self.order) + 1)
         plan["held"] = str(int(plan["held"]) + a)
         self.plans[plan_id] = canon_json(plan)
@@ -1019,8 +1174,14 @@ class PriorAuthorization(gl.Contract):
             raise gl.vm.UserError("only an OPEN case can be reviewed")
         if now >= case["window_from"] + REVIEW_WINDOW_MINUTES:
             raise gl.vm.UserError(f"the review window ({REVIEW_WINDOW_MINUTES} minutes) has closed: escalate the case")
+        plan = self._plan(case["plan"])
+        if self._me() not in (case["provider"], plan["owner"]):
+            raise gl.vm.UserError("only the provider or the plan asks for the review")
         policy = self._policy(case["plan"], case["policy"])
-        r = dict(consensus(policy, case["case"]))
+        if case["case"]["service"] not in policy["services"]:
+            r = decide([], policy, case["case"])   # not a service this policy covers: no model is asked
+        else:
+            r = dict(consensus(policy, case["case"]))
         r["round"] = case["round"]
         r["at"] = now
         case["results"].append(r)
@@ -1063,8 +1224,13 @@ class PriorAuthorization(gl.Contract):
             raise gl.vm.UserError("the time to add information has passed: close the case")
         if not isinstance(addendum, str) or not 20 <= len(addendum) <= MAX_ADDENDUM:
             raise gl.vm.UserError(f"addendum: 20 to {MAX_ADDENDUM} characters")
-        if not isinstance(addendum_date, str) or not DATE_RE.match(addendum_date):
-            raise gl.vm.UserError("addendum_date: YYYY-MM-DD")
+        if unsafe_text(addendum):
+            raise gl.vm.UserError("addendum: " + unsafe_text(addendum))
+        am = date_minute(addendum_date)
+        if am is None or not date_minute(case["case"]["visit_date"]) <= am <= now:
+            raise gl.vm.UserError("addendum_date: a real date, YYYY-MM-DD, from the visit date to today")
+        # what the first review read stays: the addendum may fill in what was missing, not overturn it
+        case["case"]["prior"] = {i["id"]: i["truth"] for i in case["results"][-1]["items"] if i["truth"] is not None}
         case["case"]["addendum"] = addendum
         case["case"]["addendum_date"] = addendum_date
         case["round"] = 2
@@ -1155,6 +1321,7 @@ class PriorAuthorization(gl.Contract):
         self.credits[k] = u256(0)
         self.credited = u256(int(self.credited) - have)
         self.paid_out = u256(int(self.paid_out) + have)
+        self._log(k, "WITHDRAW", self._now(), {"amount": str(have)})
         _Wallet(Address(me)).emit_transfer(value=u256(have))
         return {"amount": str(have)}
 

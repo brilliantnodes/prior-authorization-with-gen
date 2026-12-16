@@ -27,19 +27,39 @@ when the records were in fact enough
    date, clinical note, optionally the insurer's denial). The amount is held from the pool.
 3. **Review.** Each validator's own Artificial Intelligence Agent reports, per criterion, a status and the note's
    exact words. Code then:
-   - checks every quote is in the note;
-   - reads every number **and the sign or bound written before it from the note itself** (so `AHI <5` can never be
-     stored as `AHI 5`, and a quote that starts after the `<` still reads it);
-   - recomputes arithmetic (pack-years, years since quitting, the latter only to within a year);
-   - computes the verdict from the policy's logic with three values (shown / shown not met / unknown).
+   - checks every quote is in the note, and stores only text it has checked;
+   - reads every number **and the sign or bound written with it from the note itself** (so `AHI <5` is stored as
+     "below 5", never as 5). Code reads a number only when the note writes it plainly next to its measure's name or
+     unit ("AHI 18", "AHI on the PSG was 18", "53-year-old"). Wordings it does not read with certainty ("AHI 15 or
+     less", "BMI not greater than 40", "between 10 and 20", "quit before 2014", "high 30s", a decimal comma) give
+     MISSING_INFO, never a payment;
+   - recomputes two fixed formulas: pack-years (packs a day times years, or cigarettes a day / 20 times years, with
+     the units written in the note) and years since quitting (visit year minus the quit year, known only to within a
+     year);
+   - refuses notes with invisible or control characters, digits other than 0 to 9, or prompt fences, and visit dates
+     that are not real, are in the future or are more than a year old;
+   - computes the verdict from the policy's logic with three values (shown / shown not met / unknown). The note must
+     not ask for a different procedure than the service sent (S0).
 4. **Verdicts:** `COVERED` (provider credited), `NOT_COVERED` (hold released to the plan), `MISSING_INFO` (the
    provider may add one addendum for a second and last review), `CANNOT_JUDGE` (to the human).
 5. **Agreement:** a validator accepts the leader's result only if its own reading gives the same verdict for the same
-   deciding criteria, and the leader's stored record re-checks in code.
-6. **No retries.** A review must be sent within 15 minutes; a split network leaves the case open and then anyone can
-   escalate it to the plan's human reviewer.
-7. **Denials are checked too:** the record says whether the insurer's stated reason is supported, not supported, or
-   cites a rule that is not in the written policy.
+   deciding criteria, and the leader's stored record re-checks in code. A review is accepted by a **majority of the
+   validators that vote** (on Studio, 3 or 4 of the 5 chosen usually vote), not by all of them.
+6. **One review, one leader.** Only the provider or the plan can ask for a review, within 15 minutes of the case (or
+   of the addendum). Our runner and the try page send it once, with no leader rotations, so a split network leaves the
+   case open; after the window anyone can escalate it to the plan's human reviewer. The contract itself cannot see a
+   review that was not accepted, so it only limits reviews to the window.
+7. **An addendum may add, not overturn.** After MISSING_INFO the provider may add one dated addendum; a criterion the
+   first review read as met or not met cannot be flipped by it (A_CONFLICT, so the case goes to the human).
+8. **Denials are checked too:** the record says whether the insurer's stated reason is supported, partly supported,
+   not supported, or cites a rule that is not in the written policy.
+
+## Results
+
+Held-out run on 60 synthetic cases (contract v0.1, pre-registered): **0 wrong approvals and 0 wrong denials**, 60 of 60
+verdicts as labelled; a plain one-model baseline made 4 wrong approvals (53 of 60). Counted strictly, one review
+needed a second leader, so 59 of 60 with 1 escalation. Full table, errata and what the run does not show:
+[eval/RESULTS.md](eval/RESULTS.md).
 
 ## Policies in this demo
 
@@ -50,12 +70,20 @@ when the records were in fact enough
 | NCD 100.1 Bariatric surgery (national coverage) | gastric bypass, BPD/DS, laparoscopic banding | BMI >= 35, an obesity co-morbidity, earlier medical treatment failed |
 
 Texts: `policies/*.txt` (each paragraph checked word for word against cms.gov on 16 December 2026). Parts not
-encoded: CPAP education and the 2-hour minimum for the AHI; facility rules; MAC discretion (for example laparoscopic
+encoded: CPAP education, the 2-hour minimum for the AHI and "furnished under appropriate physician supervision";
+facility rules; MAC discretion (for example laparoscopic
 sleeve gastrectomy is left to local contractors, so this demo, which encodes only national coverage, does not cover it).
 Read literally, NCD 240.4 has a gap between an AHI of 14 and 15 (for example 14.5); the contract applies the written
 words and says so.
 
 ## Limits
+
+- The plan writes each criterion's question ("ask") and the logic. Code checks that every criterion quotes the
+  policy word for word, that a threshold is written in its own quote with the same bound, and that the logic uses
+  every criterion once; it cannot check that the questions and the logic mean what the policy means. Policies are
+  public and can never be changed, so anyone can read them.
+- "About", "approximately" and similar words are read as plus or minus 10%.
+- A case sent to the human reviewer has no deadline in this demo.
 
 - A clinical note must never be public on a chain. Real use needs privacy (for example only hashes on chain and the
   text with the reviewers), a regulatory review, and policies kept current. This record holds synthetic notes only.

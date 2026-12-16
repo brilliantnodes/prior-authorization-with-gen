@@ -29,7 +29,9 @@ LOCK = threading.Lock()
 SEND_TRIES = 3
 G = 10**18
 POOL, AMOUNT = 40 * G, G
-LANES = {"lung": "NCD-210.14-v1", "cpap": "NCD-240.4-v1", "bari": "NCD-100.1-v1"}
+LANES = {"lung": "NCD-210.14-v1", "cpap": "NCD-240.4-v1", "bari": "NCD-100.1-v1"}   # ids in the case files
+POLICY_NOW = {"NCD-210.14-v1": "NCD-210.14-v2", "NCD-240.4-v1": "NCD-240.4-v2", "NCD-100.1-v1": "NCD-100.1-v2"}   # v0.3 encoding
+ROTATIONS = 0
 
 
 class State:
@@ -56,12 +58,18 @@ class State:
 
 
 def once(role, addr, fn, args, what, value=0):
-    """Send once. Repeat only when no transaction hash came back. Then wait; never send again."""
+    """Send once. Repeat only when the node took nothing (the account's nonce did not move). If the node took it but
+    gave no id, record TAKEN_NO_ID and never send again. Then wait; never send again. Reviews and baselines allow
+    ROTATIONS leader rotations (0: one leader's proposal, accepted or not)."""
     tx = None
+    rot = ROTATIONS if fn in ("review", "baseline_review") else None
     for i in range(SEND_TRIES):
         try:
-            tx = S.send_tx(role, addr, fn, args, value=value)
+            tx = S.send_tx(role, addr, fn, args, value=value, rotations=rot)
             break
+        except S.Taken as e:
+            log(f"{what}: taken with no id, never sent again ({str(e)[:160]})")
+            return "TAKEN_NO_ID", None
         except Exception as e:
             log(f"{what}: no transaction taken ({i + 1}/{SEND_TRIES}) {str(e)[:160]}")
             time.sleep(15 * (i + 1))
@@ -80,14 +88,17 @@ def ok(r):
 
 
 def rec(st, lane, what, case, tx, r, t0):
-    x = {"lane": lane, "what": what, "case": case, "tx": tx, "status": r["status"] if r else ("NO_RESULT" if tx else "NOT_SENT"),
+    x = {"lane": lane, "what": what, "case": case, "tx": tx,
+         "status": r["status"] if r else ("TAKEN_NO_ID" if tx == "TAKEN_NO_ID" else "NO_RESULT" if tx else "NOT_SENT"),
          "execution": r["execution"] if r else "", "votes": r["votes"] if r else {}, "result": r["result"] if r else None,
+         "rounds": r.get("rounds", {}) if r else {},
          "seconds": round(time.time() - t0), "at": S.utc()}
     st.step(x)
     return x
 
 
-def run_lane(st, lane, policy_id, cases):
+def run_lane(st, lane, case_policy, cases):
+    policy_id = POLICY_NOW[case_policy]
     roles = [f"{lane}-plan", f"{lane}-doc", f"{lane}-rev"]
     S.make_accounts(st.d["tag"], roles, fund=100)
     plan, doc, rev = roles
