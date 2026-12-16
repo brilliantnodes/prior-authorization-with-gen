@@ -12,3 +12,4 @@ label.small { display: block; margin: 10px 0 4px; }
 .v-NOT_COVERED { background: #f7e3e1; color: var(--red); }
 .v-MISSING_INFO { background: #fbf0d9; color: #8a5f0b; }
 .v-other { background: #eceff2; color: var(--muted); }
+@media (max-width: 600px) { .top nav a:nth-child(-n+3) { display: none; } .brand span { font-size: 15px; } }
