@@ -6,7 +6,7 @@ import json
 import pytest
 
 from tests.common import (BARI, BARI_NOTE, CPAP, CPAP_NOTE, LUNG, LUNG_NOTE, C, bari_answer, bari_case, cpap_answer, cpap_case,
-                          judge, lung_answer, lung_case, policy_raw)
+                          agreeing_reads, judge, lung_answer, lung_case, policy_raw)
 from tests.test_v03 import NO_SYMPTOMS, bari, cpap_nosym, cpap_sym, items, lung_c6
 
 
@@ -138,9 +138,10 @@ def test_s0_quoted_from_family_history_does_not_deny():
 
 def two_rounds(pol, raw_case, a1, addendum, a2, date="2026-12-01"):
     case = C.normalise_case(raw_case, pol)
-    r1 = C.judge_raw(json.dumps(a1), pol, case)
+    r1 = C.judge_raw(json.dumps(agreeing_reads(a1, pol, case)), pol, case)
     prior = {i["id"]: {"truth": i["truth"], "interval": i["interval"], "code": i["code"]} for i in r1["items"]}
-    r2 = C.judge_raw(json.dumps(a2), pol, dict(case, addendum=addendum, addendum_date=date, prior=prior))
+    case2 = dict(case, addendum=addendum, addendum_date=date, prior=prior)
+    r2 = C.judge_raw(json.dumps(agreeing_reads(a2, pol, case2)), pol, case2)
     return r1, r2
 
 

@@ -59,17 +59,22 @@
     "events"
    ],
    "exclude": [
-    "cpap",
-    "apap",
-    "bipap",
-    "bilevel",
     "pap",
+    "bilevel",
     "titrat",
     "residual",
     "treated",
     "treatment",
     "therapy",
-    "oral appliance"
+    "oral appliance",
+    "rem sleep",
+    "in rem",
+    "rem ahi",
+    "rem-ahi",
+    "(rem)",
+    "supine",
+    "positional",
+    "non-rem"
    ],
    "now": true,
    "valid": [
@@ -108,17 +113,22 @@
     "events"
    ],
    "exclude": [
-    "cpap",
-    "apap",
-    "bipap",
-    "bilevel",
     "pap",
+    "bilevel",
     "titrat",
     "residual",
     "treated",
     "treatment",
     "therapy",
-    "oral appliance"
+    "oral appliance",
+    "rem sleep",
+    "in rem",
+    "rem ahi",
+    "rem-ahi",
+    "(rem)",
+    "supine",
+    "positional",
+    "non-rem"
    ],
    "now": true,
    "valid": [
@@ -157,17 +167,22 @@
     "events"
    ],
    "exclude": [
-    "cpap",
-    "apap",
-    "bipap",
-    "bilevel",
     "pap",
+    "bilevel",
     "titrat",
     "residual",
     "treated",
     "treatment",
     "therapy",
-    "oral appliance"
+    "oral appliance",
+    "rem sleep",
+    "in rem",
+    "rem ahi",
+    "rem-ahi",
+    "(rem)",
+    "supine",
+    "positional",
+    "non-rem"
    ],
    "now": true,
    "valid": [

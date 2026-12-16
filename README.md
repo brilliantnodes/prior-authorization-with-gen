@@ -29,12 +29,16 @@ when the records were in fact enough
    exact words. Code then:
    - checks every quote is in the note, and stores only text it has checked;
    - reads every number **and the sign written with it from the note itself** (so `AHI <5` is stored as "below
-     5", never as 5). Code reads a number only in two plain forms, the measure's name then the number ("AHI 18
-     events per hour", "AHI on the PSG was 18", "BMI today 43.9 kg/m2") or the number then its unit ("53-year-old",
-     "20 pack-years"), and only when nothing near it changes what it means (a comparison or approximation word, an
-     alternative value, a negation, a condition, another person, or for a current value a word or date that moves it
-     in time). Everything else ("AHI 15 or less", "at or below 35", "about 20 pack-years", "AHI 10 or 20", "quit 18
-     months ago", "BMI 45 in 2019") gives MISSING_INFO: never a payment and never a denial;
+     5", never as 5), with **two readers that must agree**. Code reads a number only in two plain forms, the
+     measure's name then the number ("AHI 18 events per hour", "AHI on the PSG was 18", "BMI today 43.9 kg/m2") or
+     the number then its unit ("53-year-old", "20 pack-years"), in a sentence of plain ASCII with no "?" or "...",
+     and only when none of the words it knows to change a meaning stands near it (comparison, approximation,
+     alternative, negation, doubt, condition, another person, and for a current value a word or date that moves it
+     in time). Separately, each validator's model must say how the note writes that number: exact, a bound, a range,
+     or unclear. If the model says unclear, or the two readers disagree, the value is unknown. Code's word lists
+     cannot be complete: three independent reviews each found wordings that got past them, and the second reader is
+     there to catch the next one, but a wording that neither reader catches can still pay or deny wrongly. Unknown
+     values give MISSING_INFO, never a payment and never a denial;
    - recomputes two fixed formulas: pack-years (packs a day times years, or cigarettes a day / 20 times years, with
      the units written in the note) and years since quitting (visit year minus the quit year, known only to within a
      year);
@@ -63,9 +67,15 @@ when the records were in fact enough
 
 Held-out run on 60 synthetic cases (contract **v0.1**, pre-registered): **0 wrong approvals and 0 wrong denials**, 60
 of 60 verdicts as labelled; a plain one-model baseline made 4 wrong approvals (53 of 60). Counted strictly, one
-review needed a second leader, so 59 of 60 with 1 escalation. Two independent reviews then found note wordings the
-held-out set does not contain that v0.1 and v0.3 misread; v0.4 (this code) answers MISSING_INFO for all of them but
-**has not been run live yet**. Full table, errata and the review findings: [eval/RESULTS.md](eval/RESULTS.md).
+review needed a second leader, so 59 of 60 with 1 escalation.
+
+Three independent reviews then went looking for note wordings the held-out set does not contain, and each found some
+that the code of the day misread. With a model that reads each number the same way code does, v0.5 (this code)
+gives MISSING_INFO or the right verdict for every probe of the first two reviews and for 102 of the third review's
+103; the one left pays on a careless answer that misses a date in the next sentence ("AHI 18 events per hour. That
+study was done in 2019."). **v0.5 has not been run live yet**, and its prompt changed, so the live
+answers stored so far were given to an older prompt. Full table, errata and the review findings:
+[eval/RESULTS.md](eval/RESULTS.md).
 
 ## Policies in this demo
 
@@ -89,10 +99,17 @@ words and says so.
   bound (in "50 - 77" the 50 may only be a lower bound and the 77 an upper one), and that the logic uses every
   criterion once; it cannot check that the questions and the logic mean what the policy means (a plan could register
   logic stricter than its text). Policies are public and can never be changed, so anyone can read them.
-- The reader is strict on purpose: it gives MISSING_INFO for some ordinary wordings too ("AHI 22 events per hour,
-  CPAP recommended", "BMI 41, up from 38", "67 years, female"), and these cost a human review.
+- The reader is strict on purpose: it gives MISSING_INFO for many ordinary wordings too. In the third review's set
+  of 145 ordinary wordings, 53 are not read (for example "AHI 22 events per hour, CPAP recommended", "67-year-old
+  woman with no cough", "Former smoker; quit 8 years ago", "PSG on 11/02/2026: AHI 22", a line that starts with a
+  bullet sign). Each of these costs an addendum or a human review.
+- Code's word lists are not complete and cannot be. Each of the three reviews found new wordings, and each fix
+  added words. The second reader (the validators' own models) lowers the chance that a new wording pays, but it is
+  an Artificial Intelligence Agent reading, not a proof.
 - The visit date and the note are the provider's own statements. Code checks only that the date is real and within
-  the last year; "years since quitting" from a quit year is known only to within a year.
+  the last year; "years since quitting" from a quit year is known only to within a year, "quit N years ago" is read
+  as N to N+1 years, and the year used is the one of the visit date the provider gives (so a visit date a year
+  earlier can turn "quit in 2011" from 15 or 16 years into 14 or 15).
 - An S0 answer of "asks for a different procedure" from the validators' models, even a wrong one, sends the case to
   the human reviewer. S0 has not been run live.
 - A case sent to the human reviewer has no deadline in this demo.

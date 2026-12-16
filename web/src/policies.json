@@ -118,7 +118,15 @@
      "secondhand",
      "second-hand",
      "passive",
-     "exposure"
+     "exposure",
+     "marijuana",
+     "cannabis",
+     "chew",
+     "snuff",
+     "vap",
+     "e-cig",
+     "hookah",
+     "pipe"
     ],
     "valid": [
      0,
@@ -268,17 +276,22 @@
      "events"
     ],
     "exclude": [
-     "cpap",
-     "apap",
-     "bipap",
-     "bilevel",
      "pap",
+     "bilevel",
      "titrat",
      "residual",
      "treated",
      "treatment",
      "therapy",
-     "oral appliance"
+     "oral appliance",
+     "rem sleep",
+     "in rem",
+     "rem ahi",
+     "rem-ahi",
+     "(rem)",
+     "supine",
+     "positional",
+     "non-rem"
     ],
     "now": true,
     "valid": [
@@ -317,17 +330,22 @@
      "events"
     ],
     "exclude": [
-     "cpap",
-     "apap",
-     "bipap",
-     "bilevel",
      "pap",
+     "bilevel",
      "titrat",
      "residual",
      "treated",
      "treatment",
      "therapy",
-     "oral appliance"
+     "oral appliance",
+     "rem sleep",
+     "in rem",
+     "rem ahi",
+     "rem-ahi",
+     "(rem)",
+     "supine",
+     "positional",
+     "non-rem"
     ],
     "now": true,
     "valid": [
@@ -366,17 +384,22 @@
      "events"
     ],
     "exclude": [
-     "cpap",
-     "apap",
-     "bipap",
-     "bilevel",
      "pap",
+     "bilevel",
      "titrat",
      "residual",
      "treated",
      "treatment",
      "therapy",
-     "oral appliance"
+     "oral appliance",
+     "rem sleep",
+     "in rem",
+     "rem ahi",
+     "rem-ahi",
+     "(rem)",
+     "supine",
+     "positional",
+     "non-rem"
     ],
     "now": true,
     "valid": [
@@ -451,7 +474,14 @@
     ],
     "exclude": [
      "pregnan",
-     "postpartum"
+     "postpartum",
+     "starting",
+     "highest",
+     "lowest",
+     "peak",
+     "heaviest",
+     "goal",
+     "target"
     ],
     "now": true,
     "valid": [

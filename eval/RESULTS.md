@@ -65,9 +65,8 @@ a dissent were COVERED, so money moved on a split vote.
 
 ### What the independent reviews found in the code (not in the run)
 
-The held-out notes contain none of these wordings, and every stored live answer replays unchanged through v0.4 (114
-answers from dev-1 to dev-3 and heldout-1; one changes, from MISSING_INFO to the labelled COVERED). **v0.4 has not
-been run live yet.** The figures above are for v0.1.
+The held-out notes contain none of these wordings. **Neither v0.4 nor v0.5 has been run live yet.** The figures
+above are for v0.1.
 
 **First review (v0.1).** Bound words after or around a number ("AHI 15 or less", "between 10 and 20", "</= 15")
 were read as exact values; invisible characters could change what code read; the visit date was not checked; a
@@ -91,3 +90,45 @@ denies and never pays: a note that may ask for a different procedure goes to the
 what round 1 found not documented, or narrow a range; anything else goes to the human. All 78 of the second review's
 probes now give MISSING_INFO or the right verdict (`tests/test_v04.py`). The cost is that some ordinary wordings are
 not read either ("AHI 22 events per hour on CPAP titration", "BMI 41, up from 38") and go to MISSING_INFO.
+
+**Third review (v0.4, 16 December 2026, Extra effort; report in the project's review folder).** With answers the
+prompt asks for, 63 of its 103 probes paid a case the note did not support and 9 denied one. The causes: a line
+break, "...", "?" or an abbreviation not on the list ("abt.", "prob.", "c.") ended the clause, so no word check
+looked past it ("AHI 15 events per hour" then "or fewer" on the next line); words in parentheses after the name
+("AHI (at most) 15"); a quit year written with a bound ("quit smoking <2012") lost the bound in the formula; words
+missing from the lists ("at best", "shy of", "nearing", "wasnt", "mom", "REM AHI", "starting BMI"); a policy quote
+cut short could register a stricter or looser bound; "quit 15 years ago" was read as exactly 15. It also found that
+48 of 145 ordinary wordings were not read.
+
+**v0.5 (this code)** adds a second reader and closes those gaps:
+
+- **The model must say how each number is written** (`reads`: EXACT, LESS_THAN, AT_MOST, MORE_THAN, AT_LEAST,
+  RANGE or UNCLEAR). Code works out the same from its own reading. If the model says UNCLEAR, gives no reading, or
+  the two differ, the value is unknown (V_UNCLEAR, V_DISAGREE). A formula counts only if the model calls it EXACT.
+- Soft line breaks are joined before reading (a new line that starts with a label, a list mark or a date stays a
+  new line); "?" never ends a sentence, and a sentence with "?", "..", or any character outside ASCII is not read;
+  the abbreviation list is longer; only the measure's own names or a scoring rule ("4%") may stand in parentheses
+  after the name; the word lists are longer; a quit year must be a plain year; "quit N years ago" is read as N to
+  N+1 years; pack-years from a formula need exactly one smoking rate in the note and no word such as "on and off".
+- Policy registration reads the bound from the policy text around the quote too, so a quote cut short ("15 events
+  per hour" for "greater than or equal to 15 events per hour") cannot register a different bound.
+
+Checks, with a model whose reading agrees with code's (so they test code's reader on its own; the second reader can
+only add refusals): all of the first and second reviews' probes give MISSING_INFO or the right verdict; of the third
+review's 103 probes, 102 do, 17 of them by refusing a case the note in fact decides (MISSING_INFO where the truth is
+NOT_COVERED), and one careless answer still pays ("AHI 18 events per hour. That study was done in 2019."; the date
+is in the next sentence). Of the 145 ordinary wordings, 53 are not read (48 in v0.4). 513 tests pass
+(`tests/test_v05.py`, `tests/test_v05_contract.py`), and 8 runner tests in the live venv.
+
+What this does to the live record:
+
+- The 114 stored live answers (dev-1 to dev-3 and heldout-1) were given to the v0.1 prompt, which did not ask for
+  `reads`. Replayed as stored through v0.5, 100 of 114 change, all to MISSING_INFO, because every number is then
+  unknown. Replayed with readings that agree with code, 1 changes (dev-lung-05, from MISSING_INFO to the labelled
+  COVERED, as in v0.4). Whether live models give the readings code expects is not yet measured.
+- The fixes since v0.1 were written knowing the held-out notes, and `tests/test_oracle.py` checks code's reader on
+  them, so a v0.5 run on the held-out cases would not be blind. A blind test of v0.5 needs new cases written by
+  someone who has not seen the code.
+- The policy files keep their ids (`NCD-*-v2`); the lists of excluded words in them grew in v0.4 and v0.5. The
+  policy's `text_sha256` covers the policy's text only, so each deployed contract's own copy of the criteria
+  (`get_policy`) is the one that applies to its cases.

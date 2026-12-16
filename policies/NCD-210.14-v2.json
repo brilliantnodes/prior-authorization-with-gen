@@ -117,7 +117,15 @@
     "secondhand",
     "second-hand",
     "passive",
-    "exposure"
+    "exposure",
+    "marijuana",
+    "cannabis",
+    "chew",
+    "snuff",
+    "vap",
+    "e-cig",
+    "hookah",
+    "pipe"
    ],
    "valid": [
     0,

@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from tests.common import BARI, CPAP, LUNG, ROOT, C
+from tests.common import BARI, CPAP, LUNG, ROOT, C, agreeing_reads
 
 POL = {"NCD-210.14-v1": LUNG, "NCD-240.4-v1": CPAP, "NCD-100.1-v1": BARI}   # the record's ids; v2 is the same text and logic
 
@@ -76,6 +76,6 @@ CASES = [c for split in ("dev", "heldout") for c in json.loads((ROOT / "eval" / 
 def test_perfect_reader_reaches_the_label(c):
     pol = POL[c["policy"]]
     case = C.normalise_case({"service": c["service"], "visit_date": c["visit_date"], "note": c["note"]}, pol)
-    r = C.judge_raw(json.dumps(answer(c)), pol, case)
+    r = C.judge_raw(json.dumps(agreeing_reads(answer(c), pol, case)), pol, case)
     exp = c["expected"]
     assert (r["verdict"], r["reasons"]) == (exp["verdict"], exp["reasons"]), [(i["id"], i["code"]) for i in r["items"] if i["code"]]

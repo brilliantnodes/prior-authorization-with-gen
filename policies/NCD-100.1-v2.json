@@ -38,7 +38,14 @@
    ],
    "exclude": [
     "pregnan",
-    "postpartum"
+    "postpartum",
+    "starting",
+    "highest",
+    "lowest",
+    "peak",
+    "heaviest",
+    "goal",
+    "target"
    ],
    "now": true,
    "valid": [

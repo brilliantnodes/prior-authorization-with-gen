@@ -35,12 +35,12 @@ LUNG_NOTE = ("67-year-old woman seen for lung cancer screening. Former smoker, s
 
 def lung_answer(**over):
     a = {
-        "C1": {"status": "FOUND", "quote": "67-year-old woman", "value": "67"},
-        "C2": {"status": "FOUND", "quote": "67-year-old woman", "value": "67"},
+        "C1": {"status": "FOUND", "quote": "67-year-old woman", "value": "67", "reads": "EXACT"},
+        "C2": {"status": "FOUND", "quote": "67-year-old woman", "value": "67", "reads": "EXACT"},
         "C3": {"status": "MET", "quote": "Denies cough, hemoptysis, weight loss or chest pain"},
-        "C4": {"status": "FOUND", "quote": "smoked 1.5 packs per day for 30 years", "value": "", "formula": "1.5 * 30"},
+        "C4": {"status": "FOUND", "quote": "smoked 1.5 packs per day for 30 years", "value": "", "formula": "1.5 * 30", "reads": "EXACT"},
         "C5": {"status": "NOT_MET", "quote": "Former smoker"},
-        "C6": {"status": "FOUND", "quote": "quit in 2014", "value": "", "formula": "VISIT_YEAR - 2014"},
+        "C6": {"status": "FOUND", "quote": "quit in 2014", "value": "", "formula": "VISIT_YEAR - 2014", "reads": "EXACT"},
         "C7": {"status": "MET", "quote": "LDCT lung cancer screening ordered"},
         "C8": {"status": "MET", "quote": "Shared decision-making visit today: eligibility confirmed, decision aid used"},
     }
@@ -60,14 +60,17 @@ CPAP_NOTE = ("58-year-old man referred for snoring and witnessed apneas. Clinica
              "AHI 22 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.")
 
 
-def cpap_answer(ahi="22", quote="AHI 22 events per hour", **over):
+def cpap_answer(ahi="22", quote="AHI 22 events per hour", reads=None, **over):
+    """reads: how the model says the note writes the AHI. Left out, it is EXACT for the default note's plain "AHI 22
+    events per hour" and not given otherwise (judge() then fills in code's own reading)."""
+    r = reads if reads is not None else ("EXACT" if (ahi, quote) == ("22", "AHI 22 events per hour") else None)
     a = {
         "C1": {"status": "MET", "quote": "Diagnosis: obstructive sleep apnea"},
         "C2": {"status": "MET", "quote": "Clinical evaluation: history and exam done"},
         "C3": {"status": "MET", "quote": "Attended PSG performed in a sleep laboratory, ordered by Dr. Lee"},
-        "C4": {"status": "FOUND", "quote": quote, "value": ahi},
-        "C5": {"status": "FOUND", "quote": quote, "value": ahi},
-        "C6": {"status": "FOUND", "quote": quote, "value": ahi},
+        "C4": dict({"status": "FOUND", "quote": quote, "value": ahi}, **({"reads": r} if r is not None else {})),
+        "C5": dict({"status": "FOUND", "quote": quote, "value": ahi}, **({"reads": r} if r is not None else {})),
+        "C6": dict({"status": "FOUND", "quote": quote, "value": ahi}, **({"reads": r} if r is not None else {})),
         "C7": {"status": "MET", "quote": "excessive daytime sleepiness"},
     }
     for k, v in over.items():
@@ -88,7 +91,7 @@ BARI_NOTE = ("44-year-old woman, BMI 41.2 kg/m2. Type 2 diabetes on metformin, h
 
 def bari_answer(**over):
     a = {
-        "C1": {"status": "FOUND", "quote": "BMI 41.2 kg/m2", "value": "41.2"},
+        "C1": {"status": "FOUND", "quote": "BMI 41.2 kg/m2", "value": "41.2", "reads": "EXACT"},
         "C2": {"status": "MET", "quote": "Type 2 diabetes on metformin"},
         "C3": {"status": "MET", "quote": "Completed a 6-month medically supervised weight loss program without lasting weight loss"},
     }
@@ -103,6 +106,30 @@ def bari_case(note=BARI_NOTE, **kw):
     return raw
 
 
+def agreeing_reads(answer, policy, case):
+    """v0.5: an answer whose FOUND numbers carry no "reads" gets the reading code itself makes of them, as if the
+    validator's model agreed with code. Tests written before v0.5 therefore still test code's own reader on its own
+    (the second reader adds nothing); tests of the second reader give "reads" explicitly."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("criteria"), list):
+        return answer
+    kinds = {c["id"]: c for c in policy["criteria"] if c["kind"] == "NUMBER"}
+    note_l = C.join_soft_lines(C.fold_lines(C.note_text(case)))
+    out = []
+    for e in answer["criteria"]:
+        e = dict(e)
+        c = kinds.get(e.get("id"))
+        if c is not None and e.get("status") == "FOUND" and "reads" not in e:
+            kind = "EXACT"
+            if not (str(e.get("formula") or "").strip() and str(e.get("value") or "") == ""):
+                import re as _re
+                m = _re.search(r"[0-9]+(?:\.[0-9]+)?", str(e.get("value", "")))
+                iv, _code = C.value_in_quote(note_l, str(e.get("quote", "")), m.group(0) if m else "x", c)
+                kind = C.kind_of(iv) if iv is not None else "EXACT"
+            e["reads"] = kind
+        out.append(e)
+    return dict(answer, criteria=out)
+
+
 def judge(policy, raw_case, answer):
     case = C.normalise_case(raw_case, policy)
-    return C.judge_raw(json.dumps(answer), policy, case), case
+    return C.judge_raw(json.dumps(agreeing_reads(answer, policy, case)), policy, case), case

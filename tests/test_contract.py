@@ -161,7 +161,7 @@ def test_not_covered_releases_hold(env):
     setup_plan(env)
     note = bari_case()["note"].replace("BMI 41.2", "BMI 32.4")
     r = open_case(env, raw=bari_case(note, denial={"criteria": ["C1"], "text": "BMI below 35"}))
-    say(env, bari_answer(C1={"status": "FOUND", "quote": "BMI 32.4 kg/m2", "value": "32.4"}))
+    say(env, bari_answer(C1={"status": "FOUND", "quote": "BMI 32.4 kg/m2", "value": "32.4", "reads": "EXACT"}))
     out = call(env, "review", r["case_id"], who="doc")
     assert (out["verdict"], out["reasons"], out["state"], out["denial_check"]) == ("NOT_COVERED", ["C1"], "RELEASED", "DENIAL_SUPPORTED")
     p = env.c.get_plan("demo-plan")
@@ -269,7 +269,7 @@ def test_validator_with_other_reasons_rejects(env):
     setup_plan(env)
     note = bari_case()["note"].replace("BMI 41.2", "BMI 32.4")
     r = open_case(env, raw=bari_case(note))
-    say(env, bari_answer(C1={"status": "FOUND", "quote": "BMI 32.4 kg/m2", "value": "32.4"}))
+    say(env, bari_answer(C1={"status": "FOUND", "quote": "BMI 32.4 kg/m2", "value": "32.4", "reads": "EXACT"}))
     call(env, "review", r["case_id"], who="doc")
     say(env, bari_answer(C1={"status": "FOUND", "quote": "BMI 32.4 kg/m2", "value": "32.4"},
                          C3={"status": "NOT_MET", "quote": "without lasting weight loss"}))
@@ -301,7 +301,7 @@ def test_operator_flip_in_leader_is_caught(env):
     setup_plan(env)
     note = CPAP_NOTE.replace("AHI 22 events per hour", "AHI <5 events per hour")
     r = open_case(env, policy=CPAP_ID, raw=cpap_case(note))
-    say(env, cpap_answer("5", "AHI <5 events per hour"))
+    say(env, cpap_answer("5", "AHI <5 events per hour", reads="LESS_THAN"))
     out = call(env, "review", r["case_id"], who="doc")
     assert out["verdict"] == "NOT_COVERED"
     lead = copy.deepcopy(json.loads(json.dumps(env.vm._captured_validators[-1][0])))

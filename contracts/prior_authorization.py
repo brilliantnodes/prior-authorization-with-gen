@@ -51,14 +51,16 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.4 (16 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.5 (16 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
+# how the note writes a number, in the validator's model's own words; code must read it the same way
+READS = ("EXACT", "LESS_THAN", "AT_MOST", "MORE_THAN", "AT_LEAST", "RANGE", "UNCLEAR")
 OPS = (">=", ">", "<=", "<", "==")
 KINDS = ("FACT", "NUMBER")
 # why code set a criterion to unknown although the model answered (or "" when the model's answer stands)
-ITEM_CODES = ("", "M_NOT_DOCUMENTED", "M_CONFLICTING", "Q_SHORT", "Q_LONG", "Q_NOT_IN_NOTE", "Q_EDGE", "V_NOT_IN_QUOTE",
+ITEM_CODES = ("", "V_UNCLEAR", "V_DISAGREE", "M_NOT_DOCUMENTED", "M_CONFLICTING", "Q_SHORT", "Q_LONG", "Q_NOT_IN_NOTE", "Q_EDGE", "V_NOT_IN_QUOTE",
               "V_AMBIGUOUS", "V_BAD", "F_BAD", "F_NOT_ALLOWED", "F_NUMBER_NOT_IN_QUOTE", "N_BETWEEN",
               "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "A_HUMAN", "Q_UNVERIFIED", "S_FLAGGED")
 DERIVE_KINDS = (False, "pack_years", "years_since")
@@ -80,7 +82,7 @@ INF = float("inf")
 
 ZERO_WIDTH = ("​", "‌", "‍", "⁠", "﻿", "­", "‪", "‫", "‬", "‭",
               "‮", "⁦", "⁧", "⁨", "⁩", "‎", "‏", "؜")
-FOLD = {"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "“": '"', "”": '"',
+FOLD = {"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "`": "'", "´": "'", "“": '"', "”": '"',
         "„": '"', "″": '"', "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-",
         "―": "-", "−": "-", "˗": "-", "﹣": "-", "－": "-", "➖": "-",
         " ": " ", "　": " ", " ": " ", " ": " ", "\t": " ", "\r": " ", "\n": " ",
@@ -92,6 +94,7 @@ BOUND_WORDS = (
     ("greater than or equal to", ">="), ("less than or equal to", "<="), ("more than", ">"), ("greater than", ">"),
     ("less than", "<"), ("fewer than", "<"), ("at least", ">="), ("at most", "<="), ("no more than", "<="),
     ("no less than", ">="), ("not more than", "<="), ("not less than", ">="), ("in excess of", ">"), ("up to", "<="),
+    ("within the last", "<="), ("within", "<="),
     ("under", "<"), ("over", ">"), ("below", "<"), ("above", ">"), ("exceeding", ">"), ("nearly", "~"),
     ("approximately", "~"), ("approx.", "~"), ("approx", "~"), ("about", "~"), ("around", "~"), ("roughly", "~"),
     ("almost", "~"), ("circa", "~"), ("ca.", "~"),
@@ -371,38 +374,49 @@ LINK_WORDS = ("of", "was", "is", "are", "on", "the", "a", "an", "today", "todays
               "documented", "value", "level")
 # words that change what a number means when they stand just before it (four words, or the end of the clause before)
 _CMP = (r"less|more|fewer|greater|higher|lower|bigger|smaller|than|under|over|above|below|beneath|exceed\w*|least|most|"
-        r"maximum|minimum|max|min|within|approx\w*|appr|apx|roughly|circa|estimated?|est|range|ranges|ranging|between|"
-        r"through|thru|either|or|nor|versus|vs|plus|minus|lt|gt|le|ge|borderline")
-NEAR_BEFORE = re.compile(r"\b(?:" + _CMP + r"|up to|upto|about|around|nearly|almost|ca|close|from|mid|high|low|upper|"
-                         r"many|much|few|little|just|barely|peak|highest|lowest|average|averaged|mean|median|best|worst|"
-                         r"usual|usually|typical|typically)\b|[<>=~+&]")
+        r"maximum|minimum|max|min|within|approx\w*|appr|apx|appx|aprox|aprx|abt|roughly|circa|estimated?|est|estd|"
+        r"range|ranges|ranging|between|through|thru|either|or|nor|versus|vs|plus|minus|lt|gt|le|ge|borderline|best|"
+        r"bound|bounds|ceiling|floor|cap|capped|rounded|rounding|ballpark|overestimat\w*|underestimat\w*|guess\w*|"
+        r"near|nearly|nearing|approaching|shy|upward|upwards|odd|ish|tops|thereabouts|prob|poss")
+NEAR_BEFORE = re.compile(r"\b(?:" + _CMP + r"|up to|upto|about|around|almost|ca|close|from|mid|high|low|upper|"
+                         r"many|much|few|little|just|barely|peak|highest|lowest|average|averaged|mean|median|worst|"
+                         r"usual|usually|typical|typically)\b|\bc\.|[<>=~+&]")
 # words that change it when they stand just after it (four words, the start of the next clause after a , or ;, and
 # every clause that continues it: "AHI 15, or fewer")
-NEAR_AFTER = re.compile(r"\b(?:" + _CMP + r"|up|upward|upwards|ish|tops|thereabouts|odd|change)\b|[<>=~+&]")
-# and anywhere later in its clause (before another number): the words that only bound or round a value
-FAR_AFTER = re.compile(r"\b(?:less|more|fewer|greater|higher|lower|above|below|beneath|under|over|exceed\w*|least|most|"
-                       r"maximum|minimum|max|min|up|upward|upwards|plus|minus|approx\w*|roughly|circa|estimated?|est|"
-                       r"ish|tops|thereabouts|lt|gt|le|ge|borderline|peak|highest|lowest|heaviest|lightest)\b|[<>=~+&]")
+NEAR_AFTER = re.compile(r"\b(?:" + _CMP + r"|up|change)\b|[<>=~+&]")
+# and anywhere later in its clause
+FAR_AFTER = re.compile(r"\b(?:" + _CMP + r"|up|peak|highest|lowest|heaviest|lightest|so|take)\b|[<>=~+&]")
+_NEG = (r"no|not|never|none|nor|neither|denies|denied|deny|without|absent|negative|fail|failed|fails|failing|unable|"
+        r"cannot|lacks|lacking|short|missed|\w+n't|didnt|doesnt|isnt|wasnt|werent|hasnt|havent|hadnt|cant|wont|"
+        r"couldnt|shouldnt|wouldnt|dont|arent|aint")
 # words that change it anywhere in its clause: negation, condition or doubt, someone else
 CLAUSE = re.compile(
-    r"\b(?:no|not|never|none|nor|neither|denies|denied|deny|without|absent|negative|fail|failed|fails|failing|unable|"
-    r"cannot|lacks|lacking|short|missed|\w+n't|if|unless|whether|goal|target|threshold|cut-?off|criteria|criterion|"
+    r"\b(?:" + _NEG + r"|if|unless|whether|goal|target|threshold|cut-?off|criteria|criterion|"
     r"required|requires?|requirement|needs?|needed|must|should|would|could|may|might|expected|predicted|ideal|desired|"
     r"aim|pending|unknown|unavailable|n/a|tbd|unclear|uncertain|possible|possibly|probable|probably|likely|suspected|"
-    r"presumed|rule out|r/o|family|mother|father|sister|brother|son|daughter|wife|husband|spouse|partner|sibling|"
-    r"parents?|relatives?|fh|friend|perhaps|maybe|unconfirmed|unverified|questionable|doubtful|disputed|estimate|"
-    r"estimates|guess|guessed|recall|recalls|recalled|recollection|reportedly|allegedly|apparently|normal|reference|"
-    r"limit|limits|cutpoint|eligible|eligibility|qualif\w*)\b|\?")
+    r"presumed|rule out|r/o|family|mother|father|mom|mum|dad|sister|brother|son|daughter|wife|husband|spouse|partner|"
+    r"sibling|parents?|relatives?|fh|friend|aunt|uncle|grand\w*|cousin|child|children|kid|kids|niece|nephew|twin|"
+    r"perhaps|maybe|unconfirmed|unverified|questionable|doubtful|disputed|estimate|estimates|guess|guessed|recall|"
+    r"recalls|recalled|recollection|reportedly|allegedly|alleged|apparently|normal|reference|limit|limits|cutpoint|"
+    r"eligible|eligibility|qualif\w*|unreliable|invalid|inaccurate|error|erroneous|suspect|retracted|wrong)\b|\?|\.\.")
 # for a value that must be current (AHI, BMI, age): words or dates that move it in time
 TEMPORAL = re.compile(r"\b(?:ago|previous|previously|prior|before|after|since|until|last|earlier|later|then|past|"
                       r"used to|baseline|initial|initially|once|when|while|during|back|pre-?op\w*|post-?op\w*|"
-                      r"pre-?surgery|post-?surgery|at (?:the )?age|age of|yesterday|jan|january|feb|february|mar|march|"
+                      r"pre-?surgery|post-?surgery|at (?:the )?age|age of|yesterday|starting|start|prev|will|turning|"
+                      r"turns|turn|soon|next|yet|upcoming|future|planned|by then|jan|january|feb|february|mar|march|"
                       r"apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|"
-                      r"december|(?:19|20)[0-9]{2})\b|[0-9]+/[0-9]+")
+                      r"december|(?:19|20)[0-9]{2})\b|[0-9]+/[0-9]+|'[0-9]{2}\b")
 TEMPORAL_BEFORE = re.compile(r"\b(?:former|formerly|old|older|original|originally|highest|lowest|peak)\b")
+# the pack-year formula only reads a steady habit
+UNSTEADY = re.compile(r"\b(?:on and off|on-and-off|off and on|intermittent\w*|sometimes|occasional\w*|at times|"
+                      r"weekends?|social\w*|some days|most days|binge\w*|varied|varies|varying|cut down|cut back|"
+                      r"reduced|increased|decreased|then|later|before that|after that|previously|up to|down to)\b")
 CONTINUE = ("or", "nor", "not", "never", "either", "than", "except", "unless", "if", "versus", "vs", "to", "through", "thru")
 CONDITIONAL = re.compile(r"^(?:[a-z/ ]{0,20}: )?(?:if|unless|whether|should|when|once|assuming|provided)\b")
-ABBREV = ("approx", "appr", "apx", "est", "ca", "vs", "max", "min", "dr", "mr", "mrs", "ms", "pt", "e.g", "i.e", "etc")
+ABBREV = ("approx", "appr", "appx", "aprox", "aprx", "apprx", "abt", "est", "estd", "estim", "prob", "poss", "susp",
+          "circ", "ca", "c", "cca", "e.g", "i.e", "etc", "resp", "hist", "vs", "pt", "pts", "dr", "mr", "mrs", "ms", "yo",
+          "y.o", "yrs", "yr", "wk", "wks", "mo", "mos", "hx", "dx", "tx", "rx", "sx", "no", "nr", "av", "avg", "max",
+          "min", "a", "an", "prev", "approx", "orig", "init")
 ALT_AFTER = re.compile(r"^ ?(?:-|/|to|through|thru|and|or|vs|versus|x|\*|~|\+) ?[0-9]")
 NUMP = r"[0-9]+(?:\.[0-9]+)?"
 END = r"(?=$|[ \n;:.!?()\[\]]|,(?![0-9]))(?!\.[0-9])"
@@ -413,16 +427,33 @@ def _alts(words) -> str:
 
 
 def _boundary_at(text: str, i: int) -> bool:
-    """A clause ends at text[i]: a line break, , ; ! ? or a full stop followed by a space (not after an abbreviation)."""
+    """A clause ends at text[i]: a line break, , ; ! or a full stop followed by a space, unless the word before the stop
+    is an abbreviation (ABBREV: "abt. 20" and "c. 20" do not end a sentence; nor does "..."). A "?" never ends a
+    clause: it stays in it, and every check fails on it."""
     ch = text[i]
-    if ch in "\n,;!?":
+    if ch in "\n,;!":
         return True
-    if ch == "." and (i + 1 == len(text) or text[i + 1] in " \n"):
+    if ch == "." and (i + 1 == len(text) or text[i + 1] in " \n") and not (i > 0 and text[i - 1] == "."):
         j = i
-        while j > 0 and (text[j - 1].isalpha() or text[j - 1] == "."):
+        while j > 0 and (text[j - 1].isalnum() or text[j - 1] == "."):
             j -= 1
         return text[j:i] not in ABBREV
     return False
+
+
+def join_soft_lines(text: str) -> str:
+    """A line break that does not start a new item is read as a space (a line wrapped inside a sentence, as pasted from
+    a report): it ends nothing. A line break stays only before a line that starts with a label ("Plan:"), a list mark
+    or a date. Same length, same places."""
+    out = list(text)
+    for m in re.finditer(r"\n", text):
+        nxt = text[m.end():m.end() + 48]
+        if re.match(r"(?:[a-z][a-z0-9 /&()'-]{0,40}:|[-*\u2022]|[0-9]{1,2}[.)] |(?:19|20)[0-9]{2}-[0-9]{2})", nxt):
+            continue
+        if re.search(r"(?:^|\n)visit date: [0-9]{4}-[0-9]{2}-[0-9]{2}$", text[:m.start()]):
+            continue    # the visit date line note_text() puts first
+        out[m.start()] = " "
+    return "".join(out)
 
 
 def _clause(text: str, a: int, b: int):
@@ -460,53 +491,56 @@ def _before_digit(words: list) -> list:
 
 
 def context_ok(text: str, a: int, b: int, now: bool, exclude=()) -> bool:
-    """Nothing around the plain span text[a:b] changes what its number means (see NEAR_BEFORE, NEAR_AFTER, CLAUSE,
-    TEMPORAL), and no word the criterion excludes (exclude: word starts, "cpap" for an AHI measured on CPAP) stands in
-    its sentence."""
+    """Nothing around the plain span text[a:b] changes what its number means (see NEAR_BEFORE, NEAR_AFTER, FAR_AFTER,
+    CLAUSE, TEMPORAL), and no word the criterion excludes (exclude: parts of words, "pap" for an AHI measured on CPAP,
+    APAP or AutoPAP) stands in its sentence. A short clause just before or after (four words or fewer, after a , or ;)
+    is read as part of this one ("Two years ago, BMI 45"; "AHI 15, at most"); a longer one is its own statement, and
+    only its nearest words are checked for comparison words. The sentence may hold no character outside ASCII."""
     ca, base, cb = _clause(text, a, b)
-    nxt, short, nw = "", False, []
+    sa, sb = _sentence_start(text, a), _sentence_end(text, b)
+    if any(ord(ch) > 126 for ch in text[sa:sb]) or "?" in text[sa:sb] or ".." in text[max(0, sa - 3):sb + 3]:
+        return False
+    nxt, nw, short_n = "", [], False
     if base < len(text) and text[base] in ",;":
         k = base + 1
         while k < len(text) and not _boundary_at(text, k):
             k += 1
         nw = _words(text[base + 1:k])
-        nxt, short = " ".join(_before_digit(nw)[:4]), len(nw) <= 4
-    prev = ""
+        nxt, short_n = " ".join(_before_digit(nw)[:4]), len(nw) <= 4
+    pw, short_p = [], False
     if ca > 0 and text[ca - 1] in ",;":
         k = ca - 1
         while k > 0 and not _boundary_at(text, k - 1):
             k -= 1
-        prev = " ".join(_words(text[k:ca - 1])[-3:])
-    if any(ord(ch) > 126 for ch in text[ca:cb]):
-        return False
-    # a short clause after a , or ; is read as part of this one ("AHI 15, two years ago"); a longer one is its own
-    # statement and only its first words are checked for comparison words
-    before = prev + " | " + " ".join(_words(text[ca:a])[-4:])
+        pw = _words(text[k:ca - 1])
+        short_p = len(pw) <= 4
+    # before the span: the last six words of its sentence (across commas) for comparison words, and the whole sentence
+    # so far for negation, doubt, condition, other people and (for a current value) time
+    before = " ".join(pw[-3:]) + " | " + " ".join(_words(text[sa:a])[-6:])
     after = " ".join(_before_digit(_words(text[b:base]))[:4]) + " | " + nxt + " | " + text[base:cb]
-    rest = text[ca:a] + " | " + text[b:cb] + " | " + (" ".join(nw) if short else "")
-    if base < len(text) and text[base] == "?":
-        return False
-    far = " ".join(_before_digit(_words(text[b:base])))
+    # after it: its clause, the clauses that continue it, and the next clause after a , or ;
+    far = " ".join(_words(text[b:base])) + " | " + text[base:cb] + " | " + " ".join(_before_digit(nw))
+    rest = (" ".join(pw) if short_p else "") + " | " + text[sa:a] + " | " + text[b:cb] + " | " + " ".join(nw)
+    rest_now = (" ".join(pw) if short_p else "") + " | " + text[sa:a] + " | " + text[b:cb] + " | " + (" ".join(nw) if short_n else "")
     if NEAR_BEFORE.search(before) or NEAR_AFTER.search(after) or FAR_AFTER.search(far) or CLAUSE.search(rest):
         return False
-    if now and (TEMPORAL.search(rest) or TEMPORAL_BEFORE.search(text[ca:a])):
+    if now and (TEMPORAL.search(rest_now) or TEMPORAL_BEFORE.search(text[ca:a])):
         return False
-    sa, sb = _sentence_start(text, a), _sentence_end(text, b)
-    if exclude and re.search(r"\b(?:" + _alts(exclude) + r")", text[sa:sb]):
+    if exclude and any(w in text[sa:sb] for w in exclude):
         return False
     return not CONDITIONAL.match(text[sa:a].lstrip(" \n"))
 
 
 def _sentence_start(text: str, a: int) -> int:
     i = a
-    while i > 0 and not (text[i - 1] == "\n" or text[i - 1] in ";!?" or (text[i - 1] == "." and _boundary_at(text, i - 1))):
+    while i > 0 and not (text[i - 1] in "\n;!" or (text[i - 1] == "." and _boundary_at(text, i - 1))):
         i -= 1
     return i
 
 
 def _sentence_end(text: str, b: int) -> int:
     j = b
-    while j < len(text) and not (text[j] == "\n" or text[j] in ";!?" or (text[j] == "." and _boundary_at(text, j))):
+    while j < len(text) and not (text[j] in "\n;!" or (text[j] == "." and _boundary_at(text, j))):
         j += 1
     return j
 
@@ -521,7 +555,8 @@ def measure_spans(text: str, crit: dict, year: bool = False) -> list:
     if names:
         unit = (r"(?: ?-?(?P<unit>" + _alts(units) + r"))" + ("" if crit.get("unit_required") and not year else "?")) if units and not year else ""
         num = r"(?P<n1>[0-9]{4})" if year else r"(?P<n1>" + NUMP + r")(?: ?(?:-|to) ?(?P<n2>" + NUMP + r"))?"
-        rx = (r"(?<![a-z0-9])(?:" + _alts(names) + r")(?![a-z0-9])(?: ?\((?:[a-z][a-z -]*|[34]%)\))?" + link + r"{0,6}" +
+        paren = r"(?: ?\((?:" + _alts(names) + r"|[34]% ?(?:rule|criteria|scoring)?)\))?"
+        rx = (r"(?<![a-z0-9])(?:" + _alts(names) + r")(?![a-z0-9])" + paren + link + r"{0,6}" +
               r"(?: ?(?P<op><=|>=|<|>|=))? ?" + num + unit + END)
         for m in re.finditer(rx, text):
             out.append(m)
@@ -561,6 +596,18 @@ def _span_interval(text: str, m, crit: dict, n2):
         if not any(c in text[sa:sb] for c in ctx):
             return None
     return iv
+
+
+def kind_of(iv) -> str:
+    """How an interval is written, in the words the model uses for "reads"."""
+    lo, lc, hi, hc = iv
+    if lo == hi:
+        return "EXACT"
+    if lo == -INF:
+        return "AT_MOST" if hc else "LESS_THAN"
+    if hi == INF:
+        return "AT_LEAST" if lc else "MORE_THAN"
+    return "RANGE"
 
 
 def in_range(interval, crit: dict) -> bool:
@@ -611,6 +658,7 @@ def value_in_quote(note_l: str, quote: str, value: str, crit: dict):
 
 # ---------------------------------------------------------------- derived values (pack-years, years since quitting)
 
+RATE_NUM = re.compile(r"(?<![a-z])" + NUMP + r" ?(?:-|/)? ?(?:packs?|ppd|cigarettes?|cigs?|pk|pks)(?![a-z])")
 PACK_RE = re.compile(
     r"(?<![0-9./a-z-])(?P<r>" + NUMP + r") ?(?:(?P<k>packs?|cigarettes?|cigs?) ?(?:a|per|each|every|/) ?day|"
     r"(?P<k2>packs?|cigarettes?|cigs?) daily|(?P<ppd>ppd))(?:,? ?(?:for|x|over) )(?:the (?:past|last) )?"
@@ -639,6 +687,8 @@ def formula_value(note_l: str, quote: str, formula: str, visit_year: int, crit: 
         got = [read_value(note_l, s, e, crit, year=True) for s, e in toks]
         if any(code for _iv, code in got):
             return None, next(code for _iv, code in got if code)
+        if any(iv[0] != iv[2] for iv, _code in got):     # "quit <2012", "quit after 2005": not one year
+            return None, "V_AMBIGUOUS"
         if not 1900 <= y <= visit_year:
             return None, "V_OUT_OF_RANGE"
         v = visit_year - y
@@ -658,6 +708,7 @@ def formula_value(note_l: str, quote: str, formula: str, visit_year: int, crit: 
                 sa = _sentence_start(note_l, pm.start())
                 sb = _sentence_end(note_l, pm.end())
                 ok = (context_ok(note_l, pm.start(), pm.end(), False, crit.get("exclude") or ()) and len(RATE_ANY.findall(note_l[sa:sb])) == 1 and
+                      len(RATE_NUM.findall(note_l)) == 1 and not UNSTEADY.search(note_l[sa:sb]) and
                       not ALT_AFTER.match(note_l[pm.end():pm.end() + 12]))
                 found.append((r, y, cig, ok))
         vals = [x for r, y, _c, _ok in found for x in (r, y)]
@@ -742,9 +793,15 @@ def normalise_policy(p) -> dict:
             spots = [(s0, e0) for s0, e0 in tokens_in(pq_f, 0, len(pq_f)) if _num(pq_f[s0:e0]) == float(th)]
             if not spots:
                 raise ValueError(f"{cid}: the threshold must be written in the criterion's own policy words")
-            # where the policy words write a bound on the threshold, it must be the registered operator
+            # where the policy words write a bound on the threshold, it must be the registered operator: read in the
+            # quote and in the policy text around every place the quote stands (a quote cut short before "at least"
+            # still has the bound the policy writes)
             implied = {(v[0], v[1], v[2], v[3]) for v in (number_at(pq_f, s0, e0) for s0, e0 in spots) if v is not None}
-            if implied and not any(_implies(iv, op, float(th)) for iv in implied):
+            for i in find_all(text_f, pq_f):
+                implied |= {(v[0], v[1], v[2], v[3]) for v in (number_at(text_f, i + s0, i + e0) for s0, e0 in spots)
+                            if v is not None}
+            bounded = [iv for iv in implied if iv[0] != iv[2]]      # a plain number says nothing against any operator
+            if bounded and not all(_implies(iv, op, float(th)) for iv in bounded):
                 raise ValueError(f"{cid}: op must be the bound the policy words write")
             derive = c.get("derive", False)
             if derive not in DERIVE_KINDS:
@@ -761,6 +818,9 @@ def normalise_policy(p) -> dict:
                 raise ValueError(f"{cid}: unit_required needs units")
             if not before and not after:
                 raise ValueError(f"{cid}: give the names of the measure (before) or its units (after)")
+            words = [w for w in [str(unit), str(measure)] + before + after + units if w]
+            if not any(fold(w) in pq_f for w in words):
+                raise ValueError(f"{cid}: the policy words must name the measure or its unit")
             if not isinstance(valid, list) or len(valid) != 2 or \
                     not all(not isinstance(x, bool) and isinstance(x, (int, float)) for x in valid) or not valid[0] < valid[1]:
                 raise ValueError(f"{cid}: valid: [lowest, highest] plausible value")
@@ -808,7 +868,17 @@ Rules:
 - NUMBER criteria: do NOT compare with the threshold yourself. status FOUND with "value" = the number exactly as it
   is written in your quote (digits only, no sign words), or NOT_DOCUMENTED, or CONFLICTING (two different values for
   the same measure at the same time). A bound or range is still FOUND: for "AHI <5" or "at least 15 events" give
-  the number ("5", "15") and keep the sign or words in the quote; the bound is read from the quote.
+  the number ("5", "15") and keep the sign or words in the quote.
+  With FOUND, "reads" says how the note writes that number:
+    EXACT     this exact number, stated as this patient's own value of the measure the criterion asks for (now, for
+              age, BMI and the AHI of the sleep test; the total history, for pack-years), with nothing that changes it;
+    LESS_THAN, AT_MOST, MORE_THAN, AT_LEAST   only a bound ("AHI <5" is LESS_THAN, "15 or less" is AT_MOST,
+              "more than 30" is MORE_THAN, "at least 15" is AT_LEAST);
+    RANGE     a range ("AHI 10-20"), and the value is one of its ends;
+    UNCLEAR   anything else: approximate, estimated, rounded or "about"; one of several values or alternatives;
+              negated, hypothetical, conditional, planned or future; a goal, target, normal value or cut-off; someone
+              else's value; a past or other-time value where the criterion asks for a current one; an AHI measured on
+              treatment (CPAP, APAP, an oral appliance) or for part of the night only (REM, supine); or any doubt.
   Put the measure's name or unit in the quote with the number ("AHI 18 events per hour", "53-year-old").
   For years since quitting, give a number only when the note says "N years ago"; if it gives the year, use the year
   formula below; if it gives months or an age, still answer FOUND with the number (code decides).
@@ -816,10 +886,11 @@ Rules:
   day and years smoked, give "formula": "P * Y" (for example "1.5 * 30") or "C / 20 * Y" (for example "30 / 20 * 25"),
   with the numbers as written in your quote. If it says "year formula allowed" and the note gives only the year the
   patient quit, give "formula": "VISIT_YEAR - 2014" (with that year). Then give "value": "" and put the passage with
-  all the parts in the quote.
+  all the parts in the quote. "reads" is EXACT only if the note states those parts plainly for the whole history
+  (one steady rate, or one quit year); otherwise UNCLEAR.
 
 Answer with JSON only:
-{"criteria": [{"id": "C1", "status": "...", "quote": "...", "value": "", "formula": ""}, ...]}
+{"criteria": [{"id": "C1", "status": "...", "quote": "...", "value": "", "formula": "", "reads": ""}, ...]}
 One entry per criterion (S0 first), in order, every criterion exactly once.
 """
 
@@ -902,7 +973,7 @@ def read_items(raw, policy: dict, case: dict):
     by.setdefault(SERVICE_ITEM, {"id": SERVICE_ITEM, "status": "NOT_DOCUMENTED"})
     if sorted(by) != sorted(want + [SERVICE_ITEM]):
         return None, "M_SCHEMA"
-    note_l = fold_lines(note_text(case))
+    note_l = join_soft_lines(fold_lines(note_text(case)))
     note_f = note_l.replace("\n", " ")
     vy = int(case["visit_date"][:4])
     prior = case.get("prior") or {}
@@ -914,8 +985,9 @@ def read_items(raw, policy: dict, case: dict):
         rv = e.get("value", "")
         rv = ("" if rv is None or isinstance(rv, (dict, list)) else str(rv).strip())[:24]
         formula = (e.get("formula") if isinstance(e.get("formula"), str) else "")[:80]
-        item = {"id": c["id"], "status": st, "quote": "", "value": "", "formula": "", "truth": None, "code": "",
-                "interval": None}
+        reads = str(e.get("reads", "")).strip().upper()[:12]
+        item = {"id": c["id"], "status": st, "quote": "", "value": "", "formula": "", "reads": "", "truth": None,
+                "code": "", "interval": None}
         if st not in (FACT_STATUSES if c["kind"] == "FACT" else NUMBER_STATUSES):
             return None, "M_SCHEMA"
         if st == "NOT_DOCUMENTED":
@@ -930,15 +1002,27 @@ def read_items(raw, policy: dict, case: dict):
             item["truth"] = st == "MET"
         else:
             item["quote"] = quote
+            item["reads"] = reads if reads in READS else ""
             if formula.strip() and rv == "":
                 item["formula"] = formula
                 iv, code = formula_value(note_l, quote, formula, vy, c) if c["derive"] else (None, "F_NOT_ALLOWED")
+                kind = "EXACT"
             else:
                 # a value written with its sign or bound ("<5", ">=15 events") is read by its number only; the bound
                 # is always read from the note itself
                 item["value"] = rv
                 m = re.search(r"[0-9]+(?:\.[0-9]+)?", rv)
                 iv, code = value_in_quote(note_l, quote, m.group(0) if m else rv, c)
+                kind = kind_of(iv) if iv is not None else ""
+                if iv is not None and not code and c["derive"] == "years_since" and kind == "EXACT":
+                    iv = (iv[0], True, iv[0] + 1, False)     # "quit 8 years ago": 8 years or more, under 9
+            # two readers must agree: the validator's model says how the note writes the number, and code must
+            # have read it the same way; anything the model calls UNCLEAR is unknown
+            if iv is not None and not code:
+                if item["reads"] in ("", "UNCLEAR"):
+                    iv, code = None, "V_UNCLEAR"
+                elif item["reads"] != kind:
+                    iv, code = None, "V_DISAGREE"
             item["code"] = code
             item["interval"] = iv
             if iv is not None and not code:
@@ -1046,7 +1130,7 @@ def agree(mine: dict, leader: dict) -> bool:
 
 
 RESULT_KEYS = {"verdict", "reasons", "code", "items"}
-ITEM_KEYS = {"id", "status", "quote", "value", "formula", "truth", "code", "interval"}
+ITEM_KEYS = {"id", "status", "quote", "value", "formula", "reads", "truth", "code", "interval"}
 
 
 def result_ok(r, policy: dict, case: dict) -> bool:
@@ -1059,7 +1143,8 @@ def result_ok(r, policy: dict, case: dict) -> bool:
     items = r.get("items")
     if not isinstance(items, list) or not all(isinstance(i, dict) and set(i) == ITEM_KEYS for i in items):
         return False
-    raw = {"criteria": [{"id": i["id"], "status": i["status"], "quote": i["quote"], "value": i["value"], "formula": i["formula"]} for i in items]}
+    raw = {"criteria": [{"id": i["id"], "status": i["status"], "quote": i["quote"], "value": i["value"], "formula": i["formula"],
+                         "reads": i["reads"]} for i in items]}
     again = judge_raw(raw, policy, case)
     return again == r
 
