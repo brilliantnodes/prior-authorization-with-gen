@@ -237,6 +237,17 @@ $("btn-review").addEventListener("click", () => current && reviewOnce(current));
 $("btn-base").addEventListener("click", () => current && send("baseline_review", [current], 0n, `One model (baseline) on ${current}`));
 $("btn-refresh").addEventListener("click", () => refreshAll());
 
+// how the model says the note writes a number (v0.5), and why code left a criterion unknown
+const READS = { EXACT: "exact", LESS_THAN: "below", AT_MOST: "at most", MORE_THAN: "above", AT_LEAST: "at least", RANGE: "a range", UNCLEAR: "unclear" };
+const CODES = {
+  V_UNCLEAR: "the model calls the number unclear", V_DISAGREE: "the model and code read the number differently",
+  V_SPLIT: "the number was read two ways for criteria on the same measure", V_AMBIGUOUS: "words near the number change what it means",
+  V_NO_MEASURE: "not written as the measure's name and number", V_NOT_IN_QUOTE: "the number is not in the quote",
+  V_OUT_OF_RANGE: "outside the measure's possible range", V_BAD: "not a number", F_BAD: "formula not in an allowed form",
+  F_NUMBER_NOT_IN_QUOTE: "formula numbers not in the quote", F_UNITS: "formula units do not match the note",
+  N_BETWEEN: "the value could be on either side of the threshold", Q_UNVERIFIED: "the quote is not the note's own words",
+  A_CONFLICT: "the addendum contradicts the first review", A_HUMAN: "the addendum needs a person", S_FLAGGED: "may be a different procedure",
+};
 async function sha256hex(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 const TRUTH = (t) => (t === true ? "shown met" : t === false ? "shown not met" : "not shown");
 function renderCase(c) {
@@ -252,7 +263,7 @@ function renderCase(c) {
       const crit = pol ? pol.criteria.find((x) => x.id === i.id) : null;
       const r = el("tr");
       const c1 = el("td"); c1.append(el("b", null, i.id), el("div", "small", crit ? crit.ask : ""));
-      r.append(c1, el("td", null, i.status), el("td", i.truth === true ? "ok" : i.truth === false ? "no" : "unk", `${TRUTH(i.truth)}${i.code && !i.code.startsWith("M_") ? ` (${i.code})` : ""}`), el("td", "quote", i.quote ? `“${i.quote}”` : ""), el("td", "small", i.interval ? `${i.interval[1] ? "[" : "("}${i.interval[0]}, ${i.interval[2]}${i.interval[3] ? "]" : ")"}${crit && crit.op ? ` vs ${crit.op} ${crit.threshold}` : ""}${i.formula ? ` = ${i.formula}` : ""}` : ""));
+      r.append(c1, el("td", null, `${i.status}${i.reads ? ` · ${READS[i.reads] || i.reads}` : ""}`), el("td", i.truth === true ? "ok" : i.truth === false ? "no" : "unk", `${TRUTH(i.truth)}${i.code && !i.code.startsWith("M_") ? ` (${CODES[i.code] || i.code})` : ""}`), el("td", "quote", i.quote ? `“${i.quote}”` : ""), el("td", "small", i.interval ? `${i.interval[1] ? "[" : "("}${i.interval[0]}, ${i.interval[2]}${i.interval[3] ? "]" : ")"}${crit && crit.op ? ` vs ${crit.op} ${crit.threshold}` : ""}${i.formula ? ` = ${i.formula}` : ""}` : ""));
       t.append(r);
     });
     box.append(t);

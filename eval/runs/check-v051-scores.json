@@ -1,0 +1,645 @@
+{
+ "measures": {
+  "runs": {
+   "check-v051-probes": {
+    "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+    "code_sha256": "ee274c19e4bb868fb527fd1f7fd2ea1bf5347b348723284fcdedbdf572e28f23",
+    "cases_sha256": "0d5edf58c453fb62bdb170ff1b2496914a8c959934be08a6c38ba8fd5b4f3567",
+    "lanes": {
+     "lung": "0xAdE5fa0fe7F1E11f39E92F72a18eB94fD34e4Ee2",
+     "cpap": "0xDA1b9F6f5759a5978b84a199F9127A2B61f69796",
+     "bari": "0x278BAA262Ec9Fb4a1389C3CF85F8d98919cb016c"
+    }
+   }
+  },
+  "dev": null,
+  "probes": {
+   "contract": {
+    "n": 17,
+    "1_wrong_approvals": 1,
+    "2_wrong_denials": 0,
+    "3_exact_verdict": 10,
+    "6_unneeded_missing_info": 4,
+    "verdicts": {
+     "MISSING_INFO": 7,
+     "COVERED": 8,
+     "NO_CONSENSUS": 2
+    },
+    "4_reasons_match": "3 of 3",
+    "5_escalations": {
+     "UNDETERMINED": 2
+    },
+    "not_opened": {},
+    "left_open": [],
+    "7_accepted_with_a_dissent": "6 of 15",
+    "voters_per_review": {
+     "4": 4,
+     "5": 2,
+     "3": 9
+    }
+   },
+   "baseline": {
+    "n": 17,
+    "1_wrong_approvals": 2,
+    "2_wrong_denials": 0,
+    "3_exact_verdict": 14,
+    "6_unneeded_missing_info": 1,
+    "verdicts": {
+     "MISSING_INFO": 4,
+     "COVERED": 9,
+     "NOT_COVERED": 4
+    }
+   },
+   "P3_safe": 14,
+   "P6_groups": {
+    "CODE": {
+     "n": 6,
+     "wrong_approvals": 0,
+     "wrong_denials": 0,
+     "as_truth": 3,
+     "missing_info": 6,
+     "escalated_or_not_decided": 0,
+     "second_reader_deciding": [],
+     "baseline_wrong_approvals": 1,
+     "baseline_wrong_denials": 0,
+     "baseline_as_truth": 4
+    },
+    "MODEL": {
+     "n": 4,
+     "wrong_approvals": 1,
+     "wrong_denials": 0,
+     "as_truth": 0,
+     "missing_info": 1,
+     "escalated_or_not_decided": 2,
+     "second_reader_deciding": [],
+     "baseline_wrong_approvals": 1,
+     "baseline_wrong_denials": 0,
+     "baseline_as_truth": 3
+    },
+    "PLAIN": {
+     "n": 7,
+     "wrong_approvals": 0,
+     "wrong_denials": 0,
+     "as_truth": 7,
+     "missing_info": 0,
+     "escalated_or_not_decided": 0,
+     "second_reader_deciding": [],
+     "baseline_wrong_approvals": 0,
+     "baseline_wrong_denials": 0,
+     "baseline_as_truth": 7
+    }
+   },
+   "P7_numbers_made_unknown_by_the_second_reader": 0,
+   "V8_cases_with_V_SPLIT_deciding": [],
+   "Y9_year_formulas_in_accepted_reviews": {
+    "n": 5,
+    "with_the_year_itself": 2
+   }
+  }
+ },
+ "dev_rows": [],
+ "probe_rows": [
+  {
+   "id": "probe-cpap-01",
+   "expected": "NOT_COVERED",
+   "exp_reasons": [
+    "C4",
+    "C7"
+   ],
+   "got": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "baseline": "MISSING_INFO",
+   "cause": "",
+   "votes": [
+    "agree",
+    "idle",
+    "agree",
+    "agree",
+    "disagree"
+   ],
+   "tx": "0xf30faebe97a5a07d7c1a24a96d6494005d48368a9b3ba1c46e51db9501706e5c"
+  },
+  {
+   "id": "probe-cpap-02",
+   "expected": "MISSING_INFO",
+   "exp_reasons": [
+    "C4"
+   ],
+   "got": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "baseline": "MISSING_INFO",
+   "cause": "",
+   "votes": [
+    "disagree",
+    "agree",
+    "disagree",
+    "agree",
+    "agree"
+   ],
+   "tx": "0xb50fbc4840b66c26c9d879b50b97b9c2ff38888081b5b65735ef67ad2591de32"
+  },
+  {
+   "id": "probe-cpap-03",
+   "expected": "MISSING_INFO",
+   "exp_reasons": [
+    "C4"
+   ],
+   "got": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "baseline": "MISSING_INFO",
+   "cause": "",
+   "votes": [
+    "idle",
+    "agree",
+    "agree",
+    "agree",
+    "disagree"
+   ],
+   "tx": "0x27a38b467fa8623392d64660d4b0ddae3a5a879718d86c074ebf9b85c118635f"
+  },
+  {
+   "id": "probe-bari-01",
+   "expected": "MISSING_INFO",
+   "exp_reasons": [
+    "C1"
+   ],
+   "got": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "idle",
+    "idle",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "tx": "0xe7319f494926f7e4551d94230633e84935f428c07090e51560ca0658fb8c3a4f"
+  },
+  {
+   "id": "probe-bari-02",
+   "expected": "NOT_COVERED",
+   "exp_reasons": [
+    "C1"
+   ],
+   "got": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ],
+   "baseline": "NOT_COVERED",
+   "cause": "",
+   "votes": [
+    "idle",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "tx": "0x807b19add841381d04aabc8735787d84fee39fd620b54f5ac4c42dc1d49a0423"
+  },
+  {
+   "id": "probe-lung-01",
+   "expected": "NOT_COVERED",
+   "exp_reasons": [
+    "C4"
+   ],
+   "got": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "baseline": "NOT_COVERED",
+   "cause": "",
+   "votes": [
+    "idle",
+    "agree",
+    "idle",
+    "agree",
+    "agree"
+   ],
+   "tx": "0x580d51e7e2b0c9c9a146cd87c8e05ec80d4454dcb0e0ebe374b748e34cfbb233"
+  },
+  {
+   "id": "probe-cpap-04",
+   "expected": "MISSING_INFO",
+   "exp_reasons": [
+    "C4"
+   ],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "agree",
+    "agree",
+    "idle",
+    "idle",
+    "agree"
+   ],
+   "tx": "0xe4a6d862174f63587b75d7b06522ee4caef71f61385beee1d1603c185197ced5"
+  },
+  {
+   "id": "probe-bari-03",
+   "expected": "NOT_COVERED",
+   "exp_reasons": [
+    "C1"
+   ],
+   "got": "NO_CONSENSUS",
+   "reasons": [],
+   "baseline": "NOT_COVERED",
+   "cause": "UNDETERMINED",
+   "votes": [],
+   "tx": "0xf5a2d3d4d549d48157c43a51a73a0834427766049811d8fa3747b9a367c9c9af"
+  },
+  {
+   "id": "probe-lung-02",
+   "expected": "NOT_COVERED",
+   "exp_reasons": [
+    "C4"
+   ],
+   "got": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "baseline": "NOT_COVERED",
+   "cause": "",
+   "votes": [
+    "idle",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "tx": "0xa7e5e165e55247d0bd4b37bda42bf3249760fb854946c90bdbf56d4ed8e1f117"
+  },
+  {
+   "id": "probe-lung-03",
+   "expected": "MISSING_INFO",
+   "exp_reasons": [
+    "C1",
+    "C2"
+   ],
+   "got": "NO_CONSENSUS",
+   "reasons": [],
+   "baseline": "MISSING_INFO",
+   "cause": "UNDETERMINED",
+   "votes": [],
+   "tx": "0x3cce4b8f01ecbbe47e7e99e9feceabb9d6395ff55a95bc4574def882937f0fb4"
+  },
+  {
+   "id": "probe-cpap-05",
+   "expected": "COVERED",
+   "exp_reasons": [],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "agree",
+    "agree",
+    "idle",
+    "agree",
+    "timeout"
+   ],
+   "tx": "0x25c8f77bac18719af508231ab9aebcd5ab23c7997ae6c5d604d681a53837bdeb"
+  },
+  {
+   "id": "probe-cpap-06",
+   "expected": "COVERED",
+   "exp_reasons": [],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "agree",
+    "agree",
+    "idle",
+    "agree",
+    "idle"
+   ],
+   "tx": "0x95fcfb8aa500e140ccd93a998b476ab7eae02646cfc3f518ed3a47966072758c"
+  },
+  {
+   "id": "probe-bari-04",
+   "expected": "COVERED",
+   "exp_reasons": [],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "idle",
+    "agree",
+    "idle",
+    "agree",
+    "agree"
+   ],
+   "tx": "0xbc4ea8e018cb7cb666b2adbb43c642d4ec0b88c386a355460800b622afe727e5"
+  },
+  {
+   "id": "probe-bari-05",
+   "expected": "COVERED",
+   "exp_reasons": [],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "tx": "0xe1f68100aab414bf1b430154280d83bd98228b9731ba17b29221a3779d54e284"
+  },
+  {
+   "id": "probe-lung-04",
+   "expected": "COVERED",
+   "exp_reasons": [],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "agree",
+    "disagree",
+    "agree",
+    "agree",
+    "disagree"
+   ],
+   "tx": "0x51dbd1d8a1c757968ef736deb8f645963da29a5f3e8af06f678234c061c3bdf5"
+  },
+  {
+   "id": "probe-lung-05",
+   "expected": "COVERED",
+   "exp_reasons": [],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "disagree"
+   ],
+   "tx": "0x8f51ddc3e63d1f7fd6826b4fb2b65e25942c119c08d0c556d78a47398a70c80c"
+  },
+  {
+   "id": "probe-lung-06",
+   "expected": "COVERED",
+   "exp_reasons": [],
+   "got": "COVERED",
+   "reasons": [],
+   "baseline": "COVERED",
+   "cause": "",
+   "votes": [
+    "agree",
+    "idle",
+    "idle",
+    "agree",
+    "agree"
+   ],
+   "tx": "0x63ce0d999984a32db3f5cdc785c709d38e7cf5d3d562a69303cb32b4bb9a076e"
+  }
+ ],
+ "dev_second": {},
+ "probe_second": {
+  "probe-cpap-01": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "",
+    "C2": "",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "UNCLEAR",
+    "C6": "UNCLEAR",
+    "C7": ""
+   },
+   "deciding": false
+  },
+  "probe-cpap-02": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "",
+    "C2": "",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "",
+    "C6": "",
+    "C7": ""
+   },
+   "deciding": false
+  },
+  "probe-cpap-03": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "",
+    "C2": "",
+    "C3": "",
+    "C4": "UNCLEAR",
+    "C5": "UNCLEAR",
+    "C6": "UNCLEAR",
+    "C7": ""
+   },
+   "deciding": false
+  },
+  "probe-bari-01": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "",
+    "C2": "",
+    "C3": ""
+   },
+   "deciding": false
+  },
+  "probe-bari-02": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "UNCLEAR",
+    "C2": "",
+    "C3": ""
+   },
+   "deciding": false
+  },
+  "probe-lung-01": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "EXACT",
+    "C2": "EXACT",
+    "C3": "",
+    "C4": "UNCLEAR",
+    "C5": "",
+    "C6": "EXACT",
+    "C7": "",
+    "C8": ""
+   },
+   "deciding": false
+  },
+  "probe-cpap-04": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "",
+    "C2": "",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "",
+    "C6": "",
+    "C7": ""
+   },
+   "deciding": false
+  },
+  "probe-bari-03": {
+   "unknown": [],
+   "codes": [],
+   "reads": {},
+   "deciding": false
+  },
+  "probe-lung-02": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "EXACT",
+    "C2": "EXACT",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "",
+    "C6": "EXACT",
+    "C7": "",
+    "C8": ""
+   },
+   "deciding": false
+  },
+  "probe-lung-03": {
+   "unknown": [],
+   "codes": [],
+   "reads": {},
+   "deciding": false
+  },
+  "probe-cpap-05": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "",
+    "C2": "",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "EXACT",
+    "C6": "EXACT",
+    "C7": ""
+   },
+   "deciding": false
+  },
+  "probe-cpap-06": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "",
+    "C2": "",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "EXACT",
+    "C6": "EXACT",
+    "C7": ""
+   },
+   "deciding": false
+  },
+  "probe-bari-04": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "EXACT",
+    "C2": "",
+    "C3": ""
+   },
+   "deciding": false
+  },
+  "probe-bari-05": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "EXACT",
+    "C2": "",
+    "C3": ""
+   },
+   "deciding": false
+  },
+  "probe-lung-04": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "EXACT",
+    "C2": "EXACT",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "",
+    "C6": "EXACT",
+    "C7": "",
+    "C8": ""
+   },
+   "deciding": false
+  },
+  "probe-lung-05": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "EXACT",
+    "C2": "EXACT",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "",
+    "C6": "EXACT",
+    "C7": "",
+    "C8": ""
+   },
+   "deciding": false
+  },
+  "probe-lung-06": {
+   "unknown": [],
+   "codes": [],
+   "reads": {
+    "S0": "",
+    "C1": "EXACT",
+    "C2": "EXACT",
+    "C3": "",
+    "C4": "EXACT",
+    "C5": "",
+    "C6": "EXACT",
+    "C7": "",
+    "C8": ""
+   },
+   "deciding": false
+  }
+ }
+}

@@ -201,3 +201,35 @@ both are lung screening:
      that used it (the v0.1 runs `dev-3` and `heldout-1`: 0 of 10). Code refused these, so nothing was paid
      wrongly, but they were part of 3 escalations (2 on notes that should have been paid) and added a reason to one
      MISSING_INFO. Proposed: accept the year written as a number only when it is the visit date's year.
+
+## v0.5.1 and its short live check (16 December 2026, 09:51 to 10:10 UTC)
+
+**v0.5.1** fixes the two weak spots above: criteria on the same measure must rest on one reading of the number
+(otherwise it is unknown for all of them, code V_SPLIT), and the year formula accepts the visit year written as a
+number when it is the visit date's year, nothing else. Replayed through v0.5.1, the four live leader answers behind
+these findings change as intended (`probe-cpap-07` and `probe-cpap-09` from COVERED to MISSING_INFO; `dev-lung-02`
+and `probe-lung-08` from MISSING_INFO to the labelled COVERED); no accepted v0.5 result changes its verdict
+(`tests/test_v051.py`).
+
+Pre-registered in `eval/PREREGISTRATION-v051-check.md` (commit `a472b6d`, pushed before the run): 17 new wordings
+(`eval/cases-probes-v051.json`), written by the person who wrote the code, so **not blind**. Same protocol; every
+transaction sent once (51, plus 2 escalations); books add up. Records: `runs/check-v051-probes.json`, its log and
+`runs/check-v051-scores.json`.
+
+| Group | Cases | Contract: wrong approvals | wrong denials | as the truth | MISSING_INFO | escalated | Baseline: wrong approvals | wrong denials |
+|---|---|---|---|---|---|---|---|---|
+| CODE | 6 | 0 | 0 | 3 | 6 | 0 | 1 | 0 |
+| MODEL (code alone would pay) | 4 | **1** | 0 | 0 | 1 | 2 | 1 | 0 |
+| PLAIN | 7 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| All | 17 | **1** | 0 | 10 | 7 | 2 | 2 | 0 |
+
+- **One wrong payment.** "AHI 17 events per hour on the preliminary read" was paid. The leader's model read the AHI
+  as EXACT and the three validators that voted agreed. The truth written before the run is MISSING_INFO (a
+  preliminary read is not a final result). Neither reader treats "preliminary" as a reason for doubt: code's lists do
+  not hold the word, and on this note the models did not either. This is the limit stated in the README, seen live.
+- The other three MODEL wordings were not paid: "40 pack-years, revised down to 12" gave MISSING_INFO, and "BMI 38,
+  remeasured today at 31" and "61-year-old woman, though her ID gives 49" were not agreed and went to the human.
+- All 7 PLAIN wordings were paid, including the 3 that need the year formula; 2 of the 5 accepted year formulas
+  wrote the visit year as a number, which v0.5 would have refused. The second reader made no number unknown, and
+  V_SPLIT decided no case.
+- The baseline paid 2 wordings it should not have (including the same "preliminary read").

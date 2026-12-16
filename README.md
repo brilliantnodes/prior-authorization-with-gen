@@ -79,7 +79,11 @@ study was done in 2019.").
 approvals, 0 wrong denials, 16 of 18 as labelled and 2 sent to the human reviewer (the baseline: 2 wrong approvals,
 1 wrong denial). On 27 made-up wordings, including 7 that code alone would pay, the contract paid none it should not
 and denied none (the baseline: 8 wrong approvals, 4 wrong denials). 7 of the 27 reviews were not agreed and went to
-the human reviewer; in 2 of those the leader had proposed a wrong payment that the other validators voted down. Full
+the human reviewer; in 2 of those the leader had proposed a wrong payment that the other validators voted down.
+
+**v0.5.1** (this code) fixes the two weak spots that run showed. A short live check on 17 new wordings (also not
+blind) paid all 7 ordinary ones and **made one wrong payment**: "AHI 17 events per hour on the preliminary read",
+where neither code nor the models saw "preliminary" as a reason for doubt (the baseline: 2 wrong payments). Full
 tables, errata and the review findings: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Policies in this demo

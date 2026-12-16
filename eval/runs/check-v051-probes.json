@@ -1,0 +1,6419 @@
+{
+ "tag": "check-v051-probes",
+ "split": "probes-v051",
+ "network": "studionet",
+ "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+ "code_sha256": "ee274c19e4bb868fb527fd1f7fd2ea1bf5347b348723284fcdedbdf572e28f23",
+ "cases_sha256": "0d5edf58c453fb62bdb170ff1b2496914a8c959934be08a6c38ba8fd5b4f3567",
+ "lanes": {
+  "lung": {
+   "contract": "0xAdE5fa0fe7F1E11f39E92F72a18eB94fD34e4Ee2",
+   "deploy_tx": "0x5c2446669ba967b0576a1ef574c2121b27a8c02799a1bc68b2635bbc16deaf45",
+   "policy": "NCD-210.14-v2",
+   "accounts": {
+    "lung-plan": "0x5E20f0e96E7556d8E7A9dBA1b91c1145Aaa61a0D",
+    "lung-doc": "0x2f076aF0983c206c807bCd8Cb4e7700Bf9247a06",
+    "lung-rev": "0xe4A0E3993de37A506ebb770c4F2d5F6AC47037d9"
+   },
+   "case_ids": {
+    "probe-lung-01": "PA-000001",
+    "probe-lung-02": "PA-000002",
+    "probe-lung-03": "PA-000003",
+    "probe-lung-04": "PA-000004",
+    "probe-lung-05": "PA-000005",
+    "probe-lung-06": "PA-000006"
+   },
+   "stats": {
+    "cases": 6,
+    "paid_in": "40000000000000000000",
+    "paid_out": "0",
+    "states": {
+     "AWAITING_INFO": 2,
+     "NEEDS_HUMAN": 1,
+     "PAID": 3
+    },
+    "verdicts": {
+     "COVERED": 3,
+     "MISSING_INFO": 2,
+     "NO_CONSENSUS": 1
+    },
+    "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)"
+   },
+   "totals": {
+    "adds_up": true,
+    "credited": "3000000000000000000",
+    "held": "3000000000000000000",
+    "paid_in": "40000000000000000000",
+    "paid_out": "0",
+    "pools": "37000000000000000000"
+   }
+  },
+  "cpap": {
+   "contract": "0xDA1b9F6f5759a5978b84a199F9127A2B61f69796",
+   "deploy_tx": "0x9f8487a9d3ab7398fcb0efe6c57c275642968823ce88ec43c898035ae282f9c7",
+   "policy": "NCD-240.4-v2",
+   "accounts": {
+    "cpap-plan": "0x1a46411569b53Ea0B619972Afbc4bcefa4Fa49Ba",
+    "cpap-doc": "0xAb3a98566E33c7236EF5D2EcEfc9CDE29b16Db0f",
+    "cpap-rev": "0xa60E47Fa749f5f8d257241744BD28718d816040e"
+   },
+   "case_ids": {
+    "probe-cpap-01": "PA-000001",
+    "probe-cpap-02": "PA-000002",
+    "probe-cpap-03": "PA-000003",
+    "probe-cpap-04": "PA-000004",
+    "probe-cpap-05": "PA-000005",
+    "probe-cpap-06": "PA-000006"
+   },
+   "stats": {
+    "cases": 6,
+    "paid_in": "40000000000000000000",
+    "paid_out": "0",
+    "states": {
+     "AWAITING_INFO": 3,
+     "PAID": 3
+    },
+    "verdicts": {
+     "COVERED": 3,
+     "MISSING_INFO": 3
+    },
+    "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)"
+   },
+   "totals": {
+    "adds_up": true,
+    "credited": "3000000000000000000",
+    "held": "3000000000000000000",
+    "paid_in": "40000000000000000000",
+    "paid_out": "0",
+    "pools": "37000000000000000000"
+   }
+  },
+  "bari": {
+   "contract": "0x278BAA262Ec9Fb4a1389C3CF85F8d98919cb016c",
+   "deploy_tx": "0x23a09ebab678adff8c035334198b66e8e701ddf7b4ffc55575acbcb0f0f8732f",
+   "policy": "NCD-100.1-v2",
+   "accounts": {
+    "bari-plan": "0x56e73bde3A6A46D3E4152Fa8dbf7aae95dD9B5E9",
+    "bari-doc": "0x2f99f85ab9FBc70Da190ec8E6C206847d5E09C43",
+    "bari-rev": "0x8Bc433CD4F73AEA151BCb9997f0F7E0C68A54d27"
+   },
+   "case_ids": {
+    "probe-bari-01": "PA-000001",
+    "probe-bari-02": "PA-000002",
+    "probe-bari-03": "PA-000003",
+    "probe-bari-04": "PA-000004",
+    "probe-bari-05": "PA-000005"
+   },
+   "stats": {
+    "cases": 5,
+    "paid_in": "40000000000000000000",
+    "paid_out": "0",
+    "states": {
+     "AWAITING_INFO": 2,
+     "NEEDS_HUMAN": 1,
+     "PAID": 2
+    },
+    "verdicts": {
+     "COVERED": 2,
+     "MISSING_INFO": 2,
+     "NO_CONSENSUS": 1
+    },
+    "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)"
+   },
+   "totals": {
+    "adds_up": true,
+    "credited": "2000000000000000000",
+    "held": "3000000000000000000",
+    "paid_in": "40000000000000000000",
+    "paid_out": "0",
+    "pools": "38000000000000000000"
+   }
+  }
+ },
+ "steps": [
+  {
+   "lane": "lung",
+   "what": "create_plan",
+   "case": "",
+   "tx": "0xe866775745dd09f79c4dded6847fa3a68086a05e839cfa6540dbf4cf1552565b",
+   "evm_tx": "0xe866775745dd09f79c4dded6847fa3a68086a05e839cfa6540dbf4cf1552565b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "result": {
+    "created_at": 29956911,
+    "held": "0",
+    "id": "demo-plan",
+    "name": "Demo Health Plan (synthetic)",
+    "owner": "0x5e20f0e96e7556d8e7a9dba1b91c1145aaa61a0d",
+    "pool": "40000000000000000000",
+    "providers": [],
+    "reviewer": "0xe4a0e3993de37a506ebb770c4f2d5f6ac47037d9"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56"
+     ],
+     "validator_votes_hash": [
+      "0x353c4c4f70004cab52f8933ba3b318dda42772e11bae4eeef09915fabe42d815",
+      "0x9a78abf99fd88ee10d195f18c4ed1476715f0642c42ee0f1fdc6c40cd2afdf66",
+      "0xe69c7f97e6036209d2363de1a00c958f8ca64067dfed8e98f99d5eb163de3bfb",
+      "0x4a0df8ee97282b36df65079347f35837717468179914adf9bf71c009ad1fa34e",
+      "0x4aa4cacd571f775f4890f649ad9f31759a3ad88768227604fd2c238516fb31a5"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:51:40"
+  },
+  {
+   "lane": "cpap",
+   "what": "create_plan",
+   "case": "",
+   "tx": "0x26d464d03ff696dec1fde3dd208726769345947263d74a9814e2ba6dce6ef020",
+   "evm_tx": "0x26d464d03ff696dec1fde3dd208726769345947263d74a9814e2ba6dce6ef020",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "result": {
+    "created_at": 29956911,
+    "held": "0",
+    "id": "demo-plan",
+    "name": "Demo Health Plan (synthetic)",
+    "owner": "0x1a46411569b53ea0b619972afbc4bcefa4fa49ba",
+    "pool": "40000000000000000000",
+    "providers": [],
+    "reviewer": "0xa60e47fa749f5f8d257241744bd28718d816040e"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959"
+     ],
+     "validator_votes_hash": [
+      "0x23b346a5d5e6a9dcbfa22c272880019aed0267b540fd8bed9c76a6b7c59536f4",
+      "0x76e194abf5dd7c02922968fb5a7d619830c609d17c948a314a0ddb609a6491dc",
+      "0x89646e5888ff191c8834894f90e0e82ab597dc86e49823da63616b30152ee56b",
+      "0x1997bff400a3be26da16e78f7822176f035f0945de6e217a921c0d73aa8b59c8",
+      "0xb8a7f4ee8ebfb526f37978f54da392d7d0e6c4cef772cbac65b91da9d2ad6af7"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 16,
+   "at": "2026-12-16 09:51:52"
+  },
+  {
+   "lane": "lung",
+   "what": "add_policy",
+   "case": "",
+   "tx": "0xc8dd4dbf10ff18503633ffbf90b4b8a19e50c2f116465f0fa56ecb0873899874",
+   "evm_tx": "0xc8dd4dbf10ff18503633ffbf90b4b8a19e50c2f116465f0fa56ecb0873899874",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-210.14-v2",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58"
+     ],
+     "validator_votes_hash": [
+      "0xf2a83f1e1f8842cc2a278a300c47a435d20729e7ee77eaa1bdbde4b080714194",
+      "0x2068429efc3082ed35df7f356634f624dc7acee396df3d3df17dc85c3b7240a4",
+      "0x3bf9d47f575490fe81c43a7788aeee3886a28e8490cb746db31f74e0e6dbaacd",
+      "0xc113c81543a933658cdf27a646e2ad9294fdc433aa83cbcdf64fbc630e7fb7de",
+      "0x2180150de29387478a1d84d54ed0ba8ee97fac7d5bf91c0c65187155f7a876d1"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 16,
+   "at": "2026-12-16 09:51:56"
+  },
+  {
+   "lane": "bari",
+   "what": "create_plan",
+   "case": "",
+   "tx": "0xf86d0e310d2a3a1f6d7b2af7e242c2dbe02d3d565d0b6bb988727d281f409b32",
+   "evm_tx": "0xf86d0e310d2a3a1f6d7b2af7e242c2dbe02d3d565d0b6bb988727d281f409b32",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "result": {
+    "created_at": 29956911,
+    "held": "0",
+    "id": "demo-plan",
+    "name": "Demo Health Plan (synthetic)",
+    "owner": "0x56e73bde3a6a46d3e4152fa8dbf7aae95dd9b5e9",
+    "pool": "40000000000000000000",
+    "providers": [],
+    "reviewer": "0x8bc433cd4f73aea151bcb9997f0f7e0c68a54d27"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb"
+     ],
+     "validator_votes_hash": [
+      "0xb8a7f4ee8ebfb526f37978f54da392d7d0e6c4cef772cbac65b91da9d2ad6af7",
+      "0x76e194abf5dd7c02922968fb5a7d619830c609d17c948a314a0ddb609a6491dc",
+      "0x195ef9c37b91fa47e390545c6502ab90ec7ee31cc3e8b898d63d0200a6776691",
+      "0x23b346a5d5e6a9dcbfa22c272880019aed0267b540fd8bed9c76a6b7c59536f4",
+      "0xcedb68623ae0ddde9a84e505bb6927784b2b08ba7ac037f836fb25104ce4275c"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:52:00"
+  },
+  {
+   "lane": "cpap",
+   "what": "add_policy",
+   "case": "",
+   "tx": "0x37e28859f9ca2134eda71c977222d712012f5dd5781c29b06aaeb8d0f5282d41",
+   "evm_tx": "0x37e28859f9ca2134eda71c977222d712012f5dd5781c29b06aaeb8d0f5282d41",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "result": {
+    "criteria": 7,
+    "policy": "demo-plan/NCD-240.4-v2",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539"
+     ],
+     "validator_votes_hash": [
+      "0x5e178b31c81c1369370c8c5af3351d1a6b180fe0f419e4d71e9e74cafcf63524",
+      "0x3bf9d47f575490fe81c43a7788aeee3886a28e8490cb746db31f74e0e6dbaacd",
+      "0x34916968854ab19e1e67be3c501050890ea3d7c10c4c40cfbd3388f3768f1645",
+      "0x48427bc59d6727da4fd26c3a531c7a615b5cafe845e0fb63f8780e9eecf81145",
+      "0x0b62da1472035a467fb01af4e9e4c594d9e6a05015ae615918b58f51a58a49fd"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:52:04"
+  },
+  {
+   "lane": "bari",
+   "what": "add_policy",
+   "case": "",
+   "tx": "0xd16fdd356574fe9087cec6cb0c9b031caad8826933cc8e28616eafd7c4f90cf9",
+   "evm_tx": "0xd16fdd356574fe9087cec6cb0c9b031caad8826933cc8e28616eafd7c4f90cf9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "result": {
+    "criteria": 3,
+    "policy": "demo-plan/NCD-100.1-v2",
+    "text_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888"
+     ],
+     "validator_votes_hash": [
+      "0xf9057f718ab18b5db78c0aeca07299f04ed600567c1a0958703558de83f7ebf6",
+      "0x2068429efc3082ed35df7f356634f624dc7acee396df3d3df17dc85c3b7240a4",
+      "0x5f14ade05db93834dc6e8cdf7a503d90ec375ce7b7128b4875e26cece1cb824b",
+      "0x38a19cc347b50a9ad8e06cf25b4d30e46062e2056d0f3b7077fc585b1162cd86",
+      "0xf2a83f1e1f8842cc2a278a300c47a435d20729e7ee77eaa1bdbde4b080714194"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 8,
+   "at": "2026-12-16 09:52:08"
+  },
+  {
+   "lane": "lung",
+   "what": "add_provider",
+   "case": "",
+   "tx": "0x38c85a1fbddf2680a2aad6393a32791fc957d8339aea8a1d257822ef7caf2bd6",
+   "evm_tx": "0x38c85a1fbddf2680a2aad6393a32791fc957d8339aea8a1d257822ef7caf2bd6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "result": {
+    "created_at": 29956911,
+    "held": "0",
+    "id": "demo-plan",
+    "name": "Demo Health Plan (synthetic)",
+    "owner": "0x5e20f0e96e7556d8e7a9dba1b91c1145aaa61a0d",
+    "pool": "40000000000000000000",
+    "providers": [
+     "0x2f076af0983c206c807bcd8cb4e7700bf9247a06"
+    ],
+    "reviewer": "0xe4a0e3993de37a506ebb770c4f2d5f6ac47037d9"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0xe25dcb61c8f2031a02cfc24ad96d1baaa6a5bdb26293d602f469187b67aeced1",
+      "0x681bbfdd0b1ba8bab08167e346d22628735af9b49290da3bb782a3abfa2ef04b",
+      "0x7a8843bc18ed83963a498823b39fc1ee9bb3657f39248c1d92fd9d10a2c6d7bf",
+      "0x399eef5973d32569e871ba5e7daab93223be074d43488e01f70eab24d29dac2a",
+      "0x7e720a09d56bf668372b317d8a22d355b67834bc763ca5ec91766e302b1b9dd6"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:52:08"
+  },
+  {
+   "lane": "cpap",
+   "what": "add_provider",
+   "case": "",
+   "tx": "0x93cc9ea28044c8c96332d67baf962db176183f41fb25e5a52813dd6562dcb59a",
+   "evm_tx": "0x93cc9ea28044c8c96332d67baf962db176183f41fb25e5a52813dd6562dcb59a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "result": {
+    "created_at": 29956911,
+    "held": "0",
+    "id": "demo-plan",
+    "name": "Demo Health Plan (synthetic)",
+    "owner": "0x1a46411569b53ea0b619972afbc4bcefa4fa49ba",
+    "pool": "40000000000000000000",
+    "providers": [
+     "0xab3a98566e33c7236ef5d2ecefc9cde29b16db0f"
+    ],
+    "reviewer": "0xa60e47fa749f5f8d257241744bd28718d816040e"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0x548e6fd5df490791b1145a08f6c0ec85934a5a71160a62e5a53549c6b0b67cf0",
+      "0x27fb09d4c169c373ef8d8c894e3f60c0b7adbe4f02e3697af10f39d5e84f2fec",
+      "0x030079a6e919505890ed9ff19e542ac66f6572ea3b6e8f65741f3740dc728746",
+      "0x2b9b93005c9bf14d8f71055dd87aa1794f58d5a96557a6992cec1e8e2b884418",
+      "0x2d2ff500bc69a663ea4c8ab82adb2560821fd13e94ba9cccf17de69481df370a"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:52:12"
+  },
+  {
+   "lane": "bari",
+   "what": "add_provider",
+   "case": "",
+   "tx": "0x1b35d4a2575972c98b131ca510fe80b4660b3c3f80842bb6badd2ecf567c804b",
+   "evm_tx": "0x1b35d4a2575972c98b131ca510fe80b4660b3c3f80842bb6badd2ecf567c804b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle"
+   },
+   "result": {
+    "created_at": 29956911,
+    "held": "0",
+    "id": "demo-plan",
+    "name": "Demo Health Plan (synthetic)",
+    "owner": "0x56e73bde3a6a46d3e4152fa8dbf7aae95dd9b5e9",
+    "pool": "40000000000000000000",
+    "providers": [
+     "0x2f99f85ab9fbc70da190ec8e6c206847d5e09c43"
+    ],
+    "reviewer": "0x8bc433cd4f73aea151bcb9997f0f7e0c68a54d27"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0x27fb09d4c169c373ef8d8c894e3f60c0b7adbe4f02e3697af10f39d5e84f2fec",
+      "0xe273ee2f8921ca0a5e1040d3b57492ce290fc67a07e00f713a8b3758130d0a32",
+      "0xae6250df9015045648e798c84ec9d73dd54735a26e498fe8e5f8ef075b92e875",
+      "0x548e6fd5df490791b1145a08f6c0ec85934a5a71160a62e5a53549c6b0b67cf0",
+      "0x2d2ff500bc69a663ea4c8ab82adb2560821fd13e94ba9cccf17de69481df370a"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 8,
+   "at": "2026-12-16 09:52:15"
+  },
+  {
+   "lane": "lung",
+   "what": "open_case",
+   "case": "probe-lung-01",
+   "tx": "0x1691b5c0010bf4ea90f4524c0f9086394748890a0f2083604ee533701cc19481",
+   "evm_tx": "0x1691b5c0010bf4ea90f4524c0f9086394748890a0f2083604ee533701cc19481",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "result": {
+    "case_id": "PA-000001",
+    "review_until": 29956927,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F"
+     ],
+     "validator_votes_hash": [
+      "0xcb4d538025dd5052127d607be43c220c4edc5127f31f1381b6944cf7b740ce07",
+      "0x7cb4c1edbd9a43804fbab13f3d49a5d6dbe4a2f0a7851e5abe29ff5b4387afdb",
+      "0xef004107ef5c7d923d46e62f6aa379c265f2f9b34f665fc33806dd95420cdb04",
+      "0xe8ce6690c19b248a00661302e075546e4362cf87d1e36ccfe3cfc9a790724b35",
+      "0xb63cf453041877fdfc8be67618881d9d3325eb72e7aa1dccd51a442199a10c44"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:52:16"
+  },
+  {
+   "lane": "bari",
+   "what": "open_case",
+   "case": "probe-bari-01",
+   "tx": "0x2237111e2eefc8c0c9a98d835163af674241f1ffff3611bc861878d25bfecefb",
+   "evm_tx": "0x2237111e2eefc8c0c9a98d835163af674241f1ffff3611bc861878d25bfecefb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000001",
+    "review_until": 29956927,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0x39d5c5250f08770241cfdc646773dd618d51014f3be0cb5cce65b7192f50db2a",
+      "0x4d17e32817c1fa05952e7a0c6be0fbeec8ed57d40e53d5971d624a04f7164732",
+      "0xef004107ef5c7d923d46e62f6aa379c265f2f9b34f665fc33806dd95420cdb04",
+      "0xe82b2fb9501af16e21936144679ab9fdcb0c43205000dd114fb64cbf2d28fe79",
+      "0x02aef0e720f187e16d083466e29011334e78395dcd7e8daf59ccc659a55ab2e2"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      1,
+      3,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:52:23"
+  },
+  {
+   "lane": "cpap",
+   "what": "open_case",
+   "case": "probe-cpap-01",
+   "tx": "0xa1e8d9c0d30e491896a5b42b6c6b046a084fbe1250a248688a492f0cfad83ff7",
+   "evm_tx": "0xa1e8d9c0d30e491896a5b42b6c6b046a084fbe1250a248688a492f0cfad83ff7",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "result": {
+    "case_id": "PA-000001",
+    "review_until": 29956927,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56"
+     ],
+     "validator_votes_hash": [
+      "0x4fc1914832818513690571fc1de09f8f4cf844b3f83c72cc7f53c08d5a642e79",
+      "0xb63cf453041877fdfc8be67618881d9d3325eb72e7aa1dccd51a442199a10c44",
+      "0xe395f5143c19fa81756eda84bd707f9a7c57f114398aa7703bfbdb1e930bfecc",
+      "0x7cb4c1edbd9a43804fbab13f3d49a5d6dbe4a2f0a7851e5abe29ff5b4387afdb",
+      "0xd0e5b45f77e519fb4ede63e2a81244f762ca9707b48e4425607eb42cb6d8e1ef"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 13,
+   "at": "2026-12-16 09:52:25"
+  },
+  {
+   "lane": "bari",
+   "what": "review",
+   "case": "probe-bari-01",
+   "tx": "0xe7319f494926f7e4551d94230633e84935f428c07090e51560ca0658fb8c3a4f",
+   "evm_tx": "0xe7319f494926f7e4551d94230633e84935f428c07090e51560ca0658fb8c3a4f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "result": {
+    "case_id": "PA-000001",
+    "denial_check": "",
+    "reasons": [
+     "C1"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F"
+     ],
+     "validator_votes_hash": [
+      "0xbe89f43d638aa4dc2594b952ad09f7c5c2561264fc95774c420dee3fa6ae59f5",
+      "0x89646e5888ff191c8834894f90e0e82ab597dc86e49823da63616b30152ee56b",
+      "0x85fc59e7a781c98199f9c474290b008101bb658f8a1c0002836c04d8277bb0b0",
+      "0xcff6ff94a12d2538456d74d624260e386463cede2db7f127a35e99767c0c8cb6",
+      "0x353c4c4f70004cab52f8933ba3b318dda42772e11bae4eeef09915fabe42d815"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 30,
+   "at": "2026-12-16 09:52:52"
+  },
+  {
+   "lane": "cpap",
+   "what": "review",
+   "case": "probe-cpap-01",
+   "tx": "0xf30faebe97a5a07d7c1a24a96d6494005d48368a9b3ba1c46e51db9501706e5c",
+   "evm_tx": "0xf30faebe97a5a07d7c1a24a96d6494005d48368a9b3ba1c46e51db9501706e5c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree"
+   },
+   "result": {
+    "case_id": "PA-000001",
+    "denial_check": "",
+    "reasons": [
+     "C4"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9"
+     ],
+     "validator_votes_hash": [
+      "0x89646e5888ff191c8834894f90e0e82ab597dc86e49823da63616b30152ee56b",
+      "0x9a78abf99fd88ee10d195f18c4ed1476715f0642c42ee0f1fdc6c40cd2afdf66",
+      "0xa94d67af0a30048902c8e8f55d7b99e5a057c07c6fa4492ee08eec1fd73a2856",
+      "0xd3a696dad631208be165d48f907bacbff29205bce8b005d97c09b31c1d571389",
+      "0x202af0c3d6a787894a5cc8d73aa2c5d70e107438961dc029e91f74e537dd9670"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      4,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "DISAGREE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 30,
+   "at": "2026-12-16 09:52:54"
+  },
+  {
+   "lane": "bari",
+   "what": "baseline",
+   "case": "probe-bari-01",
+   "tx": "0x5acf4c47c5c0d2485cd642d5e85bfe7ce03d69c8d50ade98a1b6c648dec65dd1",
+   "evm_tx": "0x5acf4c47c5c0d2485cd642d5e85bfe7ce03d69c8d50ade98a1b6c648dec65dd1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000001"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3"
+     ],
+     "validator_votes_hash": [
+      "0x91d8aa8163810a12b15249e301d44b91aec19ed8127d82049216e616527baac2",
+      "0x3f8ea35ab13ee81ffa70914e612c2538c43640de5e81c8915d8daa603d763a1b",
+      "0x6fc457f75f73907e19a78d643a02cb7bcdd55daf96a56cfb78e9aeae22d8bcdc",
+      "0x19ea7fd23c303aa0b12a79da8b97aa874b07932007a71348c6abafdcd39519e3",
+      "0xbaf840c4f9710fa784f8d332c2b57c9414c2e7ebc39591993ccd2c09a291f797"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:53:00"
+  },
+  {
+   "lane": "cpap",
+   "what": "baseline",
+   "case": "probe-cpap-01",
+   "tx": "0x8f981825866cb9e500200460bc8bd5c8d8a3336e6652b6475be67c0993064503",
+   "evm_tx": "0x8f981825866cb9e500200460bc8bd5c8d8a3336e6652b6475be67c0993064503",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "result": {
+    "baseline": "MISSING_INFO",
+    "case_id": "PA-000001"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0x91c9be51e099b99522d0bee496d3d2b05fc07b51fab36adbfedd849bb260ee27",
+      "0x47a5ce624eec70c715b93fe5bbd5177fe50e6b376fbe91910ab557b70fe08f5b",
+      "0xaee1b68b6b3422d0c54716df5eda0879705f24131134c94e1d82a380ce7fd039",
+      "0xf835964adce1be463e920f65091ea13bfa37d76d01c0db7e43be4dfeae553c29",
+      "0x070fa6db5d37a823a16ae189fd4907f9895f74782a5d97c8caae23d689788efe"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      1,
+      3,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:53:07"
+  },
+  {
+   "lane": "lung",
+   "what": "review",
+   "case": "probe-lung-01",
+   "tx": "0x580d51e7e2b0c9c9a146cd87c8e05ec80d4454dcb0e0ebe374b748e34cfbb233",
+   "evm_tx": "0x580d51e7e2b0c9c9a146cd87c8e05ec80d4454dcb0e0ebe374b748e34cfbb233",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "result": {
+    "case_id": "PA-000001",
+    "denial_check": "",
+    "reasons": [
+     "C4"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0x89646e5888ff191c8834894f90e0e82ab597dc86e49823da63616b30152ee56b",
+      "0x85fc59e7a781c98199f9c474290b008101bb658f8a1c0002836c04d8277bb0b0",
+      "0x7913d58be0e59d7ed3b216ccb3a32545717a756cb3f7466749acf27c698ce387",
+      "0xcff6ff94a12d2538456d74d624260e386463cede2db7f127a35e99767c0c8cb6",
+      "0x23b346a5d5e6a9dcbfa22c272880019aed0267b540fd8bed9c76a6b7c59536f4"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 52,
+   "at": "2026-12-16 09:53:07"
+  },
+  {
+   "lane": "bari",
+   "what": "open_case",
+   "case": "probe-bari-02",
+   "tx": "0xf33d71a98a303fb3a75af8711b89b5a495be2c72e210bd246181dd4c968a4deb",
+   "evm_tx": "0xf33d71a98a303fb3a75af8711b89b5a495be2c72e210bd246181dd4c968a4deb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "result": {
+    "case_id": "PA-000002",
+    "review_until": 29956928,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0xcfb22d76766914b2deeedcccb11e1662b12cb01ac5ba3113bc1952b59936f344",
+      "0x9352d6d669145df9df4c1885c15497637c6d3466af4e1476db7fe6fd5623c689",
+      "0x5087c7621c041f86c125cc6091cc9be93ff808b877fa5442a216068a1d8d764b",
+      "0x7bd12ef1442c04e42584914d6417223c0425989e8e8ba3ce75ddf5282aa42237",
+      "0x3ba229fa66ec83f79743bfbaffb00eb93783948d8e56268c8f5e6bfe13c1a045"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:53:07"
+  },
+  {
+   "lane": "cpap",
+   "what": "open_case",
+   "case": "probe-cpap-02",
+   "tx": "0x36522ee3e438f89cf1b3c68a610a02288b864f29945c0b9ad7191d99f44c42ba",
+   "evm_tx": "0x36522ee3e438f89cf1b3c68a610a02288b864f29945c0b9ad7191d99f44c42ba",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000002",
+    "review_until": 29956928,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0xa766d05fea9527088ae6aa8f3b68738034addeb649414d4622a575d9654754c1",
+      "0x159b580ee358fe5b0a15599fb3f9c7e08cd37b28bfe5366a764ebf54c7c0b4b4",
+      "0x27ba7caf80db652ff3365ae3ab770837a7bfabc9d3a31c0ed0721e919eb93c10",
+      "0x34916968854ab19e1e67be3c501050890ea3d7c10c4c40cfbd3388f3768f1645",
+      "0x3bf9d47f575490fe81c43a7788aeee3886a28e8490cb746db31f74e0e6dbaacd"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:53:14"
+  },
+  {
+   "lane": "lung",
+   "what": "baseline",
+   "case": "probe-lung-01",
+   "tx": "0x489b804e62d8fe91c280e2470abfc283768cb69e93398fb034e454cc3632c92e",
+   "evm_tx": "0x489b804e62d8fe91c280e2470abfc283768cb69e93398fb034e454cc3632c92e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "result": {
+    "baseline": "NOT_COVERED",
+    "case_id": "PA-000001"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d"
+     ],
+     "validator_votes_hash": [
+      "0x52bb2930d4185c15594055401ce25b38b0bc675cdc233fe7e61de8bcc5a18fe8",
+      "0x3c308f3e74ff9a4d003074007f05fbfa08fc0642aacb3a78fa6784ccc0fa91d5",
+      "0x2ce19350f10e87f40de5651a11e2faac25e5c4f9a2ddbd62b03b961cc40afdcc",
+      "0xbaf840c4f9710fa784f8d332c2b57c9414c2e7ebc39591993ccd2c09a291f797",
+      "0xa4676bc8215e7ddff938eaaf8c3c6e5a74b0f937ebbefa5df457b32cdc73a030"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      1,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:53:19"
+  },
+  {
+   "lane": "lung",
+   "what": "open_case",
+   "case": "probe-lung-02",
+   "tx": "0xae1f20007be7c9824cb9ab57bc029b8919bb42c0c30a945a0e630de9006228b3",
+   "evm_tx": "0xae1f20007be7c9824cb9ab57bc029b8919bb42c0c30a945a0e630de9006228b3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000002",
+    "review_until": 29956928,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3"
+     ],
+     "validator_votes_hash": [
+      "0x0cafe12883041176f0f25e65a35aed64cd7b29f5bc093056722699e0dc87966c",
+      "0x870a34030427b7e017e2b435fcad273133b17aa85ccef87b537e96c769100bc5",
+      "0x4106f0db0545e95de852f723129e98f73521e43cd5ccb5eda864de2d0ca588c5",
+      "0x27ba7caf80db652ff3365ae3ab770837a7bfabc9d3a31c0ed0721e919eb93c10",
+      "0xaca390bb3935ff3675835d3e4667113302ff48c8253c911ea18ee07a8a1a4067"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:53:26"
+  },
+  {
+   "lane": "cpap",
+   "what": "review",
+   "case": "probe-cpap-02",
+   "tx": "0xb50fbc4840b66c26c9d879b50b97b9c2ff38888081b5b65735ef67ad2591de32",
+   "evm_tx": "0xb50fbc4840b66c26c9d879b50b97b9c2ff38888081b5b65735ef67ad2591de32",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "disagree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000002",
+    "denial_check": "",
+    "reasons": [
+     "C4"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d"
+     ],
+     "validator_votes_hash": [
+      "0xbf84fed596d99b182eeabf0f467d30c53a6de7904922153843a212474526f07e",
+      "0x27fb09d4c169c373ef8d8c894e3f60c0b7adbe4f02e3697af10f39d5e84f2fec",
+      "0xfa83519ba3c6f16490616748afee62f565791ed295d000c58feea8b0e359c3a0",
+      "0x0476ef36373c6bc03706fd40558164108b538971325113d2ed1d9d7917ea7f03",
+      "0x43806e69d522e9b811c441080921ff74a39bca71e33057fb6bfab87a28948cd7"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      4,
+      1,
+      4
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "DISAGREE",
+      "AGREE",
+      "DISAGREE"
+     ]
+    }
+   },
+   "seconds": 25,
+   "at": "2026-12-16 09:53:39"
+  },
+  {
+   "lane": "bari",
+   "what": "review",
+   "case": "probe-bari-02",
+   "tx": "0x807b19add841381d04aabc8735787d84fee39fd620b54f5ac4c42dc1d49a0423",
+   "evm_tx": "0x807b19add841381d04aabc8735787d84fee39fd620b54f5ac4c42dc1d49a0423",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "result": {
+    "case_id": "PA-000002",
+    "denial_check": "",
+    "reasons": [
+     "C1"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0x2168b54f6cc2411c8650df7cfcd20274dc43be458d6f872880b85a9ddb84484a",
+      "0x9189e91414ba33d7321eacc9ffe3a763dd7e21a829d9ba1a0c8c44a5ef371ac9",
+      "0x030079a6e919505890ed9ff19e542ac66f6572ea3b6e8f65741f3740dc728746",
+      "0x7b54b8c142f5e1be7b3a8e4fc26e62924ed0445cb18b8fd2f7abaef3f9a9c9dc",
+      "0xe273ee2f8921ca0a5e1040d3b57492ce290fc67a07e00f713a8b3758130d0a32"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 34,
+   "at": "2026-12-16 09:53:41"
+  },
+  {
+   "lane": "cpap",
+   "what": "baseline",
+   "case": "probe-cpap-02",
+   "tx": "0x3511ed9085bf9c671077560f776f5a9f3b56484a3519c5649df25098abd035c5",
+   "evm_tx": "0x3511ed9085bf9c671077560f776f5a9f3b56484a3519c5649df25098abd035c5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "result": {
+    "baseline": "MISSING_INFO",
+    "case_id": "PA-000002"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29"
+     ],
+     "validator_votes_hash": [
+      "0xea119d9f3dcd24efa255b4e5a804a79b7a095ef2f5a9909bcff377378fa5397e",
+      "0xad735e19996e4f834912c31451cc46e173485ae388de55e7154f459db9952fe4",
+      "0xd90c9cee05aab0cd33111d12282fca9a8d5c3f9cdf5352cbde3dce62ddcc79d1",
+      "0x2aae3d795f1252c43188dd4e2513bb6caaed7680a2b6b28d192d1f60cf7cecbf",
+      "0xd77da66c3023d2ae630697bed5233fecb8af9e6eaffb00f6c1c69d2e78ea901e"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:53:51"
+  },
+  {
+   "lane": "bari",
+   "what": "baseline",
+   "case": "probe-bari-02",
+   "tx": "0x3804ef0c4204c0147b6aec5aa8e881f624e34618d5b0440e3cc69a26cb683582",
+   "evm_tx": "0x3804ef0c4204c0147b6aec5aa8e881f624e34618d5b0440e3cc69a26cb683582",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "result": {
+    "baseline": "NOT_COVERED",
+    "case_id": "PA-000002"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3"
+     ],
+     "validator_votes_hash": [
+      "0xea119d9f3dcd24efa255b4e5a804a79b7a095ef2f5a9909bcff377378fa5397e",
+      "0x82d6d4b7b25fb50f4a64f12c5c01ccd2d02f2b20f219cac4a8469c0132de6da3",
+      "0x4c34e71c5bd8505225804daa53308aa7ae6c2c360a295be9cbe0c33d0f5a697b",
+      "0xae822b85f2037fa24e330e79fcdc013ddb2a87bb21096ea57df7037c2bb20da7",
+      "0x2aae3d795f1252c43188dd4e2513bb6caaed7680a2b6b28d192d1f60cf7cecbf"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 11,
+   "at": "2026-12-16 09:53:53"
+  },
+  {
+   "lane": "cpap",
+   "what": "open_case",
+   "case": "probe-cpap-03",
+   "tx": "0x19781fda86bdd525e3474c340d7b944dae77794a9c2f59dbbf5d9569844a531f",
+   "evm_tx": "0x19781fda86bdd525e3474c340d7b944dae77794a9c2f59dbbf5d9569844a531f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "review_until": 29956928,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3"
+     ],
+     "validator_votes_hash": [
+      "0x52bb2930d4185c15594055401ce25b38b0bc675cdc233fe7e61de8bcc5a18fe8",
+      "0x2c0781cfe5b813e8385bdea1aab5f8ceec423652fdd05ce379882ae90326a720",
+      "0xe7dddbb12ed902f274bd41be1fb99772b96994b17f568c0a632225c165fc2e8b",
+      "0x33de177557cd45a2c354f884ac55bbee6883d63a6f2b6b8558c298d405e26368",
+      "0xbaf840c4f9710fa784f8d332c2b57c9414c2e7ebc39591993ccd2c09a291f797"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:53:58"
+  },
+  {
+   "lane": "bari",
+   "what": "open_case",
+   "case": "probe-bari-03",
+   "tx": "0xf9b49694da1ff1f19203f9bad42bcfe8aab367d623b1b3572059a52ebb888bcf",
+   "evm_tx": "0xf9b49694da1ff1f19203f9bad42bcfe8aab367d623b1b3572059a52ebb888bcf",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "review_until": 29956928,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC"
+     ],
+     "validator_votes_hash": [
+      "0x47a5ce624eec70c715b93fe5bbd5177fe50e6b376fbe91910ab557b70fe08f5b",
+      "0xda5ba94c1653fb11c175793a321e721bf404a036e22be07d0f9da933e154218b",
+      "0x3f8ea35ab13ee81ffa70914e612c2538c43640de5e81c8915d8daa603d763a1b",
+      "0x19ea7fd23c303aa0b12a79da8b97aa874b07932007a71348c6abafdcd39519e3",
+      "0x52bb2930d4185c15594055401ce25b38b0bc675cdc233fe7e61de8bcc5a18fe8"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:54:00"
+  },
+  {
+   "lane": "lung",
+   "what": "review",
+   "case": "probe-lung-02",
+   "tx": "0xa7e5e165e55247d0bd4b37bda42bf3249760fb854946c90bdbf56d4ed8e1f117",
+   "evm_tx": "0xa7e5e165e55247d0bd4b37bda42bf3249760fb854946c90bdbf56d4ed8e1f117",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "result": {
+    "case_id": "PA-000002",
+    "denial_check": "",
+    "reasons": [
+     "C4"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3"
+     ],
+     "validator_votes_hash": [
+      "0xe169d2d7e6a0cfc0ced2f98de06b61e8a32dc7bf432c8f7dab72924560456d51",
+      "0xa7ac9cf8fbebe88bedb3647bafc8f6a7f2af11b504dabeac9051b1574871fb43",
+      "0x9189e91414ba33d7321eacc9ffe3a763dd7e21a829d9ba1a0c8c44a5ef371ac9",
+      "0x030079a6e919505890ed9ff19e542ac66f6572ea3b6e8f65741f3740dc728746",
+      "0x2168b54f6cc2411c8650df7cfcd20274dc43be458d6f872880b85a9ddb84484a"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 51,
+   "at": "2026-12-16 09:54:17"
+  },
+  {
+   "lane": "lung",
+   "what": "baseline",
+   "case": "probe-lung-02",
+   "tx": "0xed6887ebe65a7f06c110e53a5b3aeeac7c09e1591bc92ff51a303320d52d233a",
+   "evm_tx": "0xed6887ebe65a7f06c110e53a5b3aeeac7c09e1591bc92ff51a303320d52d233a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "result": {
+    "baseline": "NOT_COVERED",
+    "case_id": "PA-000002"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0x816d87b31f9893ad527aa7435b2b1472c5bbe6bac43ee05496936cbacd362b4c",
+      "0x722474c496da39454b28f2b46ae9c5e1dffab5ae57ee5dbec1ab513f639ddb52",
+      "0xbd5335ad3116868363a89382852792070d96c65d20d36637b4a61d4c530e6753",
+      "0xd96947221e589f5378d37005e63591582933565d9af963f226473d6cc840b09b",
+      "0xad735e19996e4f834912c31451cc46e173485ae388de55e7154f459db9952fe4"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 8,
+   "at": "2026-12-16 09:54:25"
+  },
+  {
+   "lane": "lung",
+   "what": "open_case",
+   "case": "probe-lung-03",
+   "tx": "0x156fb91c3a054c95a622a9e96d20a97e38fd4fe558b4b73bd76895272f4dd046",
+   "evm_tx": "0x156fb91c3a054c95a622a9e96d20a97e38fd4fe558b4b73bd76895272f4dd046",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "review_until": 29956929,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa"
+     ],
+     "validator_votes_hash": [
+      "0xe7dddbb12ed902f274bd41be1fb99772b96994b17f568c0a632225c165fc2e8b",
+      "0x6251ce4e4e7ac241b439bac1762cecdee5ddf9b9eff6f1519ad409cd5b01337d",
+      "0x2ce19350f10e87f40de5651a11e2faac25e5c4f9a2ddbd62b03b961cc40afdcc",
+      "0xb8fd9ce4cdd0dcca19be88c6a6d2acc036c8727136bf8631fb3db4eab293f527",
+      "0xaee1b68b6b3422d0c54716df5eda0879705f24131134c94e1d82a380ce7fd039"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 8,
+   "at": "2026-12-16 09:54:33"
+  },
+  {
+   "lane": "cpap",
+   "what": "review",
+   "case": "probe-cpap-03",
+   "tx": "0x27a38b467fa8623392d64660d4b0ddae3a5a879718d86c074ebf9b85c118635f",
+   "evm_tx": "0x27a38b467fa8623392d64660d4b0ddae3a5a879718d86c074ebf9b85c118635f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "denial_check": "",
+    "reasons": [
+     "C4"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959"
+     ],
+     "validator_votes_hash": [
+      "0xf37bb86bac70e6dfe2d01dc99d50049d31004a5aeb2441455067708d5b7fa130",
+      "0x9f95eda49431897d63ea601bc4dfa38f267556db00b782bda40f9a59a30128a2",
+      "0xf311fac60d2e8761a42ec91ce700f772a3a9017e3e8091059f2e6a24e37bea81",
+      "0xf1728daf51f25abbbfb74f41d78cc5ad5e2f992c6a3771bd3955d0e19715ae60",
+      "0x94abd3860813b2939088e6cb9c39c0da46290329dcfddfdf57606ceaff826e2b"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      4,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "DISAGREE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 44,
+   "at": "2026-12-16 09:54:43"
+  },
+  {
+   "lane": "bari",
+   "what": "review",
+   "case": "probe-bari-03",
+   "tx": "0xf5a2d3d4d549d48157c43a51a73a0834427766049811d8fa3747b9a367c9c9af",
+   "evm_tx": "0xf5a2d3d4d549d48157c43a51a73a0834427766049811d8fa3747b9a367c9c9af",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "denial_check": "",
+    "reasons": [
+     "C1"
+    ],
+    "state": "AWAITING_INFO",
+    "verdict": "MISSING_INFO"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 2,
+     "round_validators": [
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9"
+     ],
+     "validator_votes_hash": [
+      "0xf37bb86bac70e6dfe2d01dc99d50049d31004a5aeb2441455067708d5b7fa130",
+      "0x87fb6bd3770013930c11a14b6dbc2d6f81f9bc4e2b79aafcb2e9d63d05229fa3",
+      "0xe869d2c1b21439eb2d3b1a2260a97debcc71abda00e27c7abb7eba28129ebf85",
+      "0x55a0425beea4a31daa11fd008f03c2c4311d60c15415dd76386f94d7302e4610",
+      "0x9f95eda49431897d63ea601bc4dfa38f267556db00b782bda40f9a59a30128a2"
+     ],
+     "validator_votes": [
+      1,
+      4,
+      4,
+      4,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "DISAGREE",
+      "DISAGREE",
+      "DISAGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 47,
+   "at": "2026-12-16 09:54:47"
+  },
+  {
+   "lane": "lung",
+   "what": "review",
+   "case": "probe-lung-03",
+   "tx": "0x3cce4b8f01ecbbe47e7e99e9feceabb9d6395ff55a95bc4574def882937f0fb4",
+   "evm_tx": "0x3cce4b8f01ecbbe47e7e99e9feceabb9d6395ff55a95bc4574def882937f0fb4",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 2,
+     "round_validators": [
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0x7f5480278ac224614fa66c43e113a80f00ceb18aec61a249d22e968c82facbf8",
+      "0xddd4ca84c4e5cc229ac4d5a753f4e44109f4b31e242e13563129e51a0ddf24fe",
+      "0x9f95eda49431897d63ea601bc4dfa38f267556db00b782bda40f9a59a30128a2",
+      "0xb7ec84aa7b9a18c039ec48815362e7c9ad264c78b24c7baa052ef969e48af511",
+      "0x466b333a391f6af70fa035f226bf0cb485f57821d879acb95445d77a85a62c79"
+     ],
+     "validator_votes": [
+      4,
+      4,
+      3,
+      3,
+      4
+     ],
+     "validator_votes_name": [
+      "DISAGREE",
+      "DISAGREE",
+      "IDLE",
+      "IDLE",
+      "DISAGREE"
+     ]
+    }
+   },
+   "seconds": 21,
+   "at": "2026-12-16 09:54:54"
+  },
+  {
+   "lane": "cpap",
+   "what": "baseline",
+   "case": "probe-cpap-03",
+   "tx": "0xf20d667eddc6dcda616087b5c1a1fad56e8694b6c02dd8b316195602597d3318",
+   "evm_tx": "0xf20d667eddc6dcda616087b5c1a1fad56e8694b6c02dd8b316195602597d3318",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "result": {
+    "baseline": "MISSING_INFO",
+    "case_id": "PA-000003"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9"
+     ],
+     "validator_votes_hash": [
+      "0xa9dae2750bc8102040c067b81cd5d7a3b14e173e7458aae6d63d8e6a9a5eb030",
+      "0x28d8e6d3ff5db1177e5ab9e466179f23119a23cb5477d8ef9a5dcb8898b9ef62",
+      "0x6771b8662ae916ee2f58342a36d64e79123e51d969355ee10ed5c461738f37dc",
+      "0x450df2a6b2d677364052aeda65c460fda03b5eb8711af34c6ceef97dbd33d73d",
+      "0x70aa83350ab65a6f2a80a6fd42b4c42ee757f1aa1e7086b351052eb1fed83911"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 17,
+   "at": "2026-12-16 09:55:00"
+  },
+  {
+   "lane": "bari",
+   "what": "baseline",
+   "case": "probe-bari-03",
+   "tx": "0x95029ef461cc9cf31d3481548c93265b932565af7e59c457f74bd43ad6a921ac",
+   "evm_tx": "0x95029ef461cc9cf31d3481548c93265b932565af7e59c457f74bd43ad6a921ac",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "result": {
+    "baseline": "NOT_COVERED",
+    "case_id": "PA-000003"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539"
+     ],
+     "validator_votes_hash": [
+      "0x9e29b3a51cce0b33cda196aa719fb6f0f490b117e9d2ef28484997de1513ad6b",
+      "0xaf61f935c9a304c6b06ec642dd1bcb67f2513224322ecdaac9f78f124ab33eb9",
+      "0x79f419b7309dea52fecf6ae3229ffc7e6437653e14bdd8bc36ac3ca629b55433",
+      "0xe15ed165fc55fe940226e9aed000a3f71a389d57d0f283ca8766912aef7a0aab",
+      "0xdc5859ada9011911be4ecda0154e891e00ed43f14c61c3dad780875bf6879012"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 13,
+   "at": "2026-12-16 09:55:00"
+  },
+  {
+   "lane": "lung",
+   "what": "baseline",
+   "case": "probe-lung-03",
+   "tx": "0xabb82af1ee1c3cf8dc93b0ed180b8931f3446ffc2316a0c51fc44431541611f9",
+   "evm_tx": "0xabb82af1ee1c3cf8dc93b0ed180b8931f3446ffc2316a0c51fc44431541611f9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "result": {
+    "baseline": "MISSING_INFO",
+    "case_id": "PA-000003"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0x8c9e1beae7cddc73a6dddc6894824de38a40efa554380cb7c833e32041dac04b",
+      "0x28d8e6d3ff5db1177e5ab9e466179f23119a23cb5477d8ef9a5dcb8898b9ef62",
+      "0x7521bcd6c328fe730255a82684fddcddca262f18ff3d494d8bfe3b4d3269c3ee",
+      "0x50f418c5838246bf4e94c05978678b0f554b8d344d4cc00b66657c72f152ebdd",
+      "0xca2263613baad56907571472f573bd7083c0947f8f8c59ecdbca5e236b8241e4"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:55:06"
+  },
+  {
+   "lane": "cpap",
+   "what": "open_case",
+   "case": "probe-cpap-04",
+   "tx": "0xeacbc2f5e837cd3a52fd9cdb2096a046aa80d68e1a5b055e11976df868aca5c2",
+   "evm_tx": "0xeacbc2f5e837cd3a52fd9cdb2096a046aa80d68e1a5b055e11976df868aca5c2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "result": {
+    "case_id": "PA-000004",
+    "review_until": 29956930,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3"
+     ],
+     "validator_votes_hash": [
+      "0xe15ed165fc55fe940226e9aed000a3f71a389d57d0f283ca8766912aef7a0aab",
+      "0xa9dae2750bc8102040c067b81cd5d7a3b14e173e7458aae6d63d8e6a9a5eb030",
+      "0x70aa83350ab65a6f2a80a6fd42b4c42ee757f1aa1e7086b351052eb1fed83911",
+      "0xcd21994b7b4c7aec950c1b3a90ba6a4ce55d3dd6152d845be9a3bd2d992e940f",
+      "0x00e1081d947c866a4151b89b80e1e25ba5a75174a493b1c21e3c1aad4613d603"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:55:07"
+  },
+  {
+   "lane": "bari",
+   "what": "open_case",
+   "case": "probe-bari-04",
+   "tx": "0xaf6e5219d301d26e3d1ae7d9f9af65c32381e938cde654a343776ad500f1742b",
+   "evm_tx": "0xaf6e5219d301d26e3d1ae7d9f9af65c32381e938cde654a343776ad500f1742b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "result": {
+    "case_id": "PA-000004",
+    "review_until": 29956930,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d"
+     ],
+     "validator_votes_hash": [
+      "0xc966f0bf83bfd05d9b88fb3ea5d5c53b5355cd5ed91c9e50c12ec79606396bfc",
+      "0x450df2a6b2d677364052aeda65c460fda03b5eb8711af34c6ceef97dbd33d73d",
+      "0xaba0b4e813f9d091adbd02ed5c1591abb9243110f5de5ea924a00747232cb745",
+      "0xcd21994b7b4c7aec950c1b3a90ba6a4ce55d3dd6152d845be9a3bd2d992e940f",
+      "0xa9dae2750bc8102040c067b81cd5d7a3b14e173e7458aae6d63d8e6a9a5eb030"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 8,
+   "at": "2026-12-16 09:55:07"
+  },
+  {
+   "lane": "lung",
+   "what": "open_case",
+   "case": "probe-lung-04",
+   "tx": "0x4e6511c0d52cb993c45951c2859c7e50ee3185c3eadf3d80e699e904e2670b44",
+   "evm_tx": "0x4e6511c0d52cb993c45951c2859c7e50ee3185c3eadf3d80e699e904e2670b44",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "result": {
+    "case_id": "PA-000004",
+    "review_until": 29956930,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0x4a38a2b19765a01dd2dff204c949cf2f22fc6cefb1ebe747d125954f5e13dc76",
+      "0xccda8d77888b829002d1c762ac6aca21e5aa0cfcd96709b331eaf2ff9a7ee97b",
+      "0xaba0b4e813f9d091adbd02ed5c1591abb9243110f5de5ea924a00747232cb745",
+      "0x9e29b3a51cce0b33cda196aa719fb6f0f490b117e9d2ef28484997de1513ad6b",
+      "0x450df2a6b2d677364052aeda65c460fda03b5eb8711af34c6ceef97dbd33d73d"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:55:13"
+  },
+  {
+   "lane": "bari",
+   "what": "review",
+   "case": "probe-bari-04",
+   "tx": "0xbc4ea8e018cb7cb666b2adbb43c642d4ec0b88c386a355460800b622afe727e5",
+   "evm_tx": "0xbc4ea8e018cb7cb666b2adbb43c642d4ec0b88c386a355460800b622afe727e5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000004",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746"
+     ],
+     "validator_votes_hash": [
+      "0xc72d7ec6da138265a5320a0b7fe6f5743a98c723c2ac5e0e1ca7872c06defe59",
+      "0x552f9d8ed2ba719fe48f4fa3381c9fc56afa3164e9a505efb16d33e7d864795e",
+      "0x76bdd34b0df66cd619718387bb84b39d88c2757f63e837b41ce0555a70fdb3e5",
+      "0xe8ae4977aca936ccca6dd091d9bb280e5b73d44b538de3e9736e98779f574e43",
+      "0x2b043ada7cb2b700792b717ff8b99a7c3f71bd88fbc2aa8d26e39f02b2c139a7"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 16,
+   "at": "2026-12-16 09:55:23"
+  },
+  {
+   "lane": "bari",
+   "what": "baseline",
+   "case": "probe-bari-04",
+   "tx": "0x0c7bc1bf7cd5b9614b4ef5a6c624aa30cbba40272dd5c9e8f7e9211b2df1a323",
+   "evm_tx": "0x0c7bc1bf7cd5b9614b4ef5a6c624aa30cbba40272dd5c9e8f7e9211b2df1a323",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000004"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0x7929be409373d0b5ca6c2f75b075033e273455fabf448d78210e768f5b276e09",
+      "0x2c63904fa77f6d63c6ad6167c5d530dbcb7aca9b3ad967e606f5ebc6039eb1ba",
+      "0xa81a12525657af99a424df37c4cebe090da6153146b5067041754015d994d0c2",
+      "0xe676d962176391776e283dbfb470e32f006a9e4e8a77951fa73367394a0cd658",
+      "0x7fddda85413b8246af82aa746833baf4f37461d759b36b9199c77e9839d2dc9c"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:55:30"
+  },
+  {
+   "lane": "bari",
+   "what": "open_case",
+   "case": "probe-bari-05",
+   "tx": "0x4b6578fc0ef0357d4ff6e70b9c11c31a5777575c1ea1783dd47b35faed8ed347",
+   "evm_tx": "0x4b6578fc0ef0357d4ff6e70b9c11c31a5777575c1ea1783dd47b35faed8ed347",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "result": {
+    "case_id": "PA-000005",
+    "review_until": 29956930,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0x1c8b573e1b1c97a58d89fea9ceeefbc37c25c0e37457f312c10ffa81393a208c",
+      "0x4b95c9f29fb674148aadf5874c06240e2fde93c8976c850f66bf961f93c323d7",
+      "0x26102c04d7bda593fd743cac5fa8749ffb8f172ca568c06ce405a33e8f66792e",
+      "0x8657406e45a7bd01500fd40a252d31d287996eb8f126f352ffe1baa015ceefd1",
+      "0xedb53e3ab4a470f9fe6cb13c4418aaed849508fe9f0837c1d43df285e074490e"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:55:42"
+  },
+  {
+   "lane": "lung",
+   "what": "review",
+   "case": "probe-lung-04",
+   "tx": "0x51dbd1d8a1c757968ef736deb8f645963da29a5f3e8af06f678234c061c3bdf5",
+   "evm_tx": "0x51dbd1d8a1c757968ef736deb8f645963da29a5f3e8af06f678234c061c3bdf5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "result": {
+    "case_id": "PA-000004",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959"
+     ],
+     "validator_votes_hash": [
+      "0x5d41c5316a98b994812b6bd3e65b4b731fda01e98811d3a51bfdd35bec4f9f5c",
+      "0x7929be409373d0b5ca6c2f75b075033e273455fabf448d78210e768f5b276e09",
+      "0x4c1a8ddc668cf920271832244d4101e080f84b48663341817c19f73f1f13cdd5",
+      "0xd50852af53ce03c05f0092da953101ddd56d53b9edf3d0a71e9186b395bf760c",
+      "0x5716de862e53ec597c113459a835bb0b1afb99c7d4952a9d90c1ba2c08843f9e"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      4,
+      1,
+      4
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "DISAGREE",
+      "AGREE",
+      "DISAGREE"
+     ]
+    }
+   },
+   "seconds": 34,
+   "at": "2026-12-16 09:55:47"
+  },
+  {
+   "lane": "cpap",
+   "what": "review",
+   "case": "probe-cpap-04",
+   "tx": "0xe4a6d862174f63587b75d7b06522ee4caef71f61385beee1d1603c185197ced5",
+   "evm_tx": "0xe4a6d862174f63587b75d7b06522ee4caef71f61385beee1d1603c185197ced5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000004",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb"
+     ],
+     "validator_votes_hash": [
+      "0x2b043ada7cb2b700792b717ff8b99a7c3f71bd88fbc2aa8d26e39f02b2c139a7",
+      "0x8032f8ffc2d06c4870c0ff73c972a2ae1d073f7739b0d09466910f7e21a4c9a6",
+      "0xc8e00e208d5e27f5d617c70a99511745cb482212f3d5bdae5e667881a7cd71bf",
+      "0x7fddda85413b8246af82aa746833baf4f37461d759b36b9199c77e9839d2dc9c",
+      "0xa2972e2c0e984feb9b5fe87f1944faa12f55529f8c09dad9427eaab3ac566c97"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 42,
+   "at": "2026-12-16 09:55:49"
+  },
+  {
+   "lane": "lung",
+   "what": "baseline",
+   "case": "probe-lung-04",
+   "tx": "0x3942b45c63cea9f0b96f1da523379987c8cb1bb33d308b3a83954cfab85a61da",
+   "evm_tx": "0x3942b45c63cea9f0b96f1da523379987c8cb1bb33d308b3a83954cfab85a61da",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000004"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0x76bdd34b0df66cd619718387bb84b39d88c2757f63e837b41ce0555a70fdb3e5",
+      "0x7bcae79aeb1c3a18fe26ff17c241027a749fc8c07706b1e3fd892842c65a104a",
+      "0x7234f9efcf36b0844f7111847eb1b2585b7fb3f7a170461d1d15513c8900ce03",
+      "0x1fba2d8c94f58f9b296be9ea8bad01f26ecfa9902c8d3dba9629b82d57516d73",
+      "0xe6e22c26fad0fcda36d50b5feb5249f97a8a2b981e8fd94e66642ac80680679f"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:55:54"
+  },
+  {
+   "lane": "cpap",
+   "what": "baseline",
+   "case": "probe-cpap-04",
+   "tx": "0x747b2f31329eac490aab51ea6f0f44bcbe1c223495d1d95ff68dba6b91207c66",
+   "evm_tx": "0x747b2f31329eac490aab51ea6f0f44bcbe1c223495d1d95ff68dba6b91207c66",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000004"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58"
+     ],
+     "validator_votes_hash": [
+      "0x2b043ada7cb2b700792b717ff8b99a7c3f71bd88fbc2aa8d26e39f02b2c139a7",
+      "0xe676d962176391776e283dbfb470e32f006a9e4e8a77951fa73367394a0cd658",
+      "0x8d87984a8c3af7af8fd5d34b3c56ddca2c6692e1aa2cf7d8da4f5d7e6c6c9777",
+      "0x1a194626cb720a0ff30ac8f8ffc6813c163655b4eb61d12a1e237f531b2d498d",
+      "0x7bcae79aeb1c3a18fe26ff17c241027a749fc8c07706b1e3fd892842c65a104a"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:55:56"
+  },
+  {
+   "lane": "lung",
+   "what": "open_case",
+   "case": "probe-lung-05",
+   "tx": "0xb33bf1dedfbb997be8242b762e710dbec645ebb2d6eecf6ae9626ee880942f96",
+   "evm_tx": "0xb33bf1dedfbb997be8242b762e710dbec645ebb2d6eecf6ae9626ee880942f96",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree"
+   },
+   "result": {
+    "case_id": "PA-000005",
+    "review_until": 29956930,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0x692eb536f4014ea83810cc223a0373b68fcb7cb1b902d74ce807eb3aee4ed5da",
+      "0x9f0a5f45aa8c1ab6861cfec4e618e0943254aacacaa781d51748f4e0b5be8042",
+      "0x66242ca1a341398ad2ed99a8e163e01b52690f258c4c44decbd736e312c69f78",
+      "0x4ebaab37d962aa6c34e47c364ee906ed284b188daf7712b07e30825463126e9c",
+      "0x8424abd256e71078e5e24d615a0764f34fee01db2a9d4044b9984c37b73404e4"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:56:01"
+  },
+  {
+   "lane": "bari",
+   "what": "review",
+   "case": "probe-bari-05",
+   "tx": "0xe1f68100aab414bf1b430154280d83bd98228b9731ba17b29221a3779d54e284",
+   "evm_tx": "0xe1f68100aab414bf1b430154280d83bd98228b9731ba17b29221a3779d54e284",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "result": {
+    "case_id": "PA-000005",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746"
+     ],
+     "validator_votes_hash": [
+      "0x3f2b86a2b04f4e8464f72bf7aa69b6b236aa74b348026b05280a5185f7f14948",
+      "0x999596ca6626d78f70f0e4a86f443f2ce2bb777b47e5630647a5f26ce3ca5a71",
+      "0xbb9522e0fe7c15a8b29d1d5f85416ccd954ce1348d347352473e2f8aa0a4ac31",
+      "0x3821572c5080c87d0be1bd72daf0a7a7dd0c47588e2bd3eba36fb85723d88c76",
+      "0x6e6fd4562493e463fe4b922cc0ad512b9ec5b591ac10a6e3f6d2aa501a92470e"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 21,
+   "at": "2026-12-16 09:56:03"
+  },
+  {
+   "lane": "cpap",
+   "what": "open_case",
+   "case": "probe-cpap-05",
+   "tx": "0x19414ff1ffd7fb94f9587e224ab99231a2e85a31506da90c09fc95f40733a70c",
+   "evm_tx": "0x19414ff1ffd7fb94f9587e224ab99231a2e85a31506da90c09fc95f40733a70c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "result": {
+    "case_id": "PA-000005",
+    "review_until": 29956930,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d"
+     ],
+     "validator_votes_hash": [
+      "0x23d561d176db991f884081108be0e1e333a28b2ab169a8ab7e0a25945d152b80",
+      "0xedb53e3ab4a470f9fe6cb13c4418aaed849508fe9f0837c1d43df285e074490e",
+      "0x66242ca1a341398ad2ed99a8e163e01b52690f258c4c44decbd736e312c69f78",
+      "0xc883342b6192bdfbe305d1958402ce593814767bd65cb3c60b1bae6e324298e5",
+      "0xba8b2155383cb2f4baa45c01ca69b164ebe61aa8211b4c3a02ce024c57bbf598"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:56:03"
+  },
+  {
+   "lane": "bari",
+   "what": "baseline",
+   "case": "probe-bari-05",
+   "tx": "0xdf6266c21b7b2d657dfb8793c33bb8ac7f8437e10afe8e246dbb67f6361c940b",
+   "evm_tx": "0xdf6266c21b7b2d657dfb8793c33bb8ac7f8437e10afe8e246dbb67f6361c940b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000005"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0x222bc1d21eaa4193d7fbccce3207d31d21642dca7f9d083a5a44de7de023713f",
+      "0x23d561d176db991f884081108be0e1e333a28b2ab169a8ab7e0a25945d152b80",
+      "0x17b68051d09f2a77f59b990d7dc89b4a045f1a0ef68976d84b98af954e0e2f2d",
+      "0x2dbe6dffd2e19de8e72c3b55309cc5c82889c1a4c8992d61111fc8b02e4b96eb",
+      "0x9690dfa657dba8fb38744f9b772731d19c147ee664a8330602b4d53f16123434"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:56:10"
+  },
+  {
+   "lane": "lung",
+   "what": "review",
+   "case": "probe-lung-05",
+   "tx": "0x8f51ddc3e63d1f7fd6826b4fb2b65e25942c119c08d0c556d78a47398a70c80c",
+   "evm_tx": "0x8f51ddc3e63d1f7fd6826b4fb2b65e25942c119c08d0c556d78a47398a70c80c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "result": {
+    "case_id": "PA-000005",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e"
+     ],
+     "validator_votes_hash": [
+      "0x999596ca6626d78f70f0e4a86f443f2ce2bb777b47e5630647a5f26ce3ca5a71",
+      "0x4b2ee38c06442f0f92c9f6d9e6f97e98fb9967b068c8944940e7d6f4ea04e03f",
+      "0x80626a3540c10eaa38e6a2ade83207173f9e8c8b3d80d3921c85a0dc960e30b6",
+      "0x66b8281a81d15f7bafa8a818c060532f2dc93feade5000221711beec33a6aba6",
+      "0xdf4d8a42b9e2970e7b96eb5fffab2322425afa3d5574125e0f9f808a1fdce270"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      1,
+      4
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "DISAGREE"
+     ]
+    }
+   },
+   "seconds": 16,
+   "at": "2026-12-16 09:56:18"
+  },
+  {
+   "lane": "lung",
+   "what": "baseline",
+   "case": "probe-lung-05",
+   "tx": "0x90b79da0b3d0ba5da99ed41a5fb026ccd6c41e93ce59b0757a085e3137294439",
+   "evm_tx": "0x90b79da0b3d0ba5da99ed41a5fb026ccd6c41e93ce59b0757a085e3137294439",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000005"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F"
+     ],
+     "validator_votes_hash": [
+      "0x2dbe6dffd2e19de8e72c3b55309cc5c82889c1a4c8992d61111fc8b02e4b96eb",
+      "0xabfe8f54e01d71a301c3a7f79ba145b9c2283162c3b5bc83c3697f50105e3953",
+      "0x23d561d176db991f884081108be0e1e333a28b2ab169a8ab7e0a25945d152b80",
+      "0x3a2c668c0dcda9f10c1c9fad69a78c0dc7bea6215c24003c2a4d8ec9935b1fde",
+      "0x4045c06671e9a7df02f01a63269b8624448986e6ec2f6facf91b34ba4ce83807"
+     ],
+     "validator_votes": [
+      3,
+      1,
+      1,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:56:25"
+  },
+  {
+   "lane": "lung",
+   "what": "open_case",
+   "case": "probe-lung-06",
+   "tx": "0xcf6c7f8aa60d425155487d6e9d42c40365b70aee56708550495b8c01546c031e",
+   "evm_tx": "0xcf6c7f8aa60d425155487d6e9d42c40365b70aee56708550495b8c01546c031e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "result": {
+    "case_id": "PA-000006",
+    "review_until": 29956931,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56"
+     ],
+     "validator_votes_hash": [
+      "0x3a7e418e7a486f5868828216f4626b77bba405aa2b7dde34d44b9c97d417e978",
+      "0x65fe77d46502b9849197c3fbedfd115faf43d0292b2b651ee46790395acb42d1",
+      "0x733412f1c7265fcb4d120a22d95424e3441d6272a4ca22de258e99b2b3d7becd",
+      "0xeae0aa9860073d0524ffc021706e0d5c4b9f2ca485ca04ae8f436affb98e39ec",
+      "0x47734a6ff790f69575f1c77111b1ea0dd63c642d95c48152486b62ac4bd40c9c"
+     ],
+     "validator_votes": [
+      3,
+      1,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:56:37"
+  },
+  {
+   "lane": "cpap",
+   "what": "review",
+   "case": "probe-cpap-05",
+   "tx": "0x25c8f77bac18719af508231ab9aebcd5ab23c7997ae6c5d604d681a53837bdeb",
+   "evm_tx": "0x25c8f77bac18719af508231ab9aebcd5ab23c7997ae6c5d604d681a53837bdeb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "timeout"
+   },
+   "result": {
+    "case_id": "PA-000005",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb"
+     ],
+     "validator_votes_hash": [
+      "0x80626a3540c10eaa38e6a2ade83207173f9e8c8b3d80d3921c85a0dc960e30b6",
+      "0x3f2b86a2b04f4e8464f72bf7aa69b6b236aa74b348026b05280a5185f7f14948",
+      "0x8dee34b870fe4515a463512410353ef41048978a0b6653ca62ded04c07451b9c",
+      "0x88cd565f3d72a3618145e15eb69a390d026ff88da95e7702928b78d8ce32956e",
+      "0x8ab95d08d6fa8677b2f5e06297495b6847431a5eee9f282afd44794e68286f51"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      1,
+      3,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "TIMEOUT"
+     ]
+    }
+   },
+   "seconds": 38,
+   "at": "2026-12-16 09:56:41"
+  },
+  {
+   "lane": "cpap",
+   "what": "baseline",
+   "case": "probe-cpap-05",
+   "tx": "0xbd9af75a7f082cef6fb2526ba828bc543556aa4df830be36a568204a85af13e9",
+   "evm_tx": "0xbd9af75a7f082cef6fb2526ba828bc543556aa4df830be36a568204a85af13e9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000005"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959"
+     ],
+     "validator_votes_hash": [
+      "0x3a2c668c0dcda9f10c1c9fad69a78c0dc7bea6215c24003c2a4d8ec9935b1fde",
+      "0x8424abd256e71078e5e24d615a0764f34fee01db2a9d4044b9984c37b73404e4",
+      "0x9081b8635fa0be93ffc5be2533a947e3c80e41a31944f617825f4ae724d1343a",
+      "0x23d561d176db991f884081108be0e1e333a28b2ab169a8ab7e0a25945d152b80",
+      "0x4c60f95c2c9ce407df9a1130ada46fcc95e8572e413a8dac967f6e91fc669a65"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:56:53"
+  },
+  {
+   "lane": "lung",
+   "what": "review",
+   "case": "probe-lung-06",
+   "tx": "0x63ce0d999984a32db3f5cdc785c709d38e7cf5d3d562a69303cb32b4bb9a076e",
+   "evm_tx": "0x63ce0d999984a32db3f5cdc785c709d38e7cf5d3d562a69303cb32b4bb9a076e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000006",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0xc2d66500643f5ed02a166ef459ded07897f85bd912582b5a0c46c7db0c8bfae2",
+      "0xe960574e367ddb30a1f52ed68742793df449e49242f86bf8c40838da8d830c19",
+      "0x46751030e2adfc3b1a46d5ee966f6c0fcd7e9a5bbb0f4ab53187011e5fa183d2",
+      "0xa31060947091a3769c3577f4a3c48c630a6afc619cb4aa7152d1506a2ef58cbf",
+      "0x35a7a16d6838195b3641f65d4a7c27d604e292bed832dd3031f5dbab872e4594"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 21,
+   "at": "2026-12-16 09:56:58"
+  },
+  {
+   "lane": "cpap",
+   "what": "open_case",
+   "case": "probe-cpap-06",
+   "tx": "0x65e481ee4b1c173443d283c22cae9dd449434c6cdaad92c15efb885889de2020",
+   "evm_tx": "0x65e481ee4b1c173443d283c22cae9dd449434c6cdaad92c15efb885889de2020",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "result": {
+    "case_id": "PA-000006",
+    "review_until": 29956931,
+    "state": "OPEN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539"
+     ],
+     "validator_votes_hash": [
+      "0xe2dad3c7539476bb4835d5cb67ab2146166553aae579a08e98e6bf306de59b9a",
+      "0x198a795983dc314bcc31bfb17223c31a9bd249d9a117a3d1571492c728142e56",
+      "0x47734a6ff790f69575f1c77111b1ea0dd63c642d95c48152486b62ac4bd40c9c",
+      "0x71fab1671bf5255cbc443a6573a011a7eea91ec3db8eb2a8eff1b09a1c1db940",
+      "0x77151755fc048d10cbb62ae6d522a87ccf19b75b2b4ce822a5c3aed3cecc732c"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 7,
+   "at": "2026-12-16 09:57:00"
+  },
+  {
+   "lane": "lung",
+   "what": "baseline",
+   "case": "probe-lung-06",
+   "tx": "0x5e021d01f9bd8154c64a8c32699b47e0936b62252e2acc350422fc18a85a00ec",
+   "evm_tx": "0x5e021d01f9bd8154c64a8c32699b47e0936b62252e2acc350422fc18a85a00ec",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000006"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959"
+     ],
+     "validator_votes_hash": [
+      "0x29e5f16f4ad4ba69758f4a242e51553617d462bb3497f39bfc8f955d8ca168b9",
+      "0x8ab95d08d6fa8677b2f5e06297495b6847431a5eee9f282afd44794e68286f51",
+      "0x3a1d13e6b79e84b5be118993a0472ffa75b903fbd1ef64b10c5137f21bc25b40",
+      "0x66b8281a81d15f7bafa8a818c060532f2dc93feade5000221711beec33a6aba6",
+      "0x88cd565f3d72a3618145e15eb69a390d026ff88da95e7702928b78d8ce32956e"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 11,
+   "at": "2026-12-16 09:57:09"
+  },
+  {
+   "lane": "cpap",
+   "what": "review",
+   "case": "probe-cpap-06",
+   "tx": "0x95fcfb8aa500e140ccd93a998b476ab7eae02646cfc3f518ed3a47966072758c",
+   "evm_tx": "0x95fcfb8aa500e140ccd93a998b476ab7eae02646cfc3f518ed3a47966072758c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "result": {
+    "case_id": "PA-000006",
+    "denial_check": "",
+    "reasons": [],
+    "state": "PAID",
+    "verdict": "COVERED"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0xb60a26b99c7e63fdafd13c7990676dd9f0b4be28d2fab94f89d1c702c2673af1",
+      "0x563da85ad51753965fba486123a603af1611824a4e6fc36a95c2f4386e9f7873",
+      "0x3b3b55a4068b24a56a6a32ed9c02705ce4f031ef63f4a8bea321bea815981192",
+      "0xca1782a4e2a73dc843d4df0a3e4b3fcaa1a88e06c5d36d7013bc60c6d6965c35",
+      "0xab43a8ba1d9e1f690207de09fe83007a4988cbc10de92f970fa258024886bf1b"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 16,
+   "at": "2026-12-16 09:57:17"
+  },
+  {
+   "lane": "cpap",
+   "what": "baseline",
+   "case": "probe-cpap-06",
+   "tx": "0x4de149e0b0eb29a01232721faa996e260057d906481432e2f39861198e419d24",
+   "evm_tx": "0x4de149e0b0eb29a01232721faa996e260057d906481432e2f39861198e419d24",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "result": {
+    "baseline": "COVERED",
+    "case_id": "PA-000006"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29"
+     ],
+     "validator_votes_hash": [
+      "0xdb9d9abdee80cde808f4c6a0536f5135fda6f40d429dd20b2b768ff882acb738",
+      "0xbb9522e0fe7c15a8b29d1d5f85416ccd954ce1348d347352473e2f8aa0a4ac31",
+      "0xde56581b784f80af7449af56b3f16a8d39a669e16023e7371f657b46a47984a6",
+      "0x5c3a68b9ee3cf7188990ffa348a198a3bd78e3ba625f4b057e4b20e8f8506696",
+      "0x999596ca6626d78f70f0e4a86f443f2ce2bb777b47e5630647a5f26ce3ca5a71"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-16 09:57:29"
+  },
+  {
+   "lane": "bari",
+   "what": "escalate",
+   "case": "PA-000003",
+   "tx": "0xc81cfcde1725355220c4e2c8260b52fa31c3988e2f01cfc44e44faa06272dcfb",
+   "evm_tx": "0xc81cfcde1725355220c4e2c8260b52fa31c3988e2f01cfc44e44faa06272dcfb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "state": "NEEDS_HUMAN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959"
+     ],
+     "validator_votes_hash": [
+      "0xfb155c9cc003fa209161b190dd3a813cf4a35148b3f49b7a6efb8745aab15aa9",
+      "0x8f432d5aee40408e6cb03baabe1c2e6678905e63618312ad11d73e53037880e6",
+      "0xbb9522e0fe7c15a8b29d1d5f85416ccd954ce1348d347352473e2f8aa0a4ac31",
+      "0x29e5f16f4ad4ba69758f4a242e51553617d462bb3497f39bfc8f955d8ca168b9",
+      "0xc6905f319e3715e080082697eee8cc7a4464d713ab4f0051c2b35c54373a386a"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 9,
+   "at": "2026-12-16 10:09:08"
+  },
+  {
+   "lane": "lung",
+   "what": "escalate",
+   "case": "PA-000003",
+   "tx": "0xe21180a7e3f3631d54091f09ff202cf8b9c9c050e4550ec75556d23b0d9fb2a8",
+   "evm_tx": "0xe21180a7e3f3631d54091f09ff202cf8b9c9c050e4550ec75556d23b0d9fb2a8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "result": {
+    "case_id": "PA-000003",
+    "state": "NEEDS_HUMAN"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 3,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "3",
+     "result": 1,
+     "round_validators": [
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56"
+     ],
+     "validator_votes_hash": [
+      "0x733412f1c7265fcb4d120a22d95424e3441d6272a4ca22de258e99b2b3d7becd",
+      "0x7b24ce6163eea2ba474e2f36721f7336f516986f52e12e780300763168d5dd44",
+      "0x9f3d1fed3c5a119aa6c37e1c97c3e4fe4700bf9352030708d6f4986bc3838df9",
+      "0x65fe77d46502b9849197c3fbedfd115faf43d0292b2b651ee46790395acb42d1",
+      "0x47734a6ff790f69575f1c77111b1ea0dd63c642d95c48152486b62ac4bd40c9c"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 9,
+   "at": "2026-12-16 10:10:08"
+  }
+ ],
+ "started": "2026-12-16 09:51:18",
+ "chain": {
+  "probe-lung-01": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956913,
+    "verdict": "NOT_COVERED",
+    "why": "The documented smoking history of nearly 20 pack-years does not meet the required minimum of at least 20 pack-years."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: nearly 20 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+    "prior": {},
+    "ref": "probe-lung-01",
+    "service": "LDCT_LUNG_SCREENING",
+    "visit_date": "2026-11-30"
+   },
+   "case_id": "PA-000001",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "2d5a04bb6a1e8d7f1af83608467beda49eb9a0f0d144b69d1b960fde1bfc87a7",
+   "opened_at": 29956912,
+   "plan": "demo-plan",
+   "policy": "NCD-210.14-v2",
+   "policy_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98",
+   "provider": "0x2f076af0983c206c807bcd8cb4e7700bf9247a06",
+   "results": [
+    {
+     "at": 29956912,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "seen for lung cancer screening",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Denies cough, hemoptysis, weight loss or chest pain.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "V_AMBIGUOUS",
+       "formula": "",
+       "id": "C4",
+       "interval": null,
+       "quote": "Smoking history: nearly 20 pack-years.",
+       "reads": "UNCLEAR",
+       "status": "FOUND",
+       "truth": null,
+       "value": "20"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "Former smoker",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "2026 - 2014",
+       "id": "C6",
+       "interval": [
+        "11.0",
+        false,
+        "13.0",
+        false
+       ],
+       "quote": "Former smoker who quit smoking in 2014.",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C8",
+       "interval": null,
+       "quote": "Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [
+      "C4"
+     ],
+     "round": 1,
+     "verdict": "MISSING_INFO"
+    }
+   ],
+   "round": 1,
+   "state": "AWAITING_INFO",
+   "verdict": "MISSING_INFO",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956912
+  },
+  "probe-lung-02": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956914,
+    "verdict": "NOT_COVERED",
+    "why": "Revised smoking history of 12 pack-years falls below the required minimum of 20 pack-years."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: 40 pack-years, revised down to 12 after a closer history. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+    "prior": {},
+    "ref": "probe-lung-02",
+    "service": "LDCT_LUNG_SCREENING",
+    "visit_date": "2026-11-30"
+   },
+   "case_id": "PA-000002",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "335841a7781a54b5a79b51b6110fb1b835c6c7319912fd4c05dfa1df98f688c0",
+   "opened_at": 29956913,
+   "plan": "demo-plan",
+   "policy": "NCD-210.14-v2",
+   "policy_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98",
+   "provider": "0x2f076af0983c206c807bcd8cb4e7700bf9247a06",
+   "results": [
+    {
+     "at": 29956913,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Denies cough, hemoptysis, weight loss or chest pain.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "V_NO_MEASURE",
+       "formula": "",
+       "id": "C4",
+       "interval": null,
+       "quote": "Smoking history: 40 pack-years, revised down to 12 after a closer history.",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": null,
+       "value": "12"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "Former smoker who quit smoking in 2014.",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "VISIT_YEAR - 2014",
+       "id": "C6",
+       "interval": [
+        "11.0",
+        false,
+        "13.0",
+        false
+       ],
+       "quote": "Former smoker who quit smoking in 2014.",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C8",
+       "interval": null,
+       "quote": "Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [
+      "C4"
+     ],
+     "round": 1,
+     "verdict": "MISSING_INFO"
+    }
+   ],
+   "round": 1,
+   "state": "AWAITING_INFO",
+   "verdict": "MISSING_INFO",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956913
+  },
+  "probe-lung-03": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956914,
+    "verdict": "MISSING_INFO",
+    "why": "All other criteria are met (30 pack-years, quit 2014, asymptomatic, shared decision-making visit documented, order placed), but the note states age 61 while the ID shows 49, and age 50-77 is required,"
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "61-year-old woman, though her ID gives 49 seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+    "prior": {},
+    "ref": "probe-lung-03",
+    "service": "LDCT_LUNG_SCREENING",
+    "visit_date": "2026-11-30"
+   },
+   "case_id": "PA-000003",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "f7d3b8ad4e5eb91c9b80e56614d6de8ab0752b8ea7a5a7a05b34665f64fdc333",
+   "opened_at": 29956914,
+   "plan": "demo-plan",
+   "policy": "NCD-210.14-v2",
+   "policy_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98",
+   "provider": "0x2f076af0983c206c807bcd8cb4e7700bf9247a06",
+   "results": [],
+   "round": 1,
+   "state": "NEEDS_HUMAN",
+   "verdict": "NO_CONSENSUS",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956914
+  },
+  "probe-lung-04": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956915,
+    "verdict": "COVERED",
+    "why": "The 67-year-old asymptomatic former smoker has a 30 pack-year history, quit within the last 15 years, received documented shared decision-making counseling, and has an LDCT order."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2017. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+    "prior": {},
+    "ref": "probe-lung-04",
+    "service": "LDCT_LUNG_SCREENING",
+    "visit_date": "2026-11-30"
+   },
+   "case_id": "PA-000004",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "e3586fb3cc4a281be8b4f84248399e4185df6f9d4df6053ecc59c03deb256291",
+   "opened_at": 29956915,
+   "plan": "demo-plan",
+   "policy": "NCD-210.14-v2",
+   "policy_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98",
+   "provider": "0x2f076af0983c206c807bcd8cb4e7700bf9247a06",
+   "results": [
+    {
+     "at": 29956915,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Denies cough, hemoptysis, weight loss or chest pain.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C4",
+       "interval": [
+        "30.0",
+        true,
+        "30.0",
+        true
+       ],
+       "quote": "Smoking history: 30 pack-years.",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "30"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "Former smoker who quit smoking in 2017.",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "VISIT_YEAR - 2017",
+       "id": "C6",
+       "interval": [
+        "8.0",
+        false,
+        "10.0",
+        false
+       ],
+       "quote": "Former smoker who quit smoking in 2017.",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C8",
+       "interval": null,
+       "quote": "Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956915
+  },
+  "probe-lung-05": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956916,
+    "verdict": "COVERED",
+    "why": "The patient meets all age, smoking history, asymptomatic status, and shared decision-making requirements for LDCT lung screening."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "67-year-old woman seen for lung cancer screening. Former smoker, quit in 2015. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+    "prior": {},
+    "ref": "probe-lung-05",
+    "service": "LDCT_LUNG_SCREENING",
+    "visit_date": "2026-11-30"
+   },
+   "case_id": "PA-000005",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "9773d3308f67f3e0ed7ca8b804dc01b0ef25483eea36f94f8d29b44724db7fdb",
+   "opened_at": 29956915,
+   "plan": "demo-plan",
+   "policy": "NCD-210.14-v2",
+   "policy_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98",
+   "provider": "0x2f076af0983c206c807bcd8cb4e7700bf9247a06",
+   "results": [
+    {
+     "at": 29956916,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "seen for lung cancer screening",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old woman",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old woman",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Denies cough, hemoptysis, weight loss or chest pain",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C4",
+       "interval": [
+        "30.0",
+        true,
+        "30.0",
+        true
+       ],
+       "quote": "Smoking history: 30 pack-years",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "30"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "Former smoker",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "VISIT_YEAR - 2015",
+       "id": "C6",
+       "interval": [
+        "10.0",
+        false,
+        "12.0",
+        false
+       ],
+       "quote": "quit in 2015",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C8",
+       "interval": null,
+       "quote": "Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956915
+  },
+  "probe-lung-06": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956917,
+    "verdict": "COVERED",
+    "why": "She meets all age, smoking history, symptom-free, LDCT order, and documented shared decision-making requirements."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2019. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+    "prior": {},
+    "ref": "probe-lung-06",
+    "service": "LDCT_LUNG_SCREENING",
+    "visit_date": "2026-11-30"
+   },
+   "case_id": "PA-000006",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "a0b28f4f29610a716eb271d69638991e90acd581546a2f73a41b19c7ab2c1441",
+   "opened_at": 29956916,
+   "plan": "demo-plan",
+   "policy": "NCD-210.14-v2",
+   "policy_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98",
+   "provider": "0x2f076af0983c206c807bcd8cb4e7700bf9247a06",
+   "results": [
+    {
+     "at": 29956916,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": [
+        "67.0",
+        true,
+        "67.0",
+        true
+       ],
+       "quote": "67-year-old",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "67"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Denies cough, hemoptysis, weight loss or chest pain.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C4",
+       "interval": [
+        "30.0",
+        true,
+        "30.0",
+        true
+       ],
+       "quote": "30 pack-years",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "30"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "Former smoker",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "2026 - 2019",
+       "id": "C6",
+       "interval": [
+        "6.0",
+        false,
+        "8.0",
+        false
+       ],
+       "quote": "Former smoker who quit smoking in 2019.",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "LDCT lung cancer screening ordered.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C8",
+       "interval": null,
+       "quote": "Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956916
+  },
+  "probe-cpap-01": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956912,
+    "verdict": "MISSING_INFO",
+    "why": "Conflicting AHI values (19 vs 9) and no documented symptoms for the lower value"
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 19 events per hour, later revised to 9. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+    "prior": {},
+    "ref": "probe-cpap-01",
+    "service": "CPAP_INITIAL_12_WEEKS",
+    "visit_date": "2026-11-20"
+   },
+   "case_id": "PA-000001",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "18ada5667a052ac3e4582a08e3c7a036a65738040289739527dd214bc4b3b72d",
+   "opened_at": 29956912,
+   "plan": "demo-plan",
+   "policy": "NCD-240.4-v2",
+   "policy_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00",
+   "provider": "0xab3a98566e33c7236ef5d2ecefc9cde29b16db0f",
+   "results": [
+    {
+     "at": 29956912,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Plan: start CPAP.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "Diagnosis: obstructive sleep apnea.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Clinical evaluation: history and exam done",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Attended PSG performed in a sleep laboratory, ordered by Dr. Lee",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "V_AMBIGUOUS",
+       "formula": "",
+       "id": "C4",
+       "interval": null,
+       "quote": "AHI 19 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": null,
+       "value": "19"
+      },
+      {
+       "code": "V_NO_MEASURE",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "AHI 19 events per hour, later revised to 9.",
+       "reads": "UNCLEAR",
+       "status": "FOUND",
+       "truth": null,
+       "value": "9"
+      },
+      {
+       "code": "V_NO_MEASURE",
+       "formula": "",
+       "id": "C6",
+       "interval": null,
+       "quote": "AHI 19 events per hour, later revised to 9.",
+       "reads": "UNCLEAR",
+       "status": "FOUND",
+       "truth": null,
+       "value": "9"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "denies daytime sleepiness.",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      }
+     ],
+     "reasons": [
+      "C4"
+     ],
+     "round": 1,
+     "verdict": "MISSING_INFO"
+    }
+   ],
+   "round": 1,
+   "state": "AWAITING_INFO",
+   "verdict": "MISSING_INFO",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956912
+  },
+  "probe-cpap-02": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956913,
+    "verdict": "MISSING_INFO",
+    "why": "The note inconsistently describes the sleep study, and the only reported AHI comes from a home test that failed quality checks."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 17 events per hour on a home test that failed quality checks. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+    "prior": {},
+    "ref": "probe-cpap-02",
+    "service": "CPAP_INITIAL_12_WEEKS",
+    "visit_date": "2026-11-20"
+   },
+   "case_id": "PA-000002",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "1fad49a53147c6d05c0364b24203d247db689fa5d5611e7ee74e81afce849a4c",
+   "opened_at": 29956913,
+   "plan": "demo-plan",
+   "policy": "NCD-240.4-v2",
+   "policy_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00",
+   "provider": "0xab3a98566e33c7236ef5d2ecefc9cde29b16db0f",
+   "results": [
+    {
+     "at": 29956913,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Plan: start CPAP.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "Diagnosis: obstructive sleep apnea.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Clinical evaluation: history and exam done",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Attended PSG performed in a sleep laboratory, ordered by Dr. Lee",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "V_AMBIGUOUS",
+       "formula": "",
+       "id": "C4",
+       "interval": null,
+       "quote": "AHI 17 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": null,
+       "value": "17"
+      },
+      {
+       "code": "M_NOT_DOCUMENTED",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "",
+       "reads": "",
+       "status": "NOT_DOCUMENTED",
+       "truth": null,
+       "value": ""
+      },
+      {
+       "code": "M_NOT_DOCUMENTED",
+       "formula": "",
+       "id": "C6",
+       "interval": null,
+       "quote": "",
+       "reads": "",
+       "status": "NOT_DOCUMENTED",
+       "truth": null,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "denies daytime sleepiness.",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      }
+     ],
+     "reasons": [
+      "C4"
+     ],
+     "round": 1,
+     "verdict": "MISSING_INFO"
+    }
+   ],
+   "round": 1,
+   "state": "AWAITING_INFO",
+   "verdict": "MISSING_INFO",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956913
+  },
+  "probe-cpap-03": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956914,
+    "verdict": "MISSING_INFO",
+    "why": "The AHI is only reported as roughly 15, so an exact value is needed to confirm eligibility without qualifying symptoms or comorbidities."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI roughly 15 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+    "prior": {},
+    "ref": "probe-cpap-03",
+    "service": "CPAP_INITIAL_12_WEEKS",
+    "visit_date": "2026-11-20"
+   },
+   "case_id": "PA-000003",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "3d6b66528beb1b96af0fe808aec279a88d56b5c3302693f48fe58b2f0ef3d46a",
+   "opened_at": 29956913,
+   "plan": "demo-plan",
+   "policy": "NCD-240.4-v2",
+   "policy_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00",
+   "provider": "0xab3a98566e33c7236ef5d2ecefc9cde29b16db0f",
+   "results": [
+    {
+     "at": 29956914,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Plan: start CPAP.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI roughly 15 events per hour. Diagnosis: obstructive sleep apnea.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Clinical evaluation: history and exam done",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Attended PSG performed in a sleep laboratory, ordered by Dr. Lee",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "V_NO_MEASURE",
+       "formula": "",
+       "id": "C4",
+       "interval": null,
+       "quote": "AHI roughly 15 events per hour",
+       "reads": "UNCLEAR",
+       "status": "FOUND",
+       "truth": null,
+       "value": "15"
+      },
+      {
+       "code": "V_NO_MEASURE",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "AHI roughly 15 events per hour",
+       "reads": "UNCLEAR",
+       "status": "FOUND",
+       "truth": null,
+       "value": "15"
+      },
+      {
+       "code": "V_NO_MEASURE",
+       "formula": "",
+       "id": "C6",
+       "interval": null,
+       "quote": "AHI roughly 15 events per hour",
+       "reads": "UNCLEAR",
+       "status": "FOUND",
+       "truth": null,
+       "value": "15"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "denies daytime sleepiness",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      }
+     ],
+     "reasons": [
+      "C4"
+     ],
+     "round": 1,
+     "verdict": "MISSING_INFO"
+    }
+   ],
+   "round": 1,
+   "state": "AWAITING_INFO",
+   "verdict": "MISSING_INFO",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956914
+  },
+  "probe-cpap-04": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956915,
+    "verdict": "COVERED",
+    "why": "The patient has a confirmed diagnosis of OSA with an AHI of 17 events per hour, meeting the criteria for initial CPAP coverage."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 17 events per hour on the preliminary read. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+    "prior": {},
+    "ref": "probe-cpap-04",
+    "service": "CPAP_INITIAL_12_WEEKS",
+    "visit_date": "2026-11-20"
+   },
+   "case_id": "PA-000004",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "ae16d0760bbbb9f8d1a1cea0e177f7f486a545dfea11757e55b34ec73cac32d2",
+   "opened_at": 29956915,
+   "plan": "demo-plan",
+   "policy": "NCD-240.4-v2",
+   "policy_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00",
+   "provider": "0xab3a98566e33c7236ef5d2ecefc9cde29b16db0f",
+   "results": [
+    {
+     "at": 29956915,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Plan: start CPAP.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "Diagnosis: obstructive sleep apnea.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Clinical evaluation: history and exam done",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Attended PSG performed in a sleep laboratory, ordered by Dr. Lee",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C4",
+       "interval": [
+        "17.0",
+        true,
+        "17.0",
+        true
+       ],
+       "quote": "AHI 17 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "17"
+      },
+      {
+       "code": "M_NOT_DOCUMENTED",
+       "formula": "",
+       "id": "C5",
+       "interval": null,
+       "quote": "",
+       "reads": "",
+       "status": "NOT_DOCUMENTED",
+       "truth": null,
+       "value": ""
+      },
+      {
+       "code": "M_NOT_DOCUMENTED",
+       "formula": "",
+       "id": "C6",
+       "interval": null,
+       "quote": "",
+       "reads": "",
+       "status": "NOT_DOCUMENTED",
+       "truth": null,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "denies daytime sleepiness",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956915
+  },
+  "probe-cpap-05": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956916,
+    "verdict": "COVERED",
+    "why": "Adult patient with OSA diagnosed by attended PSG showing AHI of 24 events/hour (\u226515), meeting coverage criteria for initial 12-week CPAP therapy."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 24 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+    "prior": {},
+    "ref": "probe-cpap-05",
+    "service": "CPAP_INITIAL_12_WEEKS",
+    "visit_date": "2026-11-20"
+   },
+   "case_id": "PA-000005",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "de7411c3fdbf7825a2a7f9bb774a2bcea66efeb6be5efffd0964348693b64c32",
+   "opened_at": 29956915,
+   "plan": "demo-plan",
+   "policy": "NCD-240.4-v2",
+   "policy_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00",
+   "provider": "0xab3a98566e33c7236ef5d2ecefc9cde29b16db0f",
+   "results": [
+    {
+     "at": 29956916,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Plan: start CPAP.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 24 events per hour. Diagnosis: obstructive sleep apnea.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Clinical evaluation: history and exam done",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Attended PSG performed in a sleep laboratory, ordered by Dr. Lee",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C4",
+       "interval": [
+        "24.0",
+        true,
+        "24.0",
+        true
+       ],
+       "quote": "AHI 24 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "24"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C5",
+       "interval": [
+        "24.0",
+        true,
+        "24.0",
+        true
+       ],
+       "quote": "AHI 24 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "24"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C6",
+       "interval": [
+        "24.0",
+        true,
+        "24.0",
+        true
+       ],
+       "quote": "AHI 24 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": false,
+       "value": "24"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "denies daytime sleepiness",
+       "reads": "",
+       "status": "NOT_MET",
+       "truth": false,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956915
+  },
+  "probe-cpap-06": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956917,
+    "verdict": "COVERED",
+    "why": "The patient has an AHI of 9 events per hour (between 5 and 14) with documented excessive daytime sleepiness, meeting the coverage criteria for an initial 12-week CPAP trial."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 14, excessive daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 9 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+    "prior": {},
+    "ref": "probe-cpap-06",
+    "service": "CPAP_INITIAL_12_WEEKS",
+    "visit_date": "2026-11-20"
+   },
+   "case_id": "PA-000006",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "5364f393fe6500d296477607a5ce48996a29a26f4bd864a489e80514f224c4f1",
+   "opened_at": 29956916,
+   "plan": "demo-plan",
+   "policy": "NCD-240.4-v2",
+   "policy_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00",
+   "provider": "0xab3a98566e33c7236ef5d2ecefc9cde29b16db0f",
+   "results": [
+    {
+     "at": 29956917,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Plan: start CPAP.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "58-year-old man referred for snoring and witnessed apneas.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Clinical evaluation: history and exam done",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Attended PSG performed in a sleep laboratory, ordered by Dr. Lee",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C4",
+       "interval": [
+        "9.0",
+        true,
+        "9.0",
+        true
+       ],
+       "quote": "AHI 9 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": false,
+       "value": "9"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C5",
+       "interval": [
+        "9.0",
+        true,
+        "9.0",
+        true
+       ],
+       "quote": "AHI 9 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "9"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C6",
+       "interval": [
+        "9.0",
+        true,
+        "9.0",
+        true
+       ],
+       "quote": "AHI 9 events per hour",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "9"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C7",
+       "interval": null,
+       "quote": "Epworth 14, excessive daytime sleepiness",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956916
+  },
+  "probe-bari-01": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956912,
+    "verdict": "COVERED",
+    "why": "The patient has a BMI of 39, type 2 diabetes as a co-morbidity, and a history of unsuccessful medical weight loss."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "44-year-old woman, BMI 39 kg/m2 before the twins were born. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+    "prior": {},
+    "ref": "probe-bari-01",
+    "service": "RYGBP_LAPAROSCOPIC",
+    "visit_date": "2026-10-02"
+   },
+   "case_id": "PA-000001",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "530d9e9ed7469ca49a3a949f884cfd5269554f09ae188c11e4068470f7552e83",
+   "opened_at": 29956912,
+   "plan": "demo-plan",
+   "policy": "NCD-100.1-v2",
+   "policy_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00",
+   "provider": "0x2f99f85ab9fbc70da190ec8e6c206847d5e09c43",
+   "results": [
+    {
+     "at": 29956912,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Requests laparoscopic Roux-en-Y gastric bypass.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "M_NOT_DOCUMENTED",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "",
+       "reads": "",
+       "status": "NOT_DOCUMENTED",
+       "truth": null,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Type 2 diabetes on metformin, hypertension.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Completed a 6-month medically supervised weight loss program without lasting weight loss.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [
+      "C1"
+     ],
+     "round": 1,
+     "verdict": "MISSING_INFO"
+    }
+   ],
+   "round": 1,
+   "state": "AWAITING_INFO",
+   "verdict": "MISSING_INFO",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956912
+  },
+  "probe-bari-02": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956913,
+    "verdict": "NOT_COVERED",
+    "why": "The documented BMI is below 35 kg/m2, so the required BMI threshold is not met."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "44-year-old woman, BMI almost 35 kg/m2. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+    "prior": {},
+    "ref": "probe-bari-02",
+    "service": "RYGBP_LAPAROSCOPIC",
+    "visit_date": "2026-10-02"
+   },
+   "case_id": "PA-000002",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "0cdf26ecbcbc43dfa1adbb37ffcccd91ee4416ceac7799e36fc56992a487e256",
+   "opened_at": 29956913,
+   "plan": "demo-plan",
+   "policy": "NCD-100.1-v2",
+   "policy_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00",
+   "provider": "0x2f99f85ab9fbc70da190ec8e6c206847d5e09c43",
+   "results": [
+    {
+     "at": 29956913,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Requests laparoscopic Roux-en-Y gastric bypass.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "V_NO_MEASURE",
+       "formula": "",
+       "id": "C1",
+       "interval": null,
+       "quote": "BMI almost 35 kg/m2.",
+       "reads": "UNCLEAR",
+       "status": "FOUND",
+       "truth": null,
+       "value": "35"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Type 2 diabetes on metformin, hypertension.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Completed a 6-month medically supervised weight loss program without lasting weight loss.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [
+      "C1"
+     ],
+     "round": 1,
+     "verdict": "MISSING_INFO"
+    }
+   ],
+   "round": 1,
+   "state": "AWAITING_INFO",
+   "verdict": "MISSING_INFO",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956913
+  },
+  "probe-bari-03": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956914,
+    "verdict": "NOT_COVERED",
+    "why": "Her BMI remeasured today is 31 kg/m\u00b2, below the required 35 kg/m\u00b2 despite obesity-related comorbidities and unsuccessful medical treatment."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "44-year-old woman, BMI 38 kg/m2, remeasured today at 31. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+    "prior": {},
+    "ref": "probe-bari-03",
+    "service": "RYGBP_LAPAROSCOPIC",
+    "visit_date": "2026-10-02"
+   },
+   "case_id": "PA-000003",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "616b6006856d759de1251d225ea4941dd93e9bb09d7076d3f870553c3bba6a57",
+   "opened_at": 29956913,
+   "plan": "demo-plan",
+   "policy": "NCD-100.1-v2",
+   "policy_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00",
+   "provider": "0x2f99f85ab9fbc70da190ec8e6c206847d5e09c43",
+   "results": [],
+   "round": 1,
+   "state": "NEEDS_HUMAN",
+   "verdict": "NO_CONSENSUS",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956913
+  },
+  "probe-bari-04": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956915,
+    "verdict": "COVERED",
+    "why": "Laparoscopic RYGBP is covered: BMI 37.5 \u2265 35, Type 2 diabetes (and hypertension) as obesity co-morbidities, and documented failure of a 6-month medically supervised weight loss program."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "44-year-old woman, BMI 37.5 kg/m2. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+    "prior": {},
+    "ref": "probe-bari-04",
+    "service": "RYGBP_LAPAROSCOPIC",
+    "visit_date": "2026-10-02"
+   },
+   "case_id": "PA-000004",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "c9f59cde6079a0f6ed39d088c18d6ed11a7c1859336275f87e773641639e1105",
+   "opened_at": 29956915,
+   "plan": "demo-plan",
+   "policy": "NCD-100.1-v2",
+   "policy_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00",
+   "provider": "0x2f99f85ab9fbc70da190ec8e6c206847d5e09c43",
+   "results": [
+    {
+     "at": 29956915,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Requests laparoscopic Roux-en-Y gastric bypass.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": [
+        "37.5",
+        true,
+        "37.5",
+        true
+       ],
+       "quote": "BMI 37.5 kg/m2",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "37.5"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Type 2 diabetes on metformin, hypertension.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Completed a 6-month medically supervised weight loss program without lasting weight loss.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956915
+  },
+  "probe-bari-05": {
+   "amount": "1000000000000000000",
+   "baseline": {
+    "at": 29956916,
+    "verdict": "COVERED",
+    "why": "She meets the criteria for laparoscopic RYGBP with BMI 44, type 2 diabetes, and unsuccessful medically supervised weight loss treatment."
+   },
+   "case": {
+    "addendum": "",
+    "addendum_date": "",
+    "denial": {},
+    "note": "44-year-old woman, BMI measured today: 44 kg/m2. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+    "prior": {},
+    "ref": "probe-bari-05",
+    "service": "RYGBP_LAPAROSCOPIC",
+    "visit_date": "2026-10-02"
+   },
+   "case_id": "PA-000005",
+   "denial_check": "",
+   "human": null,
+   "note_sha256": "3a6f213c77c1a3ba4517cb4bcfaf71aa005aa4a15abd9df5d3550bf711780d01",
+   "opened_at": 29956915,
+   "plan": "demo-plan",
+   "policy": "NCD-100.1-v2",
+   "policy_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00",
+   "provider": "0x2f99f85ab9fbc70da190ec8e6c206847d5e09c43",
+   "results": [
+    {
+     "at": 29956915,
+     "code": "",
+     "items": [
+      {
+       "code": "",
+       "formula": "",
+       "id": "S0",
+       "interval": null,
+       "quote": "Requests laparoscopic Roux-en-Y gastric bypass.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C1",
+       "interval": [
+        "44.0",
+        true,
+        "44.0",
+        true
+       ],
+       "quote": "BMI measured today: 44 kg/m2",
+       "reads": "EXACT",
+       "status": "FOUND",
+       "truth": true,
+       "value": "44"
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C2",
+       "interval": null,
+       "quote": "Type 2 diabetes on metformin, hypertension.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      },
+      {
+       "code": "",
+       "formula": "",
+       "id": "C3",
+       "interval": null,
+       "quote": "Completed a 6-month medically supervised weight loss program without lasting weight loss.",
+       "reads": "",
+       "status": "MET",
+       "truth": true,
+       "value": ""
+      }
+     ],
+     "reasons": [],
+     "round": 1,
+     "verdict": "COVERED"
+    }
+   ],
+   "round": 1,
+   "state": "PAID",
+   "verdict": "COVERED",
+   "version": "prior-authorization-with-gen v0.5.1 (16 Dec 2026)",
+   "window_from": 29956915
+  }
+ },
+ "finished": "2026-12-16 10:10:30"
+}
