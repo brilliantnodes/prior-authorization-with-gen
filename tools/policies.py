@@ -1,0 +1,99 @@
+"""The three registered policies, built from the CMS texts in policies/*.txt (each paragraph checked word for word
+against cms.gov on 16 Dec 2026). Writes policies/<id>.json. Run: python tools/policies.py"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CMS = "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId="
+
+
+def text(name):
+    return (ROOT / "policies" / name).read_text()
+
+
+LUNG = {
+    "id": "NCD-210.14-v1",
+    "title": "Medicare NCD 210.14: Lung Cancer Screening with Low Dose Computed Tomography (LDCT), eligibility (B)",
+    "source_url": CMS + "364",
+    "text": text("ncd-210.14-text.txt"),
+    "services": ["LDCT_LUNG_SCREENING"],
+    "criteria": [
+        {"id": "C1", "kind": "NUMBER", "ask": "The patient's age at the visit is at least 50.", "policy_quote": "Age 50 - 77 years",
+         "measure": "age", "op": ">=", "threshold": 50, "unit": "years"},
+        {"id": "C2", "kind": "NUMBER", "ask": "The patient's age at the visit is at most 77.", "policy_quote": "Age 50 - 77 years",
+         "measure": "age", "op": "<=", "threshold": 77, "unit": "years"},
+        {"id": "C3", "kind": "FACT", "ask": "The patient has no signs or symptoms of lung cancer (for example no unexplained cough, coughing blood, weight loss or chest pain).",
+         "policy_quote": "Asymptomatic (no signs or symptoms of lung cancer)"},
+        {"id": "C4", "kind": "NUMBER", "ask": "The patient's tobacco smoking history in pack-years (packs per day times years smoked; 20 cigarettes = 1 pack).",
+         "policy_quote": "Tobacco smoking history of at least 20 pack-years", "measure": "smoking history", "op": ">=", "threshold": 20,
+         "unit": "pack-years", "derive": True, "constants": [20]},
+        {"id": "C5", "kind": "FACT", "ask": "The patient currently smokes.", "policy_quote": "Current smoker"},
+        {"id": "C6", "kind": "NUMBER", "ask": "For a former smoker: years since the patient quit smoking.",
+         "policy_quote": "one who has quit smoking within the last 15 years", "measure": "years since quitting", "op": "<=",
+         "threshold": 15, "unit": "years", "derive": True},
+        {"id": "C7", "kind": "FACT", "ask": "The treating practitioner has ordered lung cancer screening with LDCT (an order given, not only discussed).",
+         "policy_quote": "Receive an order for lung cancer screening with LDCT"},
+        {"id": "C8", "kind": "FACT", "ask": "If this is the patient's first LDCT screening, the note documents a counseling and shared decision-making visit: eligibility determined, shared decision-making with one or more decision aids, counseling on yearly adherence and on comorbidities and willingness to be treated, and counseling on stopping or staying off smoking. MET also if the note shows this is not the first screening.",
+         "policy_quote": "the beneficiary must receive a counseling and shared decision-making visit"},
+    ],
+    "logic": {"all": ["C1", "C2", "C3", "C4", {"any": ["C5", "C6"]}, "C7", "C8"]},
+}
+
+CPAP = {
+    "id": "NCD-240.4-v1",
+    "title": "Medicare NCD 240.4: CPAP Therapy for Obstructive Sleep Apnea, initial 12-week period (B)",
+    "source_url": CMS + "226",
+    "text": text("ncd-240.4-text.txt"),
+    "services": ["CPAP_INITIAL_12_WEEKS"],
+    "criteria": [
+        {"id": "C1", "kind": "FACT", "ask": "The patient is an adult diagnosed with obstructive sleep apnea (OSA).",
+         "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA."},
+        {"id": "C2", "kind": "FACT", "ask": "The diagnosis includes a clinical evaluation (history and examination by a clinician).",
+         "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation"},
+        {"id": "C3", "kind": "FACT", "ask": "The diagnosis rests on a positive sleep test of an accepted type, ordered by the treating physician: attended polysomnography (PSG) in a sleep laboratory, or an unattended home sleep test (HST) with a Type II or Type III device, or a Type IV device measuring at least 3 channels.",
+         "policy_quote": "attended PSG performed in a sleep laboratory"},
+        {"id": "C4", "kind": "NUMBER", "ask": "The apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) from that sleep test, in events per hour.",
+         "policy_quote": "AHI or RDI greater than or equal to 15 events per hour", "measure": "AHI or RDI", "op": ">=", "threshold": 15,
+         "unit": "events per hour"},
+        {"id": "C5", "kind": "NUMBER", "ask": "The same AHI or RDI (events per hour), for the lower band.",
+         "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour", "measure": "AHI or RDI",
+         "op": ">=", "threshold": 5, "unit": "events per hour"},
+        {"id": "C6", "kind": "NUMBER", "ask": "The same AHI or RDI (events per hour), for the upper end of the lower band.",
+         "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour", "measure": "AHI or RDI",
+         "op": "<=", "threshold": 14, "unit": "events per hour"},
+        {"id": "C7", "kind": "FACT", "ask": "The note documents at least one of: excessive daytime sleepiness, impaired cognition, a mood disorder, insomnia, hypertension, ischemic heart disease, or a history of stroke.",
+         "policy_quote": "documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke"},
+    ],
+    "logic": {"all": ["C1", "C2", "C3", {"any": ["C4", {"all": ["C5", "C6", "C7"]}]}]},
+}
+
+BARIATRIC = {
+    "id": "NCD-100.1-v1",
+    "title": "Medicare NCD 100.1: Bariatric Surgery for Co-Morbid Conditions Related to Morbid Obesity, national coverage (B, C)",
+    "source_url": CMS + "57",
+    "text": text("ncd-100.1-text.txt"),
+    "services": ["RYGBP_OPEN", "RYGBP_LAPAROSCOPIC", "BPD_DS_OPEN", "BPD_DS_LAPAROSCOPIC", "LAGB_LAPAROSCOPIC"],
+    "criteria": [
+        {"id": "C1", "kind": "NUMBER", "ask": "The patient's body-mass index (BMI), in kg/m2.", "policy_quote": "body-mass index ≥ 35",
+         "measure": "BMI", "op": ">=", "threshold": 35, "unit": "kg/m2"},
+        {"id": "C2", "kind": "FACT", "ask": "The patient has at least one co-morbidity related to obesity (type 2 diabetes counts; examples: hypertension, obstructive sleep apnea, osteoarthritis of a weight-bearing joint).",
+         "policy_quote": "have at least one co-morbidity related to obesity"},
+        {"id": "C3", "kind": "FACT", "ask": "The patient has previously tried medical treatment for obesity (for example a supervised diet, exercise or drug program) without success.",
+         "policy_quote": "have been previously unsuccessful with medical treatment for obesity"},
+    ],
+    "logic": {"all": ["C1", "C2", "C3"]},
+}
+
+ALL = [LUNG, CPAP, BARIATRIC]
+# every service a provider may ask for in the demo (the policy lists only the covered ones)
+SERVICES = {
+    "NCD-210.14-v1": ["LDCT_LUNG_SCREENING"],
+    "NCD-240.4-v1": ["CPAP_INITIAL_12_WEEKS"],
+    "NCD-100.1-v1": ["RYGBP_LAPAROSCOPIC", "RYGBP_OPEN", "BPD_DS_LAPAROSCOPIC", "BPD_DS_OPEN", "LAGB_LAPAROSCOPIC", "LSG_LAPAROSCOPIC",
+                     "SLEEVE_OPEN", "AGB_OPEN", "VBG", "INTESTINAL_BYPASS", "GASTRIC_BALLOON"],
+}
+
+if __name__ == "__main__":
+    for p in ALL:
+        (ROOT / "policies" / (p["id"] + ".json")).write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
+        print("wrote", p["id"])

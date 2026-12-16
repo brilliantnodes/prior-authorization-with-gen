@@ -1,0 +1,44 @@
+{
+ "id": "NCD-100.1-v1",
+ "title": "Medicare NCD 100.1: Bariatric Surgery for Co-Morbid Conditions Related to Morbid Obesity, national coverage (B, C)",
+ "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=57",
+ "text": "B. Nationally Covered Indications\n\nEffective for services performed on and after February 21, 2006, Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.\n\nEffective for services performed on and after February 12, 2009, the Centers for Medicare & Medicaid Services (CMS) determines that Type 2 diabetes mellitus is a co-morbidity for purposes of this NCD.\n\nC. Nationally Non-Covered Indications\n\nTreatments for obesity alone remain non-covered.\n\nThe following bariatric surgery procedures are non-covered for all Medicare beneficiaries:\n\nOpen adjustable gastric banding;\n\nOpen sleeve gastrectomy;\n\nLaparoscopic sleeve gastrectomy (prior to June 27, 2012);\n\nOpen and laparoscopic vertical banded gastroplasty;\n\nIntestinal bypass surgery; and,\n\nGastric balloon for treatment of obesity.\n",
+ "services": [
+  "RYGBP_OPEN",
+  "RYGBP_LAPAROSCOPIC",
+  "BPD_DS_OPEN",
+  "BPD_DS_LAPAROSCOPIC",
+  "LAGB_LAPAROSCOPIC"
+ ],
+ "criteria": [
+  {
+   "id": "C1",
+   "kind": "NUMBER",
+   "ask": "The patient's body-mass index (BMI), in kg/m2.",
+   "policy_quote": "body-mass index ≥ 35",
+   "measure": "BMI",
+   "op": ">=",
+   "threshold": 35,
+   "unit": "kg/m2"
+  },
+  {
+   "id": "C2",
+   "kind": "FACT",
+   "ask": "The patient has at least one co-morbidity related to obesity (type 2 diabetes counts; examples: hypertension, obstructive sleep apnea, osteoarthritis of a weight-bearing joint).",
+   "policy_quote": "have at least one co-morbidity related to obesity"
+  },
+  {
+   "id": "C3",
+   "kind": "FACT",
+   "ask": "The patient has previously tried medical treatment for obesity (for example a supervised diet, exercise or drug program) without success.",
+   "policy_quote": "have been previously unsuccessful with medical treatment for obesity"
+  }
+ ],
+ "logic": {
+  "all": [
+   "C1",
+   "C2",
+   "C3"
+  ]
+ }
+}
