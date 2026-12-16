@@ -50,7 +50,7 @@ CPAP = {
          "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA."},
         {"id": "C2", "kind": "FACT", "ask": "The diagnosis includes a clinical evaluation (history and examination by a clinician).",
          "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation"},
-        {"id": "C3", "kind": "FACT", "ask": "The diagnosis rests on a positive sleep test of an accepted type, ordered by the treating physician: attended polysomnography (PSG) in a sleep laboratory, or an unattended home sleep test (HST) with a Type II or Type III device, or a Type IV device measuring at least 3 channels.",
+        {"id": "C3", "kind": "FACT", "ask": "The sleep test was of an accepted type and ordered by the treating physician: attended polysomnography (PSG) in a sleep laboratory, or an unattended home sleep test (HST) with a Type II or Type III device, or a Type IV device measuring at least 3 channels. Judge only the type of test and who ordered it here; the result is judged by the AHI criteria.",
          "policy_quote": "attended PSG performed in a sleep laboratory"},
         {"id": "C4", "kind": "NUMBER", "ask": "The apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) from that sleep test, in events per hour.",
          "policy_quote": "AHI or RDI greater than or equal to 15 events per hour", "measure": "AHI or RDI", "op": ">=", "threshold": 15,

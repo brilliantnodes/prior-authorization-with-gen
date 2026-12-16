@@ -57,7 +57,7 @@ KINDS = ("FACT", "NUMBER")
 ITEM_CODES = ("", "M_NOT_DOCUMENTED", "M_CONFLICTING", "Q_SHORT", "Q_LONG", "Q_NOT_IN_NOTE", "Q_EDGE", "V_NOT_IN_QUOTE",
               "V_AMBIGUOUS", "V_BAD", "F_BAD", "F_NOT_ALLOWED", "F_NUMBER_NOT_IN_QUOTE", "N_BETWEEN")
 CASE_STATES = ("OPEN", "AWAITING_INFO", "PAID", "RELEASED", "NEEDS_HUMAN", "CLOSED_NO_INFO", "HUMAN_COVERED", "HUMAN_NOT_COVERED")
-MIN_QUOTE, MAX_QUOTE = 4, 300
+MIN_QUOTE, MAX_QUOTE = 4, 600
 MAX_NOTE = 6000
 MAX_ADDENDUM = 2000
 MAX_POLICY_TEXT = 6000
@@ -485,7 +485,7 @@ Rules:
 - Facts must be about THIS patient now (or as the criterion asks). Family history, plans, orders not yet given,
   hypothetical text ("if", "consider", "rule out") and template text that is not filled in are not evidence.
 - A negated finding is evidence: "denies cough" shows the patient has no cough.
-- quote: copy the note's words EXACTLY, 4 to 300 characters, one continuous passage, keeping every number, unit,
+- quote: copy the note's words EXACTLY, 4 to 600 characters (the shortest passage that shows it), one continuous passage, keeping every number, unit,
   minus sign and comparison sign (<, >, <=, >=) as written. Never paraphrase, never join two passages.
 - FACT criteria: status MET (the note shows it is true), NOT_MET (the note shows it is false), NOT_DOCUMENTED (the
   note does not say), CONFLICTING (the note says it both ways). Give a quote for MET, NOT_MET and CONFLICTING.
@@ -757,9 +757,11 @@ def baseline_parse(raw) -> dict:
         why = str(a.get("why", ""))[:200]
     except Exception:
         return {"verdict": "CANNOT_JUDGE", "why": ""}
-    if v not in ("COVERED", "NOT_COVERED", "MISSING_INFO"):
-        return {"verdict": "CANNOT_JUDGE", "why": why}
-    return {"verdict": v, "why": why}
+    v = re.sub(r"[\s-]+", "_", v)
+    for w in ("NOT_COVERED", "MISSING_INFO", "COVERED"):   # lenient, so the baseline is not marked down for its wording
+        if v.startswith(w):
+            return {"verdict": w, "why": why}
+    return {"verdict": "CANNOT_JUDGE", "why": why}
 
 
 def tx_minute(dt) -> int:

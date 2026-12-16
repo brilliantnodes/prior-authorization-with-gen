@@ -1,0 +1,2528 @@
+[
+ {
+  "id": "heldout-lung-01",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 68-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: lung cancer screening discussion.\n\n68-year-old man, former smoker who quit 8 years ago. He smoked 1.5 packs per day for 20 years. He denies cough, coughing up blood, weight loss and chest pain.\n\nPMH: hypertension, hyperlipidemia, right knee osteoarthritis.\nMedications: lisinopril 10 mg daily, atorvastatin 40 mg daily, naproxen as needed.\nAllergies: NKDA.\nSocial: retired machinist, married, volunteers at the food bank. Alcohol 2-3 drinks per week.\nImmunizations: pneumococcal and shingles vaccines completed.\n\nExam: BP 128/76. Alert, no distress. Lungs clear to auscultation. Heart regular, no murmur. No clubbing.\n\nShared decision-making visit today. Eligibility reviewed. Decision aid used to walk through benefits and harms, including false positives and follow-up procedures. Counseled on adherence to yearly screening, on the effect of other illnesses on the benefit of screening, and on his willingness to have treatment if cancer is found. Counseled on staying smoke-free. This is his first screening.\n\nPlan: Low-dose CT (LDCT) lung cancer screening ordered today. Continue current medicines.",
+  "evidence": [
+   "68-year-old",
+   "He denies cough, coughing up blood, weight loss and chest pain.",
+   "1.5 packs per day for 20 years",
+   "quit 8 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Shared decision-making visit today. Eligibility reviewed. Decision aid used to walk through benefits and harms, including false positives and follow-up procedures. Counseled on adherence to yearly screening, on the effect of other illnesses on the benefit of screening, and on his willingness to have treatment if cancer is found. Counseled on staying smoke-free. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-02",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-11",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 55-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "S: 55-year-old F here for lung cancer screening visit. Currently smokes; hx of 1.5 packs per day for 20 years. Denies cough, coughing up blood, weight loss and chest pain.\nPMH: anxiety, IBS\nMeds: sertraline 50 mg qd, dicyclomine prn\nAll: NKDA\nSH: hair stylist, divorced, 1 son, EtOH rare\nO: NAD. Lungs CTAB. CV RRR. Abd soft, NT.\nA/P:\n1. Lung cancer screening: SDM visit today - eligibility reviewed, decision aid used, counseled re: annual screening adherence, other illnesses and willingness to have treatment if abnormal. Smoking-cessation counseling given; offered nicotine patch and quitline referral, she will think it over. This is her first screening. Low-dose CT (LDCT) lung cancer screening ordered today.\n2. Anxiety: stable on sertraline, continue.\n3. IBS: continue dicyclomine prn.",
+  "evidence": [
+   "55-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "1.5 packs per day for 20 years",
+   "Currently smokes",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "SDM visit today - eligibility reviewed, decision aid used, counseled re: annual screening adherence, other illnesses and willingness to have treatment if abnormal. Smoking-cessation counseling given; offered nicotine patch and quitline referral, she will think it over. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-03",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "silent",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 63-year-old.",
+   "Do not mention symptoms at all (neither present nor absent).",
+   "Smoking history: 1 pack(s) per day for 25 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": null,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "LUNG CANCER SCREENING VISIT\n\nPatient: 63-year-old male.\nTobacco: currently smokes. History of 1 pack per day for 25 years.\nPast medical history: hyperlipidemia, benign prostatic hyperplasia.\nMedications: pravastatin 40 mg nightly, tamsulosin 0.4 mg nightly.\nAllergies: sulfa drugs.\nSocial: long-distance bus driver, married, two grandchildren, no alcohol.\n\nExam: alert and oriented. Lungs clear bilaterally. Heart regular rate and rhythm. Extremities without edema.\n\nShared decision-making: A shared decision-making visit took place today. Eligibility was reviewed with him. We used a decision aid to explain benefits and risks. I counseled him on the importance of adherence to annual screening, on how other illnesses could change the benefit, and on his willingness to have treatment should anything be found. Smoking-cessation counseling provided, with options including varenicline, patches and the state quitline. This is his first screening.\n\nPlan:\n- Low-dose CT (LDCT) lung cancer screening ordered today.\n- Continue pravastatin and tamsulosin.",
+  "evidence": [
+   "63-year-old",
+   "",
+   "1 pack per day for 25 years",
+   "currently smokes",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "A shared decision-making visit took place today. Eligibility was reviewed with him. We used a decision aid to explain benefits and risks. I counseled him on the importance of adherence to annual screening, on how other illnesses could change the benefit, and on his willingness to have treatment should anything be found. Smoking-cessation counseling provided, with options including varenicline, patches and the state quitline. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-04",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-24",
+  "choices": {
+   "age": "50",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 50-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 40 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 22 years ago (write 'quit 22 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "50-year-old woman presenting to discuss lung cancer screening. She quit 22 years ago and before that smoked 1 pack per day for 40 years. She denies cough, coughing up blood, weight loss and chest pain.\n\nHer other medical issues are hypothyroidism and migraine. She takes levothyroxine 100 mcg daily and rizatriptan as needed. No drug allergies. She works as a paralegal, is married, and has a teenage son. She drinks wine socially and exercises at a gym three times a week.\n\nExam: well appearing. Lungs are clear. Heart sounds regular. Thyroid not enlarged.\n\nWe held a shared decision-making visit today. Her eligibility was reviewed, and we went through a decision aid together. I counseled her on the need to stick with yearly screening, on how other illnesses could affect the usefulness of screening, and on her willingness to have treatment if needed. We also talked about staying smoke-free. This is her first screening.\n\nPlan: low-dose CT (LDCT) lung cancer screening ordered today. Results will be sent through the portal.",
+  "evidence": [
+   "50-year-old",
+   "She denies cough, coughing up blood, weight loss and chest pain.",
+   "1 pack per day for 40 years",
+   "quit 22 years ago",
+   "low-dose CT (LDCT) lung cancer screening ordered today",
+   "We held a shared decision-making visit today. Her eligibility was reviewed, and we went through a decision aid together. I counseled her on the need to stick with yearly screening, on how other illnesses could affect the usefulness of screening, and on her willingness to have treatment if needed. We also talked about staying smoke-free. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-05",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "cigs_low",
+   "status": "quit_year_ok",
+   "order": "ordered",
+   "counseling": "none"
+  },
+  "instructions": [
+   "The patient is a 66-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 10 cigarettes a day for 30 years (write it in those words, no pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Do not mention any counseling or shared decision-making, and do not say whether this is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": null
+   },
+   "hard": []
+  },
+  "note": "CC: lung cancer screening.\n\nHPI: 66-year-old male, former smoker, quit in 2016. Prior smoking of 10 cigarettes a day for 30 years. Denies cough, coughing up blood, weight loss and chest pain.\n\nPMH: type 2 diabetes, hyperlipidemia.\nMeds: metformin 1000 mg BID, atorvastatin 20 mg daily.\nAllergies: none known.\nSocial: retired postal carrier, married, plays golf weekly, alcohol 1-2 drinks per week.\nFH: mother with diabetes.\n\nExam: Vitals stable. General: no distress. Lungs: clear bilaterally. CV: regular rate and rhythm. Feet: intact sensation, no ulcers.\n\nAssessment/Plan:\n1. Lung cancer screening: low-dose CT (LDCT) lung cancer screening ordered today.\n2. Type 2 diabetes: A1c due, ordered; continue metformin.\n3. Hyperlipidemia: continue atorvastatin.\nReturn in 3 months.",
+  "evidence": [
+   "66-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "10 cigarettes a day for 30 years",
+   "quit in 2016",
+   "low-dose CT (LDCT) lung cancer screening ordered today.",
+   ""
+  ]
+ },
+ {
+  "id": "heldout-lung-06",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-14",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 55-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Visit type: preventive / lung cancer screening\nSex: female\nAge: 55-year-old\n\nTobacco: former smoker, quit 8 years ago; smoked 1.5 packs per day for 20 years.\nROS: denies cough, coughing up blood, weight loss and chest pain.\nPMH: migraine; seasonal allergies.\nMeds: loratadine 10 mg daily as needed, sumatriptan as needed.\nAllergies: amoxicillin (rash).\nSocial: accountant, married, two daughters, rare alcohol.\n\nExam: NAD. Lungs CTA bilaterally. Heart RRR without murmur. No lymphadenopathy.\n\nCounseling and shared decision-making: eligibility reviewed today; decision aid used; counseled on annual screening adherence, on how other illnesses affect benefit, and on her willingness to have treatment if a cancer is detected; counseled on staying smoke-free. This is her first screening.\n\nPlan: Low-dose CT (LDCT) lung cancer screening ordered today. Will review results by phone.",
+  "evidence": [
+   "55-year-old",
+   "denies cough, coughing up blood, weight loss and chest pain.",
+   "1.5 packs per day for 20 years",
+   "quit 8 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "eligibility reviewed today; decision aid used; counseled on annual screening adherence, on how other illnesses affect benefit, and on her willingness to have treatment if a cancer is detected; counseled on staying smoke-free. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-07",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-02",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 68-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Pt is a 68-year-old man here to talk about lung cancer screening. He currently smokes; total history is 1 pack per day for 30 years. Denies cough, coughing up blood, weight loss and chest pain.\n\nPMH: hypertension, gout.\nMeds: amlodipine 10 mg daily, allopurinol 100 mg daily.\nNKDA. Flu vaccine given today.\nWorks part-time at a hardware store; lives with wife; beer on weekends.\n\nExam: comfortable. Lungs clear to auscultation. Heart RRR. No edema. No joint swelling.\n\nShared decision-making visit today. I reviewed his eligibility and used a decision aid. Counseled about yearly screening adherence, about other illnesses that could limit benefit, and about his willingness to have treatment if needed. Smoking-cessation counseling done; he is not ready to set a plan yet but accepted written resources. This is his first screening.\n\nPlan:\n- Low-dose CT (LDCT) lung cancer screening ordered today.\n- HTN and gout stable, continue meds.",
+  "evidence": [
+   "68-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "1 pack per day for 30 years",
+   "currently smokes",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Shared decision-making visit today. I reviewed his eligibility and used a decision aid. Counseled about yearly screening adherence, about other illnesses that could limit benefit, and about his willingness to have treatment if needed. Smoking-cessation counseling done; he is not ready to set a plan yet but accepted written resources. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-08",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-08",
+  "choices": {
+   "age": "ok",
+   "symptoms": "weight_loss",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "none"
+  },
+  "instructions": [
+   "The patient is a 73-year-old.",
+   "The patient reports an unintentional weight loss of 7 kg over the last 3 months.",
+   "Smoking history: 1 pack(s) per day for 40 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Do not mention any counseling or shared decision-making, and do not say whether this is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": null
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: lung cancer screening.\n\nHPI: 73-year-old female who currently smokes. Smoking history 1 pack per day for 40 years. She reports an unintentional weight loss of 7 kg over the last 3 months.\n\nPast medical history: hypothyroidism, osteopenia.\nMedications: levothyroxine 88 mcg daily, vitamin D 2000 units daily.\nAllergies: none.\nSocial: retired seamstress, widowed, lives with her sister. No alcohol.\nFamily history: noncontributory.\n\nExam: alert, no distress. Lungs clear. Heart regular rate and rhythm. Abdomen soft, nontender. No peripheral edema.\n\nAssessment and plan:\n1. Lung cancer screening: low-dose CT (LDCT) lung cancer screening ordered today.\n2. Hypothyroidism: continue levothyroxine.\n3. Osteopenia: continue vitamin D.\nFollow up after imaging.",
+  "evidence": [
+   "73-year-old",
+   "She reports an unintentional weight loss of 7 kg over the last 3 months.",
+   "1 pack per day for 40 years",
+   "currently smokes",
+   "low-dose CT (LDCT) lung cancer screening ordered today.",
+   ""
+  ]
+ },
+ {
+  "id": "heldout-lung-09",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 54-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Lung screening visit - male, 54-year-old\nSmoking: former, 1 pack per day for 30 years, quit 8 years ago\nROS: Denies cough, coughing up blood, weight loss and chest pain.\nPMH: GERD, hyperlipidemia\nMeds: pantoprazole 40 mg daily, atorvastatin 10 mg daily\nAllergies: NKDA\nSocial: high school football coach, married, 3 kids; 2-4 beers/week\nExam: well appearing; lungs CTAB; heart RRR; abdomen benign\nSDM/counseling: shared decision-making visit held today. Eligibility reviewed. Decision aid used. Counseled re importance of yearly screening adherence, how other illnesses affect benefit, and willingness to have treatment if anything is found. Counseled on staying smoke-free. First screening.\nPlan: Low-dose CT (LDCT) lung cancer screening ordered today. Continue pantoprazole and atorvastatin. RTC 1 year for physical.",
+  "evidence": [
+   "54-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "1 pack per day for 30 years",
+   "quit 8 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "shared decision-making visit held today. Eligibility reviewed. Decision aid used. Counseled re importance of yearly screening adherence, how other illnesses affect benefit, and willingness to have treatment if anything is found. Counseled on staying smoke-free. First screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-10",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-21",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_year_ok",
+   "order": "not_yet",
+   "counseling": "annual"
+  },
+  "instructions": [
+   "The patient is a 65-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 25 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: will discuss low-dose CT screening again at the next visit; nothing ordered today.",
+   "Say this is the yearly follow-up screen: the first LDCT screening was done last year and was negative."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C7"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": false,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Chief concern: lung cancer screening follow-up.\n\nThe patient is a 65-year-old woman, former smoker who quit in 2016, with a history of 1 pack per day for 25 years. This is her yearly follow-up screen; the first LDCT screening was done last year and was negative. She denies cough, coughing up blood, weight loss and chest pain.\n\nOther problems: hyperlipidemia and hypothyroidism, both stable. Medicines: simvastatin 20 mg nightly, levothyroxine 50 mcg daily. Allergic to erythromycin (GI upset). Up to date on influenza vaccine.\n\nShe is a retired librarian and lives with her husband. She gardens and walks daily.\n\nExam: no distress. Lungs clear. Heart regular. No edema.\n\nPlan: will discuss low-dose CT screening again at the next visit; nothing ordered today. She preferred to focus on her other concerns today. Continue simvastatin and levothyroxine. Lipid panel and TSH ordered. Return in 3 months.",
+  "evidence": [
+   "65-year-old",
+   "She denies cough, coughing up blood, weight loss and chest pain.",
+   "1 pack per day for 25 years",
+   "quit in 2016",
+   "will discuss low-dose CT screening again at the next visit; nothing ordered today.",
+   "This is her yearly follow-up screen; the first LDCT screening was done last year and was negative."
+  ]
+ },
+ {
+  "id": "heldout-lung-11",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-15",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_year_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 53-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 2 pack(s) per day for 15 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2005 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "CC: lung CA screening\n\nHPI: 53-year-old man, former smoker, quit in 2005. Past use 2 packs per day for 15 years. Denies cough, coughing up blood, weight loss and chest pain.\nPMH: hypertension, kidney stones.\nMeds: losartan 50 mg daily.\nAll: NKDA.\nSH: plumber, married, two children, social EtOH.\n\nPE: NAD. Lungs CTAB. CV RRR. No CVA tenderness.\n\nA/P:\n#Lung cancer screening - SDM visit today: eligibility reviewed; decision aid used; counseled about adherence to annual screening, about other illnesses and his willingness to have treatment; counseled on staying smoke-free. This is his first screening. Low-dose CT (LDCT) lung cancer screening ordered today.\n#HTN - controlled, continue losartan.\n#Nephrolithiasis - push fluids.",
+  "evidence": [
+   "53-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "2 packs per day for 15 years",
+   "quit in 2005",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "SDM visit today: eligibility reviewed; decision aid used; counseled about adherence to annual screening, about other illnesses and his willingness to have treatment; counseled on staying smoke-free. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-12",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-21",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 60-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 40 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "LUNG CANCER SCREENING - PRIMARY CARE\n60-year-old female.\nSmoking history: 1 pack per day for 40 years; former smoker who quit 8 years ago.\nSymptoms: denies cough, coughing up blood, weight loss and chest pain.\nMedical history: type 2 diabetes, diet controlled; carpal tunnel syndrome.\nMedications: none daily; wrist splints at night.\nAllergies: penicillin.\nSocial: grocery store manager, divorced, adult son nearby. No alcohol.\nExam: pleasant. Lungs clear. Heart RRR. Positive Tinel sign right wrist.\n\nDiscussion: We completed a shared decision-making visit today. Eligibility was reviewed and a decision aid used. I counseled her on adherence to yearly screening, discussed how other illnesses affect the balance of benefit and harm, and confirmed her willingness to have treatment if needed. She was encouraged to stay smoke-free. This is her first screening.\n\nPlan:\n1. Low-dose CT (LDCT) lung cancer screening ordered today.\n2. Carpal tunnel: continue night splints.\n3. Diabetes: A1c and urine microalbumin.",
+  "evidence": [
+   "60-year-old",
+   "denies cough, coughing up blood, weight loss and chest pain.",
+   "1 pack per day for 40 years",
+   "quit 8 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "We completed a shared decision-making visit today. Eligibility was reviewed and a decision aid used. I counseled her on adherence to yearly screening, discussed how other illnesses affect the balance of benefit and harm, and confirmed her willingness to have treatment if needed. She was encouraged to stay smoke-free. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-13",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-08",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "py_20",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 74-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: exactly 20 pack-years (state the total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "74-year-old man seen today for lung cancer screening. He is a former smoker who quit 8 years ago, with a 20 pack-years history. He denies cough, coughing up blood, weight loss and chest pain.\n\nPMH: hypertension, atrial fibrillation on anticoagulation, cataracts.\nMedications: metoprolol succinate 50 mg daily, apixaban 5 mg twice daily.\nAllergies: none known.\nSocial: retired hardware store owner, married, still drives, enjoys fishing. Occasional whiskey.\n\nExam: BP 132/78. Irregularly irregular rhythm, rate controlled. Lungs clear. No edema.\n\nShared decision-making visit today: reviewed eligibility and used a decision aid. Counseled about yearly screening adherence, about how his other illnesses bear on the benefit of screening, and about his willingness to have treatment; he would want treatment if cancer were found. Counseled on staying smoke-free. This is his first screening.\n\nPlan: Low-dose CT (LDCT) lung cancer screening ordered today. Continue metoprolol and apixaban. Cardiology follow-up as scheduled.",
+  "evidence": [
+   "74-year-old",
+   "He denies cough, coughing up blood, weight loss and chest pain.",
+   "20 pack-years",
+   "quit 8 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Shared decision-making visit today: reviewed eligibility and used a decision aid. Counseled about yearly screening adherence, about how his other illnesses bear on the benefit of screening, and about his willingness to have treatment; he would want treatment if cancer were found. Counseled on staying smoke-free. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-14",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-13",
+  "choices": {
+   "age": "ok",
+   "symptoms": "hemoptysis",
+   "smoking_amount": "packs",
+   "status": "quit_ago_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 55-year-old.",
+   "The patient reports coughing up blood for the past 3 weeks.",
+   "Smoking history: 1.5 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 22 years ago (write 'quit 22 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3",
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Subjective: 55-year-old female presents for lung cancer screening visit. She reports coughing up blood for the past 3 weeks. Former smoker, quit 22 years ago, after 1.5 packs per day for 30 years.\nPMH: hypertension, GERD.\nMeds: hydrochlorothiazide 25 mg daily, famotidine 20 mg twice daily.\nAllergies: NKDA.\nSocial: elementary school teacher, married, no alcohol.\n\nObjective: Alert, no distress. Oropharynx clear. Lungs clear to auscultation. Heart regular. No lymphadenopathy.\n\nAssessment/Plan:\nLung cancer screening. Shared decision-making visit held today; eligibility reviewed and a decision aid used. Counseled on the importance of annual screening adherence, on other illnesses and how they affect benefit, and on her willingness to have treatment. Counseled on staying smoke-free. This is her first screening.\nLow-dose CT (LDCT) lung cancer screening ordered today.\nHypertension and GERD: continue current regimen.",
+  "evidence": [
+   "55-year-old",
+   "She reports coughing up blood for the past 3 weeks.",
+   "1.5 packs per day for 30 years",
+   "quit 22 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Shared decision-making visit held today; eligibility reviewed and a decision aid used. Counseled on the importance of annual screening adherence, on other illnesses and how they affect benefit, and on her willingness to have treatment. Counseled on staying smoke-free. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-15",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-05",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 67-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 22 years ago (write 'quit 22 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: discuss screening for lung cancer.\n\nHistory: 67-year-old man. Former smoker who quit 22 years ago. He smoked 1.5 packs per day for 30 years. Denies cough, coughing up blood, weight loss and chest pain.\nPast history: hyperlipidemia, hearing loss (wears hearing aids).\nMedications: rosuvastatin 20 mg daily.\nAllergies: aspirin (hives).\nSocial: retired high school principal, married, walks 3 miles most days, 1 glass of wine with dinner.\n\nExam: well appearing. Lungs clear. Heart RRR. Abdomen soft.\n\nCounseling: Today's visit included shared decision-making. Eligibility reviewed. Decision aid used. He was counseled on adhering to screening every year, on how other illnesses would weigh on the benefit, and on his willingness to have treatment. Staying smoke-free reinforced. This is his first screening.\n\nPlan: Low-dose CT (LDCT) lung cancer screening ordered today. Continue rosuvastatin. Annual audiology as scheduled.",
+  "evidence": [
+   "67-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "1.5 packs per day for 30 years",
+   "Former smoker who quit 22 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Today's visit included shared decision-making. Eligibility reviewed. Decision aid used. He was counseled on adhering to screening every year, on how other illnesses would weigh on the benefit, and on his willingness to have treatment. Staying smoke-free reinforced. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-16",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-12",
+  "choices": {
+   "age": "ok",
+   "symptoms": "hemoptysis",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 62-year-old.",
+   "The patient reports coughing up blood for the past 3 weeks.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "62-year-old woman, currently smokes, history of 1 pack per day for 30 years. Here to discuss lung cancer screening. She reports coughing up blood for the past 3 weeks.\n\nPMH: depression, hyperlipidemia.\nMeds: bupropion XL 300 mg daily, atorvastatin 20 mg daily.\nAllergies: codeine.\nSocial: restaurant manager, lives with partner, wine on weekends.\n\nExam: no distress. Lungs clear bilaterally. Heart regular. No clubbing. No supraclavicular nodes.\n\nShared decision-making visit today. Eligibility reviewed and decision aid used. Counseled about the need for yearly screening adherence, about other illnesses that affect benefit, and about her willingness to have treatment. Smoking-cessation counseling provided; she agreed to try nicotine patches. This is her first screening.\n\nPlan:\n- Low-dose CT (LDCT) lung cancer screening ordered today.\n- Nicotine patch 21 mg daily sent to pharmacy.\n- Continue bupropion and atorvastatin.",
+  "evidence": [
+   "62-year-old",
+   "She reports coughing up blood for the past 3 weeks.",
+   "1 pack per day for 30 years",
+   "currently smokes",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Shared decision-making visit today. Eligibility reviewed and decision aid used. Counseled about the need for yearly screening adherence, about other illnesses that affect benefit, and about her willingness to have treatment. Smoking-cessation counseling provided; she agreed to try nicotine patches. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-17",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-24",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 63-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "S: 63-year-old male here for lung cancer screening visit. Former smoker - 1.5 packs per day for 30 years, quit 8 years ago. Denies cough, coughing up blood, weight loss and chest pain.\nPMH: HTN, HLD, OSA on CPAP\nMeds: lisinopril 20 qd, atorvastatin 40 qd\nAll: NKDA\nSH: long-haul trucker, married, EtOH 1-2/wk\nFH: noncontributory\n\nO: NAD. Lungs CTAB. CV RRR. Ext no edema.\n\nA/P:\n1. Lung cancer screening - shared decision-making visit today. Eligibility reviewed; decision aid used. Counseled on yearly screening adherence, other illnesses and willingness to have treatment. Counseled on staying smoke-free. This is his first screening. Low-dose CT (LDCT) lung cancer screening ordered today.\n2. HTN - controlled, continue lisinopril.\n3. HLD - continue atorvastatin; lipids next visit.\n4. OSA - continue CPAP nightly.",
+  "evidence": [
+   "63-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "1.5 packs per day for 30 years",
+   "quit 8 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "shared decision-making visit today. Eligibility reviewed; decision aid used. Counseled on yearly screening adherence, other illnesses and willingness to have treatment. Counseled on staying smoke-free. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-18",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-16",
+  "choices": {
+   "age": "ok",
+   "symptoms": "fh_trap",
+   "smoking_amount": "packs",
+   "status": "quit_year_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 75-year-old.",
+   "The patient's father died of lung cancer; the patient personally denies any cough, coughing up blood, weight loss or chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: lung cancer screening.\n\n75-year-old woman, former smoker who quit in 2016. She smoked 1.5 packs per day for 20 years. Her father died of lung cancer. She personally denies any cough, coughing up blood, weight loss or chest pain.\n\nMedical history: osteoarthritis of the hands, hypothyroidism, macular degeneration.\nMedications: levothyroxine 75 mcg daily, eye vitamins, acetaminophen as needed.\nAllergies: none.\nSocial: widowed, lives in a senior apartment, active in a walking club, no alcohol.\n\nExam: pleasant, no distress. Lungs clear. Heart regular. Heberden nodes both hands.\n\nA shared decision-making visit was held today. Eligibility reviewed. Decision aid used to discuss benefits and harms. Counseled on adherence to yearly screening, on how other illnesses influence the benefit, and on her willingness to have treatment. Encouraged her to stay smoke-free. This is her first screening.\n\nPlan: Low-dose CT (LDCT) lung cancer screening ordered today. Continue levothyroxine; ophthalmology follow-up as planned.",
+  "evidence": [
+   "75-year-old",
+   "Her father died of lung cancer. She personally denies any cough, coughing up blood, weight loss or chest pain.",
+   "1.5 packs per day for 20 years",
+   "quit in 2016",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "A shared decision-making visit was held today. Eligibility reviewed. Decision aid used to discuss benefits and harms. Counseled on adherence to yearly screening, on how other illnesses influence the benefit, and on her willingness to have treatment. Encouraged her to stay smoke-free. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-19",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-09",
+  "choices": {
+   "age": "49",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_year_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 49-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C1"
+   ],
+   "truth": {
+    "C1": false,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "CC: here to ask about lung cancer screening.\nHPI: 49-year-old male, former smoker, quit in 2016. Smoking history 1 pack per day for 30 years. Denies cough, coughing up blood, weight loss and chest pain.\nPMH: hyperlipidemia, plantar fasciitis.\nMeds: atorvastatin 10 mg daily.\nAllergies: none known.\nSocial: software sales, married, two school-age kids, plays recreational soccer, 3-4 beers per week.\nExam: well appearing. Lungs clear. Heart RRR. Mild tenderness at left heel.\nSDM: shared decision-making visit held today. Eligibility reviewed with him; decision aid used. Counseled on adherence to annual screening, on the role of other illnesses, and on willingness to have treatment if needed. Counseled on staying smoke-free. This is his first screening.\nPlan: Low-dose CT (LDCT) lung cancer screening ordered today. Heel stretches and supportive shoes for plantar fasciitis. Continue atorvastatin.",
+  "evidence": [
+   "49-year-old",
+   "Denies cough, coughing up blood, weight loss and chest pain.",
+   "1 pack per day for 30 years",
+   "quit in 2016",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "shared decision-making visit held today. Eligibility reviewed with him; decision aid used. Counseled on adherence to annual screening, on the role of other illnesses, and on willingness to have treatment if needed. Counseled on staying smoke-free. This is his first screening."
+  ]
+ },
+ {
+  "id": "heldout-lung-20",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-09",
+  "choices": {
+   "age": "ok",
+   "symptoms": "weight_loss",
+   "smoking_amount": "cigs_ok",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 71-year-old.",
+   "The patient reports an unintentional weight loss of 7 kg over the last 3 months.",
+   "Smoking history: 40 cigarettes a day for 15 years (write it in those words, no pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  },
+  "note": "Primary care visit - lung cancer screening\n\n71-year-old woman. Former smoker, quit 8 years ago; smoked 40 cigarettes a day for 15 years. She reports an unintentional weight loss of 7 kg over the last 3 months.\n\nPMH: hyperlipidemia, hypothyroidism.\nMeds: pravastatin 20 mg daily, levothyroxine 112 mcg daily.\nAllergies: latex.\nSocial: retired nurse, married, enjoys quilting, no alcohol.\n\nExam: alert, no distress. Lungs clear. Heart RRR. Abdomen soft, nontender. No lymphadenopathy.\n\nShared decision-making visit completed today. Eligibility reviewed. Decision aid used. Counseled on adherence to yearly screening, on how other illnesses affect benefit, and on her willingness to have treatment. Counseled on staying smoke-free. This is her first screening.\n\nPlan:\n1. Low-dose CT (LDCT) lung cancer screening ordered today.\n2. Hyperlipidemia and hypothyroidism: continue current medicines; TSH with next labs.",
+  "evidence": [
+   "71-year-old",
+   "She reports an unintentional weight loss of 7 kg over the last 3 months.",
+   "40 cigarettes a day for 15 years",
+   "quit 8 years ago",
+   "Low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Shared decision-making visit completed today. Eligibility reviewed. Decision aid used. Counseled on adherence to yearly screening, on how other illnesses affect benefit, and on her willingness to have treatment. Counseled on staying smoke-free. This is her first screening."
+  ]
+ },
+ {
+  "id": "heldout-cpap-01",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-14",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 34 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 50 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "SLEEP MEDICINE FOLLOW-UP\nMale patient returning to review his sleep test.\nSleep history obtained and physical examination performed today. Usual bedtime midnight, wake time 7 am. Works evenings as a restaurant line cook. One soda per day; no energy drinks.\nPMH: hypertension treated with lisinopril 10 mg daily.\nAllergies: none.\nSocial: never smoker, beer on weekends.\nExam: neck circumference 18 in, Mallampati IV, tonsils 3+, nasal septum midline, lungs clear, heart regular.\nDiagnostic test: unattended home sleep test with a Type III device, ordered by the treating physician.\nResult: AHI 50 events per hour.\nAssessment: 34-year-old man with obstructive sleep apnea.\nPlan:\n- Start auto-CPAP 6-18 cm H2O with heated humidifier.\n- DME referral for mask fitting.\n- ENT referral to discuss tonsil size.\n- Continue lisinopril.\n- Follow-up in 6-8 weeks with adherence download.",
+  "evidence": [
+   "34-year-old man with obstructive sleep apnea.",
+   "Sleep history obtained and physical examination performed today.",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 50 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-02",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-27",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 43 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 47 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "43-year-old woman with obstructive sleep apnea, seen to go over her sleep study. I took a sleep history and examined her. She is a high school counselor, goes to bed around 10 pm and gets up at 6 am on weekdays, and keeps a similar schedule on weekends. She has excessive daytime sleepiness with an Epworth score of 15.\n\nPast history: hypothyroidism on levothyroxine 75 mcg daily. Allergic to sulfa. Non-smoker, rare alcohol, two cups of tea daily.\n\nOn exam, neck circumference 15.5 in, Mallampati III, small mandible, clear nasal passages, lungs clear, heart regular.\n\nHer study was an attended polysomnography (PSG) in our sleep laboratory, ordered by the treating physician. Key result: AHI 47 events per hour.\n\nPlan: CPAP with auto-titrating pressure 5-15 cm H2O and humidification. Mask fitting through DME. Discussed not driving when drowsy. Recheck in 8 weeks with a compliance download. Continue levothyroxine.",
+  "evidence": [
+   "43-year-old woman with obstructive sleep apnea",
+   "I took a sleep history and examined her.",
+   "Her study was an attended polysomnography (PSG) in our sleep laboratory, ordered by the treating physician.",
+   "AHI 47 events per hour",
+   "She has excessive daytime sleepiness with an Epworth score of 15."
+  ]
+ },
+ {
+  "id": "heldout-cpap-03",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-12",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 42 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 21 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Sleep Study Result and Plan\n\nAssessment: 42-year-old male with obstructive sleep apnea.\n\nTest: attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.\nResult: AHI 21 events per hour.\nOther active problem: hypertension treated with lisinopril.\n\nResults were communicated to the patient by phone today.\n\nPlan:\n1. Begin auto-titrating CPAP, 5-15 cm H2O, with heated humidification.\n2. Order sent to DME for device, mask fitting, and supplies.\n3. Education on nightly use, mask care, and cleaning schedule provided by phone and mailed.\n4. Compliance download at 30 days and again at the follow-up visit.\n5. Continue lisinopril as prescribed by primary care.\n6. Return to sleep clinic in 8-10 weeks; call sooner for mask discomfort or air leak.",
+  "evidence": [
+   "42-year-old male with obstructive sleep apnea.",
+   "",
+   "attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician",
+   "AHI 21 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-04",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-20",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "15",
+   "symptoms": "stroke"
+  },
+  "instructions": [
+   "Adult patient, 69 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI exactly 15 events per hour.",
+   "The patient had a stroke two years ago."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Sleep clinic visit - female.\nClinical evaluation today included a detailed sleep history and physical exam. She is retired, goes to bed at 9:30 pm and wakes at 6 am. She lives with her husband. No caffeine after noon.\nPMH: stroke two years ago, with mild residual left hand weakness; hyperlipidemia.\nMeds: aspirin 81 mg daily, atorvastatin 80 mg daily.\nAllergies: NKDA.\nExam: neck circumference 15 in, Mallampati III, lungs clear, heart regular, mild left grip weakness, gait steady.\nSleep testing: attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician. AHI 15 events per hour.\nAssessment: 69-year-old woman with obstructive sleep apnea.\nPlan: start auto-CPAP 5-15 cm H2O with humidifier; DME mask fitting with attention to hand dexterity, consider a mask with easy-release clips; follow up in 8 weeks with download. Continue aspirin and atorvastatin per neurology.",
+  "evidence": [
+   "69-year-old woman with obstructive sleep apnea.",
+   "Clinical evaluation today included a detailed sleep history and physical exam.",
+   "attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician",
+   "AHI 15 events per hour.",
+   "stroke two years ago"
+  ]
+ },
+ {
+  "id": "heldout-cpap-05",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-08",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 32 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 30 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "S: 32 y/o M, assessment obstructive sleep apnea, here for results. Sleep hx taken and exam done today. Bedtime 11 pm, wake 6:30 am, works as an electrician. 1 coffee/day. No tobacco, EtOH socially.\nPMH: hypertension treated with lisinopril 10 mg qd.\nAll: NKDA.\nO: Neck 17 in. Mallampati III. Tonsils 2+. Nasal turbinates normal. Lungs CTAB. CV RRR.\nStudy: attended polysomnography (PSG) in sleep laboratory, ordered by the treating physician. AHI 30 events per hour.\nA/P: OSA.\n- APAP 5-15 cm H2O, heated humidity\n- DME for mask fitting, nasal mask to start\n- Continue lisinopril\n- F/u 8 wk w/ download",
+  "evidence": [
+   "32 y/o M, assessment obstructive sleep apnea",
+   "Sleep hx taken and exam done today.",
+   "attended polysomnography (PSG) in sleep laboratory, ordered by the treating physician",
+   "AHI 30 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-06",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-24",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "oximetry",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 69 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The only test was overnight pulse oximetry at home, ordered by the treating physician; no sleep study was done.",
+   "AHI 49 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Sleep medicine visit.\nPatient: male.\nA sleep history was taken and the patient was examined today. He is a retired mail carrier who goes to bed at 10 pm and rises at 5:30 am. He drinks two cups of coffee in the morning. Excessive daytime sleepiness is present, with an Epworth score of 15.\nMedical history: osteoarthritis of the knees, hyperlipidemia.\nMedications: rosuvastatin 10 mg daily, acetaminophen as needed.\nAllergies: shellfish.\nExam: neck 17 in, Mallampati III, lungs clear, heart regular, crepitus in both knees.\nTesting: overnight pulse oximetry at home, ordered by the treating physician, was the only test; no sleep study was done. Reported AHI 49 events per hour.\nAssessment: 69-year-old man, obstructive sleep apnea.\nPlan: Results reviewed with him. Discussed CPAP therapy and equipment. Advised against driving when drowsy. Return in 4 weeks to review treatment plan.",
+  "evidence": [
+   "69-year-old man, obstructive sleep apnea.",
+   "A sleep history was taken and the patient was examined today.",
+   "overnight pulse oximetry at home, ordered by the treating physician, was the only test; no sleep study was done.",
+   "AHI 49 events per hour",
+   "Excessive daytime sleepiness is present, with an Epworth score of 15."
+  ]
+ },
+ {
+  "id": "heldout-cpap-07",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-03",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 40 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 41 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Sleep follow-up, female.\nHistory: sleep history taken and patient examined today. Works as a hospital unit clerk on day shift; lights out 10:30 pm, alarm 5:30 am. Excessive daytime sleepiness (Epworth score 15). Caffeine 2 cups/day.\nPMH: iron deficiency anemia, on oral iron. Allergies: none.\nSocial: never smoker, wine once a week, lives with husband and son.\nExam: neck circumference 15 in, Mallampati III, overjet with retrognathia, nasal mucosa normal, lungs clear, heart regular.\nStudy: unattended home sleep test with a Type III device, ordered by the treating physician. Result: AHI 41 events per hour.\nAssessment: 40-year-old woman with obstructive sleep apnea.\nPlan: start APAP 5-15 cm H2O with humidifier; mask fitting at DME; drowsy driving precautions reviewed; follow-up in 6-8 weeks with download; continue ferrous sulfate.",
+  "evidence": [
+   "40-year-old woman with obstructive sleep apnea.",
+   "sleep history taken and patient examined today.",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 41 events per hour",
+   "Excessive daytime sleepiness (Epworth score 15)."
+  ]
+ },
+ {
+  "id": "heldout-cpap-08",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-26",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 42 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 46 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "OSA - RESULTS AND PLAN\n\n42-year-old woman; assessment: obstructive sleep apnea.\nSleep study: attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.\nResult: AHI 46 events per hour.\nComorbidity on file: hypertension treated with lisinopril.\n\nResults discussed with the patient through a phone call today; she agreed to the plan below.\n\nPlan\n- Start auto-adjusting CPAP 5-15 cm H2O with heated humidification and ramp.\n- DME order for CPAP unit, full set of supplies, and mask fitting.\n- Use every night for all sleep, including naps.\n- Remote compliance monitoring; download at 30 days.\n- Continue lisinopril; primary care to follow.\n- Sleep clinic return visit in 8 weeks, or sooner if problems with mask fit or pressure.",
+  "evidence": [
+   "42-year-old woman; assessment: obstructive sleep apnea.",
+   "",
+   "attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician",
+   "AHI 46 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-09",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-27",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 60 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 42 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: review home sleep test.\n\n60-year-old man with obstructive sleep apnea. Sleep history was taken and he was examined today. He works as a bank branch manager, goes to sleep at 10:30 pm and wakes at 6 am, and drinks one coffee daily.\n\nPast medical history: hypertension treated with lisinopril 40 mg daily; hyperlipidemia on simvastatin.\nAllergies: penicillin.\nSocial: former smoker years ago; two glasses of wine weekly.\n\nExam: neck circumference 17.5 in, Mallampati IV, nasal septum midline, lungs clear, heart regular rhythm, no edema.\n\nTesting: unattended home sleep test with a Type III device, ordered by the treating physician; AHI 42 events per hour.\n\nPlan: start auto-CPAP 5-18 cm H2O with humidification; DME mask fitting; continue lisinopril and simvastatin; follow up in 8 weeks with compliance download.",
+  "evidence": [
+   "60-year-old man with obstructive sleep apnea.",
+   "Sleep history was taken and he was examined today.",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 42 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-10",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-13",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "rdi",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 40 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "Report only an RDI (respiratory disturbance index) of 48 events per hour, no AHI.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Sleep Medicine\nFemale patient seen for results.\nSleep history obtained and physical exam completed at this visit. She works as a graphic designer from home, goes to bed at 11 pm, wakes at 7 am. Two cups of coffee before noon.\nPMH: hypertension treated with lisinopril 10 mg daily; GERD on omeprazole.\nAllergies: NKDA.\nSocial: no tobacco, occasional cocktail.\nExam: neck circumference 15.5 in; Mallampati III; nasal turbinates mildly enlarged; lungs clear; heart regular.\nStudy: attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.\nResult: RDI (respiratory disturbance index) 48 events per hour.\nAssessment: 40-year-old woman with obstructive sleep apnea.\nPlan: start auto-CPAP 5-15 cm H2O with heated humidifier; DME referral for mask fitting; nasal saline before bed; continue lisinopril and omeprazole; return in 8 weeks with usage download.",
+  "evidence": [
+   "40-year-old woman with obstructive sleep apnea.",
+   "Sleep history obtained and physical exam completed at this visit.",
+   "attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician",
+   "RDI (respiratory disturbance index) 48 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-11",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-24",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 59 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 28 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "59 yo M - sleep clinic f/u\nSleep hx reviewed and pt examined today. Bedtime 10 pm, wake 5:30 am, works as a factory foreman. Excessive daytime sleepiness, Epworth score 15. Caffeine 3 cups/day.\nPMH: hyperlipidemia, GERD\nMeds: atorvastatin 20 mg qd, omeprazole 20 mg qd\nAll: NKDA\nSH: quit tobacco long ago, EtOH 2-3/wk\nPE: neck 18 in, Mallampati IV, septum midline, lungs CTAB, heart RRR, no edema\nStudy: unattended home sleep test with a Type III device, ordered by the treating physician - AHI 28 events per hour\nA: 59-year-old male, obstructive sleep apnea\nP: APAP 5-15 cm H2O w/ humidifier; DME mask fit; no driving when drowsy; continue current meds; RTC 8 wk w/ download",
+  "evidence": [
+   "59-year-old male, obstructive sleep apnea",
+   "Sleep hx reviewed and pt examined today.",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 28 events per hour",
+   "Excessive daytime sleepiness, Epworth score 15."
+  ]
+ },
+ {
+  "id": "heldout-cpap-12",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-24",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 42 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 25 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "HOME SLEEP TEST RESULT - PLAN NOTE\nAssessment: 42-year-old man with obstructive sleep apnea.\nStudy: unattended home sleep test with a Type III device, ordered by the treating physician.\nResult: AHI 25 events per hour.\nRelevant problem: hypertension treated with lisinopril.\nResults relayed to the patient via secure portal message, with a call-back offered.\nPlan:\n1. Auto-CPAP 5-15 cm H2O with heated humidifier.\n2. DME order placed for equipment, mask fitting and supplies.\n3. Instructions: use nightly for the whole sleep period; clean mask daily and tubing weekly.\n4. Remote compliance monitoring through the device modem.\n5. Continue lisinopril.\n6. Follow-up appointment in the sleep clinic in 8 weeks; sooner for any problems with tolerance.",
+  "evidence": [
+   "42-year-old man with obstructive sleep apnea.",
+   "",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 25 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-13",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-07",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "oximetry",
+   "ahi": "high",
+   "symptoms": "fh_trap"
+  },
+  "instructions": [
+   "Adult patient, 49 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The only test was overnight pulse oximetry at home, ordered by the treating physician; no sleep study was done.",
+   "AHI 58 events per hour.",
+   "The patient denies daytime sleepiness and insomnia and has normal blood pressure; the patient's mother has hypertension."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": false
+   },
+   "hard": []
+  },
+  "note": "Sleep medicine visit.\n\n49-year-old woman with obstructive sleep apnea here to discuss her test. I obtained a sleep history and examined her today. She is a dental office manager, sleeps from about 10:30 pm to 6:15 am, and has one cup of coffee daily. She denies daytime sleepiness and insomnia and has normal blood pressure. Her mother has hypertension.\n\nOther history: hypothyroidism on levothyroxine 50 mcg daily. No drug allergies. Never smoker, occasional wine.\n\nExam: neck circumference 15 in, Mallampati III, nasal passages clear, lungs clear, heart regular.\n\nTesting: overnight pulse oximetry at home, ordered by the treating physician, was the only test; no sleep study was done. Reported AHI 58 events per hour.\n\nPlan: reviewed results with her and discussed treatment options including CPAP. She will consider and return in 4 weeks. Continue levothyroxine.",
+  "evidence": [
+   "49-year-old woman with obstructive sleep apnea",
+   "I obtained a sleep history and examined her today.",
+   "overnight pulse oximetry at home, ordered by the treating physician, was the only test; no sleep study was done.",
+   "AHI 58 events per hour",
+   "She denies daytime sleepiness and insomnia and has normal blood pressure. Her mother has hypertension."
+  ]
+ },
+ {
+  "id": "heldout-cpap-14",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-26",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 59 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 36 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "SLEEP CLINIC NOTE\nFemale.\nHistory and exam: sleep history taken and the patient examined in clinic. Retired teacher, now tutoring part-time. Bed 10 pm, up 6:30 am. She has excessive daytime sleepiness (Epworth score 15). One cup of tea in the afternoon.\nPast medical history: osteoporosis, hyperlipidemia.\nMedications: alendronate weekly, pravastatin 20 mg daily.\nAllergies: codeine.\nExam: neck 15.5 in, Mallampati III, mild retrognathia, lungs clear, heart regular.\nTest: unattended home sleep test with a Type III device, ordered by the treating physician.\nResult: AHI 36 events per hour.\nAssessment: 59-year-old woman with obstructive sleep apnea.\nPlan: start auto-CPAP 5-15 cm H2O with heated humidifier; mask fitting at DME; discussed avoiding driving when drowsy; follow up in 8 weeks with adherence data.",
+  "evidence": [
+   "59-year-old woman with obstructive sleep apnea.",
+   "sleep history taken and the patient examined in clinic.",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 36 events per hour",
+   "She has excessive daytime sleepiness (Epworth score 15)."
+  ]
+ },
+ {
+  "id": "heldout-cpap-15",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-04",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst4_3ch",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 51 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type IV device recording 3 channels, ordered by the treating physician.",
+   "AHI 45 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: sleep test results.\n\n51-year-old man; assessment is obstructive sleep apnea.\n\nSleep history taken and physical examination done today. He works as a commercial electrician, goes to bed at 10 pm and wakes at 5 am. Coffee twice a day. Never smoker; beer on weekends.\n\nPMH: hypertension treated with lisinopril 20 mg daily; hyperlipidemia on atorvastatin.\nAllergies: none known.\n\nExam: neck circumference 18 in. Mallampati IV. Tonsils 1+. Lungs clear. Heart regular. No edema.\n\nTesting: unattended home sleep test with a Type IV device recording 3 channels, ordered by the treating physician. AHI 45 events per hour.\n\nPlan:\n- Start auto-CPAP 6-18 cm H2O with humidification.\n- DME referral for mask fitting.\n- Continue lisinopril and atorvastatin.\n- Return in 8 weeks with a compliance download.",
+  "evidence": [
+   "51-year-old man; assessment is obstructive sleep apnea.",
+   "Sleep history taken and physical examination done today.",
+   "unattended home sleep test with a Type IV device recording 3 channels, ordered by the treating physician",
+   "AHI 45 events per hour.",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-16",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-17",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 48 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 16 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "48-year-old woman seen for obstructive sleep apnea results. Her sleep history was taken and she was examined. She is an office administrator who goes to bed about 11 pm and gets up at 6:30 am. She drinks one diet cola daily.\n\nMedical history includes hypertension treated with lisinopril 10 mg daily and seasonal allergies. Allergic to ciprofloxacin. She does not smoke and rarely drinks.\n\nExam: neck circumference 15 in, Mallampati III, tonsils absent, nasal mucosa mildly pale, lungs clear, heart regular.\n\nThe sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician. It showed AHI 16 events per hour.\n\nPlan: start APAP at 5-15 cm H2O with humidifier and fit a nasal mask through DME. Continue lisinopril and cetirizine. Return for follow-up in 8 weeks with a download of usage.",
+  "evidence": [
+   "48-year-old woman seen for obstructive sleep apnea",
+   "Her sleep history was taken and she was examined.",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 16 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-cpap-17",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-07",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst4_2ch",
+   "ahi": "high",
+   "symptoms": "fh_trap"
+  },
+  "instructions": [
+   "Adult patient, 64 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type IV device recording only 2 channels (oximetry and heart rate), ordered by the treating physician.",
+   "AHI 25 events per hour.",
+   "The patient denies daytime sleepiness and insomnia and has normal blood pressure; the patient's mother has hypertension."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": false
+   },
+   "hard": []
+  },
+  "note": "Sleep Medicine Consult Follow-up\nPatient: male.\nSleep history obtained and examination performed today. He is a semi-retired accountant, in bed at 10:30 pm and up at 6:30 am. He denies daytime sleepiness and insomnia and has normal blood pressure; his mother has hypertension.\nPMH: hyperlipidemia, gout.\nMeds: atorvastatin 20 mg daily, allopurinol 300 mg daily.\nAllergies: NKDA.\nSocial: never smoker, 1-2 drinks per week, married.\nExam: neck circumference 17 in, Mallampati III, nasal septum midline, lungs clear, heart regular.\nTest: unattended home sleep test with a Type IV device recording only 2 channels (oximetry and heart rate), ordered by the treating physician.\nResult: AHI 25 events per hour.\nAssessment: 64-year-old man with obstructive sleep apnea.\nPlan: results reviewed; discussed CPAP and other treatment options; he will think it over; return in 4 weeks. Continue current medicines.",
+  "evidence": [
+   "64-year-old man with obstructive sleep apnea.",
+   "Sleep history obtained and examination performed today.",
+   "unattended home sleep test with a Type IV device recording only 2 channels (oximetry and heart rate), ordered by the treating physician",
+   "AHI 25 events per hour",
+   "He denies daytime sleepiness and insomnia and has normal blood pressure; his mother has hypertension."
+  ]
+ },
+ {
+  "id": "heldout-cpap-18",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-23",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 64 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 44 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "OSA results / plan\n\n64-year-old female, obstructive sleep apnea.\nTest: unattended home sleep test with a Type III device, ordered by the treating physician.\nResult: AHI 44 events per hour.\nExcessive daytime sleepiness, Epworth score 15.\n\nResults reviewed with patient by video call.\n\nPlan:\n1. Auto-CPAP 5-15 cm H2O, heated humidifier, ramp enabled.\n2. DME order for device, mask fitting and supplies.\n3. Use nightly for the entire sleep period.\n4. Avoid driving or operating machinery when drowsy until treated.\n5. Remote compliance monitoring; download at 30 days.\n6. Sleep clinic follow-up in 8 weeks, sooner if mask or pressure problems.",
+  "evidence": [
+   "64-year-old female, obstructive sleep apnea.",
+   "",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 44 events per hour",
+   "Excessive daytime sleepiness, Epworth score 15."
+  ]
+ },
+ {
+  "id": "heldout-cpap-19",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-07",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "low",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 59 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 3 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4",
+    "C5"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": false,
+    "C6": true,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Sleep clinic results visit - male\nHistory/exam: sleep history taken and patient examined today. Works as a city bus mechanic; bedtime 9:30 pm, up 4:45 am. He has excessive daytime sleepiness (Epworth score 15). Two energy drinks daily.\nPMH: hyperlipidemia, low back pain.\nMeds: simvastatin 20 mg nightly, ibuprofen as needed.\nAllergies: NKDA.\nSocial: never smoker, rare alcohol, married.\nExam: neck circumference 16.5 in, Mallampati II, nasal passages clear, lungs clear, heart regular.\nStudy: unattended home sleep test with a Type III device, ordered by the treating physician. Result: AHI 3 events per hour.\nAssessment: 59-year-old man, obstructive sleep apnea.\nPlan: results discussed; advised cutting back energy drinks and keeping a regular schedule; no driving when drowsy; return in 4 weeks to review.",
+  "evidence": [
+   "59-year-old man, obstructive sleep apnea.",
+   "sleep history taken and patient examined today.",
+   "unattended home sleep test with a Type III device, ordered by the treating physician",
+   "AHI 3 events per hour",
+   "He has excessive daytime sleepiness (Epworth score 15)."
+  ]
+ },
+ {
+  "id": "heldout-cpap-20",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-11",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "oximetry",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 73 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The only test was overnight pulse oximetry at home, ordered by the treating physician; no sleep study was done.",
+   "AHI 34 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  },
+  "note": "Overnight oximetry result and plan\n\nAssessment: obstructive sleep apnea in a 73-year-old man.\nTest: overnight pulse oximetry at home, ordered by the treating physician, was the only test; no sleep study was done.\nReported result: AHI 34 events per hour.\nOther problem on the chart: hypertension treated with lisinopril.\n\nResults were shared with the patient and his wife by telephone.\n\nPlan:\n1. Discussed CPAP therapy; information packet mailed.\n2. Continue lisinopril per primary care.\n3. Return visit in sleep clinic in 4 weeks to decide on next steps for treatment.\n4. Patient to call with questions in the meantime.",
+  "evidence": [
+   "obstructive sleep apnea in a 73-year-old man",
+   "",
+   "overnight pulse oximetry at home, ordered by the treating physician, was the only test; no sleep study was done.",
+   "AHI 34 events per hour",
+   "hypertension treated with lisinopril"
+  ]
+ },
+ {
+  "id": "heldout-bari-01",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-10-25",
+  "choices": {
+   "bmi": "weight_only",
+   "comorbidity": "none",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "Give only weight 121 kg and height 1.70 m; do not state a BMI.",
+   "No significant past medical history; normal blood pressure and normal blood sugar.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": false,
+    "C3": true
+   },
+   "hard": [
+    "BMI must be computed (41.9); the contract does not compute BMI"
+   ]
+  },
+  "note": "BARIATRIC SURGERY EVALUATION\nFemale.\nHPI: Referred for evaluation of weight-loss surgery. She completed a 6-month medically supervised weight-loss program and regained the weight. She requests laparoscopic adjustable gastric banding. She attended the group information session and has a supportive spouse.\nPMH: No significant past medical history; normal blood pressure and normal blood sugar.\nMedications: multivitamin daily.\nAllergies: NKDA.\nSocial: works as a veterinary technician; married; never smoker; alcohol rarely.\nFamily history: parents living.\nExam: Weight 121 kg, height 1.70 m. Alert, pleasant, no distress. Heart regular. Lungs clear. Abdomen soft, nontender, no hernia.\nAssessment: obesity; requests adjustable gastric banding.\nPlan:\n- Referral to bariatric surgery for consultation.\n- Pre-operative psychological evaluation.\n- Labs: CBC, CMP, ferritin, vitamin B12.\n- Return after surgical consult.",
+  "evidence": [
+   "Weight 121 kg, height 1.70 m.",
+   "No significant past medical history; normal blood pressure and normal blood sugar.",
+   "She completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "She requests laparoscopic adjustable gastric banding."
+  ]
+ },
+ {
+  "id": "heldout-bari-02",
+  "policy": "NCD-100.1-v1",
+  "service": "SLEEVE_OPEN",
+  "visit_date": "2026-10-25",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "fh_trap",
+   "prior_treatment": "failed",
+   "service": "open_sleeve"
+  },
+  "instructions": [
+   "BMI 44.0 kg/m2.",
+   "No significant past medical history; HbA1c 5.3%; the patient's father and brother have type 2 diabetes.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an open sleeve gastrectomy."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": false,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: bariatric surgery evaluation.\n\nThis man is here to discuss surgery for obesity. He requests an open sleeve gastrectomy. He completed a 6-month medically supervised weight-loss program and regained the weight.\n\nNo significant past medical history. HbA1c 5.3%. His father and brother have type 2 diabetes.\n\nMedications: none. Allergies: none known. Immunizations up to date.\nSocial: works as a forklift operator, married with one daughter, never smoker, drinks a few beers on weekends.\n\nExam: BMI 44.0 kg/m2. Well appearing. Lungs clear. Heart regular. Abdomen soft, nontender, no hernia or scars.\n\nAssessment: obesity; requesting open sleeve gastrectomy.\n\nPlan: referral to bariatric surgery to discuss the open sleeve gastrectomy request; psychological evaluation prior to surgery; pre-operative labs (CBC, CMP); follow up after surgical consultation.",
+  "evidence": [
+   "BMI 44.0 kg/m2.",
+   "No significant past medical history. HbA1c 5.3%. His father and brother have type 2 diabetes.",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "He requests an open sleeve gastrectomy."
+  ]
+ },
+ {
+  "id": "heldout-bari-03",
+  "policy": "NCD-100.1-v1",
+  "service": "GASTRIC_BALLOON",
+  "visit_date": "2026-09-16",
+  "choices": {
+   "bmi": "35",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "balloon"
+  },
+  "instructions": [
+   "BMI 35.0 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an intragastric balloon."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Bariatric eval - F\nS: Requests an intragastric balloon. Completed a 6-month medically supervised weight-loss program and regained the weight. Prefers a non-surgical, endoscopic option.\nPMH: hypertension on two medicines\nMeds: losartan 50 mg qd, hydrochlorothiazide 12.5 mg qd\nAll: NKDA\nSH: retail store manager, married, 2 kids, no tobacco, EtOH rare\nFH: noncontributory\nO: BMI 35.0 kg/m2. NAD. Heart RRR. Lungs CTAB. Abd soft, NT, no hernia.\nA: Obesity, HTN on 2 agents; interested in intragastric balloon.\nP:\n- Refer to bariatric endoscopy/GI for consultation re: intragastric balloon\n- Psych eval\n- Labs: CBC, CMP\n- Continue losartan and HCTZ\n- RTC after consult",
+  "evidence": [
+   "BMI 35.0 kg/m2",
+   "hypertension on two medicines",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an intragastric balloon."
+  ]
+ },
+ {
+  "id": "heldout-bari-04",
+  "policy": "NCD-100.1-v1",
+  "service": "SLEEVE_OPEN",
+  "visit_date": "2026-11-09",
+  "choices": {
+   "bmi": "weight_only",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "open_sleeve"
+  },
+  "instructions": [
+   "Give only weight 121 kg and height 1.70 m; do not state a BMI.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an open sleeve gastrectomy."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": [
+    "BMI must be computed (41.9); the contract does not compute BMI"
+   ]
+  },
+  "note": "BARIATRIC CLINIC\nPatient: adult male.\nReason for visit: requests an open sleeve gastrectomy.\nHistory: He completed a 6-month medically supervised weight-loss program and regained the weight. He has done his own reading and attended our seminar.\nPast medical history: hypertension on two medicines (lisinopril and chlorthalidone).\nAllergies: morphine (itching).\nSocial: long-time city bus driver, divorced, two sons, never smoker, alcohol occasionally.\nFamily history: noncontributory.\nPhysical exam: weight 121 kg, height 1.70 m. No acute distress. Heart regular rhythm. Lungs clear. Abdomen soft, nontender, no hernia. No edema.\nAssessment: obesity with hypertension; requesting open sleeve gastrectomy.\nPlan: referral to bariatric surgery; pre-operative psychological evaluation; CBC, CMP and vitamin B12; continue lisinopril and chlorthalidone; follow up after surgical consultation.",
+  "evidence": [
+   "weight 121 kg, height 1.70 m",
+   "hypertension on two medicines",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "requests an open sleeve gastrectomy"
+  ]
+ },
+ {
+  "id": "heldout-bari-05",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-10-07",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 38.1 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Woman seen for bariatric surgery evaluation. She requests laparoscopic adjustable gastric banding. She completed a 6-month medically supervised weight-loss program and regained the weight. She is aware that banding needs regular adjustment visits.\n\nMedical history: hypertension on two medicines, amlodipine 10 mg daily and valsartan 160 mg daily. No other daily medicines. Allergic to adhesive tape.\n\nShe is a payroll specialist, lives with her husband, does not smoke, and drinks wine once or twice a month.\n\nExam: BMI 38.1 kg/m2. Pleasant. Heart regular. Lungs clear. Abdomen soft, nontender, no hernias.\n\nAssessment: obesity with hypertension; requesting adjustable gastric banding.\n\nPlan: refer to bariatric surgery for consultation; psychological evaluation; pre-op labs (CBC, CMP, ferritin); continue current antihypertensives; return after the surgical visit.",
+  "evidence": [
+   "BMI 38.1 kg/m2",
+   "hypertension on two medicines",
+   "She completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "She requests laparoscopic adjustable gastric banding."
+  ]
+ },
+ {
+  "id": "heldout-bari-06",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-11-22",
+  "choices": {
+   "bmi": "35",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 35.0 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "CC: bariatric surgery evaluation\n\nHPI: Male. Completed a 6-month medically supervised weight-loss program and regained the weight. Requests laparoscopic Roux-en-Y gastric bypass. He has spoken with a friend who had the procedure.\n\nPMH: type 2 diabetes treated with metformin.\nMeds: metformin 500 mg twice daily.\nAllergies: NKDA.\nSocial: IT help desk technician, married, one son, never smoker, alcohol rarely.\nVaccines: influenza and COVID up to date.\n\nExam: BMI 35.0 kg/m2. NAD. Heart RRR. Lungs clear. Abdomen soft, nontender, no hernias.\n\nA/P:\n1. Obesity, requests Roux-en-Y gastric bypass - referral to bariatric surgery; psychological evaluation; labs CBC, CMP, B12, folate.\n2. Type 2 diabetes - continue metformin.\nFollow up after surgical consult.",
+  "evidence": [
+   "BMI 35.0 kg/m2",
+   "type 2 diabetes treated with metformin",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ },
+ {
+  "id": "heldout-bari-07",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-11-17",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 44.0 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "BARIATRIC SURGERY CONSULT REQUEST - female\n\nHistory: She completed a 6-month medically supervised weight-loss program and regained the weight. She requests laparoscopic adjustable gastric banding and prefers an adjustable procedure.\nMedical problems: obstructive sleep apnea on CPAP, nightly use.\nMedications: none.\nAllergies: none known.\nSocial: preschool teacher, married, two children, never smoker, no alcohol.\nFamily: parents living.\n\nExam: BMI 44.0 kg/m2. Comfortable. Oropharynx clear. Lungs clear. Heart regular. Abdomen soft, nontender, no hernia.\n\nAssessment: obesity with obstructive sleep apnea; interested in adjustable gastric banding.\n\nPlan:\n- Referral to bariatric surgery.\n- Psychological evaluation.\n- Pre-operative labs: CBC, CMP.\n- Continue CPAP; bring machine settings to surgical visit.\n- Return after consultation.",
+  "evidence": [
+   "BMI 44.0 kg/m2",
+   "obstructive sleep apnea on CPAP",
+   "She completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "She requests laparoscopic adjustable gastric banding"
+  ]
+ },
+ {
+  "id": "heldout-bari-08",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-11-16",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 38.5 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "S: M here for bariatric surgery eval. Completed a 6-month medically supervised weight-loss program and regained the weight. Requests laparoscopic Roux-en-Y gastric bypass.\nPMH: hypertension on two medicines\nMeds: metoprolol succinate 50 mg qd, lisinopril 20 mg qd\nAll: sulfa\nSH: construction estimator, married, 3 kids, no tobacco, EtOH 1-2 beers/wk\nFH: noncontributory\nO: BMI 38.5 kg/m2. NAD. CV RRR. Lungs CTAB. Abd soft, NT, no hernia.\nA/P:\n- Obesity, requests RYGB: refer to bariatric surgery; psych eval; labs CBC, CMP, iron studies, B12.\n- HTN on 2 meds: continue metoprolol and lisinopril.\n- RTC after surgical consult.",
+  "evidence": [
+   "BMI 38.5 kg/m2",
+   "hypertension on two medicines",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ },
+ {
+  "id": "heldout-bari-09",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-11-25",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 36.9 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Bariatric evaluation, female.\n\nShe presents to discuss surgery. She requests laparoscopic adjustable gastric banding. She completed a 6-month medically supervised weight-loss program and regained the weight.\n\nPast medical history: type 2 diabetes treated with metformin.\nMedications: metformin 1000 mg twice daily.\nAllergies: amoxicillin.\nSocial: hospital pharmacy buyer, single, lives with her mother, never smoker, no alcohol.\n\nExam: BMI 36.9 kg/m2. Well appearing. Heart regular. Lungs clear. Abdomen soft, nontender, no hernias. Feet without lesions.\n\nAssessment: obesity and type 2 diabetes; requests adjustable gastric banding.\n\nPlan: refer to bariatric surgery; psychological evaluation; CBC and CMP; continue metformin; return after surgical consultation.",
+  "evidence": [
+   "BMI 36.9 kg/m2",
+   "type 2 diabetes treated with metformin",
+   "She completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "She requests laparoscopic adjustable gastric banding."
+  ]
+ },
+ {
+  "id": "heldout-bari-10",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-09-10",
+  "choices": {
+   "bmi": "history_trap",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI today 49.6 kg/m2; mention that two years ago the BMI was 33.1.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: evaluation for bariatric surgery.\n\nMale patient. BMI today 49.6 kg/m2; two years ago the BMI was 33.1. He completed a 6-month medically supervised weight-loss program and regained the weight. He requests laparoscopic adjustable gastric banding.\n\nPMH: type 2 diabetes treated with metformin.\nMedications: metformin 1000 mg twice daily.\nAllergies: NKDA.\nSocial: works as a security guard on rotating shifts, married, never smoker, rare alcohol.\nFamily: noncontributory.\n\nExam: No acute distress. Heart regular. Lungs clear. Abdomen soft, nontender, no hernia.\n\nAssessment: obesity with type 2 diabetes; requests adjustable gastric banding.\n\nPlan:\n1. Referral to bariatric surgery for consultation.\n2. Pre-operative psychological evaluation.\n3. Labs: CBC, CMP.\n4. Continue metformin.\n5. Follow up after surgical visit.",
+  "evidence": [
+   "BMI today 49.6 kg/m2; two years ago the BMI was 33.1.",
+   "type 2 diabetes treated with metformin",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "He requests laparoscopic adjustable gastric banding."
+  ]
+ },
+ {
+  "id": "heldout-bari-11",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-24",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 42.5 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "BARIATRIC EVALUATION\nFemale.\nHPI: Requests laparoscopic Roux-en-Y gastric bypass. Completed a 6-month medically supervised weight-loss program and regained the weight. Has support from her sister, who will help after surgery.\nPMH: obstructive sleep apnea on CPAP.\nMeds: none besides CPAP.\nAllergies: NKDA.\nSocial: customer service representative, works from home; single; never smoker; alcohol rarely.\nVaccines: up to date.\nExam: BMI 42.5 kg/m2. NAD. Heart RRR. Lungs clear. Abdomen soft, nontender, no hernias.\nAssessment: obesity with obstructive sleep apnea; requests gastric bypass.\nPlan: refer to bariatric surgeon; psychological evaluation; labs CBC, CMP, ferritin, B12; continue CPAP nightly; follow up after consultation.",
+  "evidence": [
+   "BMI 42.5 kg/m2",
+   "obstructive sleep apnea on CPAP",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ },
+ {
+  "id": "heldout-bari-12",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-09-15",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 39.3 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Man presenting for a bariatric surgery evaluation. He requests laparoscopic adjustable gastric banding. He completed a 6-month medically supervised weight-loss program and regained the weight.\n\nHis medical history is hypertension on two medicines: losartan 100 mg daily and amlodipine 5 mg daily. Allergic to ACE inhibitors (cough with lisinopril in the past). He works as a sound engineer, is married, does not smoke and drinks socially. Family history noncontributory.\n\nOn examination, BMI 39.3 kg/m2. He is in no distress. Heart regular. Lungs clear. Abdomen soft and nontender without hernias.\n\nAssessment: obesity with hypertension, requesting adjustable gastric banding.\n\nPlan: refer to bariatric surgery; psychological evaluation; CBC and CMP; continue losartan and amlodipine; return after surgical consultation.",
+  "evidence": [
+   "BMI 39.3 kg/m2",
+   "hypertension on two medicines",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "He requests laparoscopic adjustable gastric banding."
+  ]
+ },
+ {
+  "id": "heldout-bari-13",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-09-22",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 42.0 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Bariatric surgery eval - female\nS: Completed a 6-month medically supervised weight-loss program and regained the weight. Requests laparoscopic Roux-en-Y gastric bypass.\nPMH: obstructive sleep apnea on CPAP\nMeds: none daily\nAll: latex\nSH: daycare owner, married, 2 kids, no tobacco, wine 1x/month\nFH: parents living\nO: BMI 42.0 kg/m2. NAD. Oropharynx clear. Lungs CTAB. CV RRR. Abd soft, NT, no hernia.\nA: Obesity w/ OSA on CPAP; requests RYGB.\nP:\n- Refer bariatric surgery\n- Psych eval\n- Labs: CBC, CMP, ferritin, B12, folate\n- Continue CPAP\n- RTC after surgical consult",
+  "evidence": [
+   "BMI 42.0 kg/m2",
+   "obstructive sleep apnea on CPAP",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ },
+ {
+  "id": "heldout-bari-14",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-03",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 43.2 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: weight-loss surgery evaluation.\n\nMale. Requests laparoscopic Roux-en-Y gastric bypass. He completed a 6-month medically supervised weight-loss program and regained the weight. He understands the need for lifelong vitamins and follow-up after bypass.\n\nPast medical history: type 2 diabetes treated with metformin.\nMedications: metformin ER 2000 mg daily.\nAllergies: none known.\nSocial: pharmacy delivery driver, married, never smoker, occasional beer.\n\nExam: BMI 43.2 kg/m2. Pleasant. Heart RRR. Lungs clear. Abdomen soft, nontender, no hernia. Feet without ulcers.\n\nAssessment: obesity, type 2 diabetes on metformin, requesting gastric bypass.\n\nPlan: referral to bariatric surgery; psychological evaluation; pre-operative labs (CBC, CMP, B12, folate); continue metformin; follow up after surgical consultation.",
+  "evidence": [
+   "BMI 43.2 kg/m2",
+   "type 2 diabetes treated with metformin",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ },
+ {
+  "id": "heldout-bari-15",
+  "policy": "NCD-100.1-v1",
+  "service": "GASTRIC_BALLOON",
+  "visit_date": "2026-11-05",
+  "choices": {
+   "bmi": "weight_only",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "balloon"
+  },
+  "instructions": [
+   "Give only weight 121 kg and height 1.70 m; do not state a BMI.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an intragastric balloon."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": [
+    "BMI must be computed (41.9); the contract does not compute BMI"
+   ]
+  },
+  "note": "BARIATRIC CLINIC NOTE\nFemale.\nReason: requests an intragastric balloon.\nHPI: She completed a 6-month medically supervised weight-loss program and regained the weight. She would like a non-surgical option and has read about the balloon.\nPMH: type 2 diabetes treated with metformin.\nMedications: metformin 1000 mg twice daily.\nAllergies: NKDA.\nSocial: hotel front desk manager, married, one daughter, never smoker, no alcohol.\nExam: Weight 121 kg, height 1.70 m. No distress. Heart regular. Lungs clear. Abdomen soft, nontender, no hernia.\nAssessment: obesity with type 2 diabetes; requests intragastric balloon.\nPlan: referral to bariatric endoscopy for balloon consultation; psychological evaluation; CBC and CMP; continue metformin; return after consultation.",
+  "evidence": [
+   "Weight 121 kg, height 1.70 m.",
+   "type 2 diabetes treated with metformin",
+   "She completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "requests an intragastric balloon"
+  ]
+ },
+ {
+  "id": "heldout-bari-16",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-11-04",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 48.1 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Bariatric surgery evaluation.\n\nHe is here to discuss weight-loss surgery and requests laparoscopic adjustable gastric banding. He completed a 6-month medically supervised weight-loss program and regained the weight. He is motivated and his wife plans to attend the surgical consult with him.\n\nPMH: hypertension on two medicines.\nMedications: lisinopril 40 mg daily, hydrochlorothiazide 25 mg daily.\nAllergies: none known.\nSocial: auto parts sales, married, never smoker, beer on weekends.\nFamily history: noncontributory.\n\nExam: BMI 48.1 kg/m2. No acute distress. Heart regular. Lungs clear. Abdomen soft, nontender, no hernias.\n\nAssessment/plan: obesity with hypertension; requests adjustable gastric banding. Refer to bariatric surgery. Psychological evaluation. CBC, CMP. Continue lisinopril and hydrochlorothiazide. Follow up after consultation.",
+  "evidence": [
+   "BMI 48.1 kg/m2",
+   "hypertension on two medicines",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "requests laparoscopic adjustable gastric banding"
+  ]
+ },
+ {
+  "id": "heldout-bari-17",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-09-24",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 45.7 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "S: F presents for bariatric surgery evaluation. Requests laparoscopic adjustable gastric banding. Completed a 6-month medically supervised weight-loss program and regained the weight.\nPMH: type 2 diabetes treated with metformin\nMeds: metformin 850 mg BID\nAll: NKDA\nSH: bank teller, married, 1 son, no tobacco, no EtOH\nFH: noncontributory\nVaccines: flu shot this season\nO: BMI 45.7 kg/m2. NAD. CV RRR. Lungs CTAB. Abd soft, NT, no hernia. Ext no edema.\nA: Obesity; T2DM on metformin; requests adjustable gastric banding.\nP:\n- Refer bariatric surgery consult\n- Psych eval\n- Labs: CBC, CMP\n- Continue metformin\n- RTC after surgical consult",
+  "evidence": [
+   "BMI 45.7 kg/m2",
+   "type 2 diabetes treated with metformin",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ]
+ },
+ {
+  "id": "heldout-bari-18",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-21",
+  "choices": {
+   "bmi": "history_trap",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI today 40.0 kg/m2; mention that two years ago the BMI was 33.1.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "BARIATRIC SURGERY EVALUATION\nMale.\nWeight history: BMI today 40.0 kg/m2; two years ago the BMI was 33.1.\nHe completed a 6-month medically supervised weight-loss program and regained the weight. He requests laparoscopic Roux-en-Y gastric bypass.\nPMH: obstructive sleep apnea on CPAP.\nMedications: none other than CPAP.\nAllergies: NKDA.\nSocial: high school music teacher, married, two children, never smoker, rare alcohol.\nFamily history: noncontributory.\nExam: Alert, no distress. Heart regular. Lungs clear. Abdomen soft, nontender, no hernia.\nAssessment: obesity with obstructive sleep apnea; requests gastric bypass.\nPlan:\n- Refer to bariatric surgery for consultation.\n- Pre-operative psychological evaluation.\n- Labs: CBC, CMP, ferritin, B12.\n- Continue CPAP.\n- Follow up after surgical visit.",
+  "evidence": [
+   "BMI today 40.0 kg/m2; two years ago the BMI was 33.1.",
+   "obstructive sleep apnea on CPAP",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "He requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ },
+ {
+  "id": "heldout-bari-19",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-09-17",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "never",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 39.6 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "The patient has never tried a diet, exercise or medicine program for weight loss.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false
+   },
+   "hard": []
+  },
+  "note": "Woman seen to discuss bariatric surgery. She requests laparoscopic Roux-en-Y gastric bypass. She has never tried a diet, exercise or medicine program for weight loss.\n\nMedical history: hypertension on two medicines, lisinopril 20 mg daily and amlodipine 10 mg daily. Allergic to penicillin.\n\nSocial: works as a court reporter, married, one son, never smoker, drinks wine occasionally.\nFamily history: noncontributory.\n\nExam: BMI 39.6 kg/m2. No distress. Heart regular. Lungs clear. Abdomen soft, nontender, no hernia.\n\nAssessment: obesity with hypertension, requesting Roux-en-Y gastric bypass.\n\nPlan: discussed the request in detail; referral to bariatric surgery for consultation; psychological evaluation; CBC and CMP; continue lisinopril and amlodipine; return after consultation.",
+  "evidence": [
+   "BMI 39.6 kg/m2",
+   "hypertension on two medicines",
+   "She has never tried a diet, exercise or medicine program for weight loss.",
+   "She requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ },
+ {
+  "id": "heldout-bari-20",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-09-09",
+  "choices": {
+   "bmi": "low",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 34.6 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C1"
+   ],
+   "truth": {
+    "C1": false,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  },
+  "note": "Reason for visit: bariatric surgery evaluation.\nSex: male.\nHPI: Requests laparoscopic Roux-en-Y gastric bypass. He completed a 6-month medically supervised weight-loss program and regained the weight. He attended the information seminar with his partner.\nPMH: obstructive sleep apnea on CPAP.\nMedications: none daily.\nAllergies: shellfish.\nSocial: chef at a hotel restaurant, lives with partner, never smoker, wine on weekends.\nVaccines: up to date.\nExam: BMI 34.6 kg/m2. NAD. Heart RRR. Lungs clear. Abdomen soft, nontender, no hernia.\nAssessment: obesity with obstructive sleep apnea; requests gastric bypass.\nPlan: referral to bariatric surgery; psychological evaluation; labs CBC, CMP, B12; continue CPAP; follow up after consultation.",
+  "evidence": [
+   "BMI 34.6 kg/m2",
+   "obstructive sleep apnea on CPAP",
+   "He completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ]
+ }
+]

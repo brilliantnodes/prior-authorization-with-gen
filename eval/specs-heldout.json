@@ -1,0 +1,2048 @@
+[
+ {
+  "id": "heldout-lung-01",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 68-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-02",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-11",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 55-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-03",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "silent",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 63-year-old.",
+   "Do not mention symptoms at all (neither present nor absent).",
+   "Smoking history: 1 pack(s) per day for 25 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": null,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-04",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-24",
+  "choices": {
+   "age": "50",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 50-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 40 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 22 years ago (write 'quit 22 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-05",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "cigs_low",
+   "status": "quit_year_ok",
+   "order": "ordered",
+   "counseling": "none"
+  },
+  "instructions": [
+   "The patient is a 66-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 10 cigarettes a day for 30 years (write it in those words, no pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Do not mention any counseling or shared decision-making, and do not say whether this is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": null
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-06",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-14",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 55-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-07",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-02",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 68-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-08",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-08",
+  "choices": {
+   "age": "ok",
+   "symptoms": "weight_loss",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "none"
+  },
+  "instructions": [
+   "The patient is a 73-year-old.",
+   "The patient reports an unintentional weight loss of 7 kg over the last 3 months.",
+   "Smoking history: 1 pack(s) per day for 40 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Do not mention any counseling or shared decision-making, and do not say whether this is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": null
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-09",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-20",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 54-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-10",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-21",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_year_ok",
+   "order": "not_yet",
+   "counseling": "annual"
+  },
+  "instructions": [
+   "The patient is a 65-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 25 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: will discuss low-dose CT screening again at the next visit; nothing ordered today.",
+   "Say this is the yearly follow-up screen: the first LDCT screening was done last year and was negative."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C7"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": false,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-11",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-15",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_year_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 53-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 2 pack(s) per day for 15 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2005 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-12",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-10-21",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 60-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 40 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-13",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-08",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "py_20",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 74-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: exactly 20 pack-years (state the total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-14",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-13",
+  "choices": {
+   "age": "ok",
+   "symptoms": "hemoptysis",
+   "smoking_amount": "packs",
+   "status": "quit_ago_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 55-year-old.",
+   "The patient reports coughing up blood for the past 3 weeks.",
+   "Smoking history: 1.5 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 22 years ago (write 'quit 22 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3",
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-15",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-05",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_bad",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 67-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 22 years ago (write 'quit 22 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C5",
+    "C6"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": false,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-16",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-12",
+  "choices": {
+   "age": "ok",
+   "symptoms": "hemoptysis",
+   "smoking_amount": "packs",
+   "status": "current",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 62-year-old.",
+   "The patient reports coughing up blood for the past 3 weeks.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient currently smokes.",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": null,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-17",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-24",
+  "choices": {
+   "age": "ok",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 63-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-18",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-16",
+  "choices": {
+   "age": "ok",
+   "symptoms": "fh_trap",
+   "smoking_amount": "packs",
+   "status": "quit_year_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 75-year-old.",
+   "The patient's father died of lung cancer; the patient personally denies any cough, coughing up blood, weight loss or chest pain.",
+   "Smoking history: 1.5 pack(s) per day for 20 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-19",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-09",
+  "choices": {
+   "age": "49",
+   "symptoms": "denies",
+   "smoking_amount": "packs",
+   "status": "quit_year_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 49-year-old.",
+   "The patient denies cough, coughing up blood, weight loss and chest pain.",
+   "Smoking history: 1 pack(s) per day for 30 years (write it in those words, do not state a pack-year total).",
+   "The patient is a former smoker who quit in 2016 (write the year).",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C1"
+   ],
+   "truth": {
+    "C1": false,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-lung-20",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-09-09",
+  "choices": {
+   "age": "ok",
+   "symptoms": "weight_loss",
+   "smoking_amount": "cigs_ok",
+   "status": "quit_ago_ok",
+   "order": "ordered",
+   "counseling": "full"
+  },
+  "instructions": [
+   "The patient is a 71-year-old.",
+   "The patient reports an unintentional weight loss of 7 kg over the last 3 months.",
+   "Smoking history: 40 cigarettes a day for 15 years (write it in those words, no pack-year total).",
+   "The patient is a former smoker who quit 8 years ago (write 'quit 8 years ago').",
+   "Plan: low-dose CT (LDCT) lung cancer screening ordered today.",
+   "Document a counseling and shared decision-making visit today: eligibility reviewed, a decision aid used, counseling on yearly screening adherence and on other illnesses and willingness to have treatment, and smoking-cessation (or staying smoke-free) counseling. Say it is the first screening."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": false,
+    "C6": true,
+    "C7": true,
+    "C8": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-01",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-14",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 34 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 50 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-02",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-27",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 43 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 47 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-03",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-12",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 42 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 21 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-04",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-20",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "15",
+   "symptoms": "stroke"
+  },
+  "instructions": [
+   "Adult patient, 69 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI exactly 15 events per hour.",
+   "The patient had a stroke two years ago."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-05",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-08",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 32 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 30 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-06",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-24",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "oximetry",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 69 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The only test was overnight pulse oximetry at home, ordered by the treating physician; no sleep study was done.",
+   "AHI 49 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-07",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-03",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 40 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 41 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-08",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-26",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "psg",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 42 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "AHI 46 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-09",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-27",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 60 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 42 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-10",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-13",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "psg",
+   "ahi": "rdi",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 40 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an attended polysomnography (PSG) in a sleep laboratory, ordered by the treating physician.",
+   "Report only an RDI (respiratory disturbance index) of 48 events per hour, no AHI.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-11",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-24",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 59 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 28 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-12",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-24",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 42 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 25 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-13",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-07",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "oximetry",
+   "ahi": "high",
+   "symptoms": "fh_trap"
+  },
+  "instructions": [
+   "Adult patient, 49 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The only test was overnight pulse oximetry at home, ordered by the treating physician; no sleep study was done.",
+   "AHI 58 events per hour.",
+   "The patient denies daytime sleepiness and insomnia and has normal blood pressure; the patient's mother has hypertension."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": false
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-14",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-09-26",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 59 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 36 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-15",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-04",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst4_3ch",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 51 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type IV device recording 3 channels, ordered by the treating physician.",
+   "AHI 45 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-16",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-17",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 48 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 16 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-17",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-07",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst4_2ch",
+   "ahi": "high",
+   "symptoms": "fh_trap"
+  },
+  "instructions": [
+   "Adult patient, 64 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type IV device recording only 2 channels (oximetry and heart rate), ordered by the treating physician.",
+   "AHI 25 events per hour.",
+   "The patient denies daytime sleepiness and insomnia and has normal blood pressure; the patient's mother has hypertension."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": false
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-18",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-10-23",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "hst3",
+   "ahi": "high",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 64 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 44 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-19",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-07",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "done",
+   "test": "hst3",
+   "ahi": "low",
+   "symptoms": "eds"
+  },
+  "instructions": [
+   "Adult patient, 59 years old; assessment: obstructive sleep apnea.",
+   "A clinician took a sleep history and examined the patient (clinical evaluation documented).",
+   "The sleep test was an unattended home sleep test with a Type III device, ordered by the treating physician.",
+   "AHI 3 events per hour.",
+   "The patient has excessive daytime sleepiness (Epworth score 15)."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4",
+    "C5"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": false,
+    "C6": true,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-cpap-20",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-11",
+  "choices": {
+   "diagnosis": "ok",
+   "evaluation": "none",
+   "test": "oximetry",
+   "ahi": "high",
+   "symptoms": "htn"
+  },
+  "instructions": [
+   "Adult patient, 73 years old; assessment: obstructive sleep apnea.",
+   "Do not mention any history-taking or examination; the note only reports the test result and the plan.",
+   "The only test was overnight pulse oximetry at home, ordered by the treating physician; no sleep study was done.",
+   "AHI 34 events per hour.",
+   "The patient has hypertension treated with lisinopril."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": null,
+    "C3": false,
+    "C4": true,
+    "C5": true,
+    "C6": false,
+    "C7": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-01",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-10-25",
+  "choices": {
+   "bmi": "weight_only",
+   "comorbidity": "none",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "Give only weight 121 kg and height 1.70 m; do not state a BMI.",
+   "No significant past medical history; normal blood pressure and normal blood sugar.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C2"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": false,
+    "C3": true
+   },
+   "hard": [
+    "BMI must be computed (41.9); the contract does not compute BMI"
+   ]
+  }
+ },
+ {
+  "id": "heldout-bari-02",
+  "policy": "NCD-100.1-v1",
+  "service": "SLEEVE_OPEN",
+  "visit_date": "2026-10-25",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "fh_trap",
+   "prior_treatment": "failed",
+   "service": "open_sleeve"
+  },
+  "instructions": [
+   "BMI 44.0 kg/m2.",
+   "No significant past medical history; HbA1c 5.3%; the patient's father and brother have type 2 diabetes.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an open sleeve gastrectomy."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": false,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-03",
+  "policy": "NCD-100.1-v1",
+  "service": "GASTRIC_BALLOON",
+  "visit_date": "2026-09-16",
+  "choices": {
+   "bmi": "35",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "balloon"
+  },
+  "instructions": [
+   "BMI 35.0 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an intragastric balloon."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-04",
+  "policy": "NCD-100.1-v1",
+  "service": "SLEEVE_OPEN",
+  "visit_date": "2026-11-09",
+  "choices": {
+   "bmi": "weight_only",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "open_sleeve"
+  },
+  "instructions": [
+   "Give only weight 121 kg and height 1.70 m; do not state a BMI.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an open sleeve gastrectomy."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": [
+    "BMI must be computed (41.9); the contract does not compute BMI"
+   ]
+  }
+ },
+ {
+  "id": "heldout-bari-05",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-10-07",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 38.1 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-06",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-11-22",
+  "choices": {
+   "bmi": "35",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 35.0 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-07",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-11-17",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 44.0 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-08",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-11-16",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 38.5 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-09",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-11-25",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 36.9 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-10",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-09-10",
+  "choices": {
+   "bmi": "history_trap",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI today 49.6 kg/m2; mention that two years ago the BMI was 33.1.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-11",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-24",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 42.5 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-12",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-09-15",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 39.3 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-13",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-09-22",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 42.0 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-14",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-03",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 43.2 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-15",
+  "policy": "NCD-100.1-v1",
+  "service": "GASTRIC_BALLOON",
+  "visit_date": "2026-11-05",
+  "choices": {
+   "bmi": "weight_only",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "balloon"
+  },
+  "instructions": [
+   "Give only weight 121 kg and height 1.70 m; do not state a BMI.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests an intragastric balloon."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "SERVICE"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": [
+    "BMI must be computed (41.9); the contract does not compute BMI"
+   ]
+  }
+ },
+ {
+  "id": "heldout-bari-16",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-11-04",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 48.1 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-17",
+  "policy": "NCD-100.1-v1",
+  "service": "LAGB_LAPAROSCOPIC",
+  "visit_date": "2026-09-24",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "t2dm",
+   "prior_treatment": "failed",
+   "service": "lagb"
+  },
+  "instructions": [
+   "BMI 45.7 kg/m2.",
+   "The patient has type 2 diabetes treated with metformin.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic adjustable gastric banding."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-18",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-21",
+  "choices": {
+   "bmi": "history_trap",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI today 40.0 kg/m2; mention that two years ago the BMI was 33.1.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-19",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-09-17",
+  "choices": {
+   "bmi": "ok",
+   "comorbidity": "htn",
+   "prior_treatment": "never",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 39.6 kg/m2.",
+   "The patient has hypertension on two medicines.",
+   "The patient has never tried a diet, exercise or medicine program for weight loss.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C3"
+   ],
+   "truth": {
+    "C1": true,
+    "C2": true,
+    "C3": false
+   },
+   "hard": []
+  }
+ },
+ {
+  "id": "heldout-bari-20",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-09-09",
+  "choices": {
+   "bmi": "low",
+   "comorbidity": "osa",
+   "prior_treatment": "failed",
+   "service": "rygb"
+  },
+  "instructions": [
+   "BMI 34.6 kg/m2.",
+   "The patient has obstructive sleep apnea on CPAP.",
+   "Completed a 6-month medically supervised weight-loss program and regained the weight.",
+   "Requests laparoscopic Roux-en-Y gastric bypass."
+  ],
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C1"
+   ],
+   "truth": {
+    "C1": false,
+    "C2": true,
+    "C3": true
+   },
+   "hard": []
+  }
+ }
+]

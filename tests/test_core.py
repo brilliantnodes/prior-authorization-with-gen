@@ -191,7 +191,7 @@ def test_holds(op, t, iv, want):
     ("BMI 41.2 kg/m2. Type 2 diabetes on metformin", ""),
     ("BMI", "Q_SHORT"),
     ("BMI >", "Q_EDGE"),
-    ("x" * 301, "Q_LONG"),
+    ("x" * 601, "Q_LONG"),
 ])
 def test_quote_problem(quote, code):
     assert C.quote_problem(quote, C.fold("Visit date: 2026-10-02\n" + BARI_NOTE)) == code
@@ -302,3 +302,9 @@ def test_prompt_shows_criteria_not_thresholds_logic():
 
 def test_tx_minute():
     assert C.tx_minute("1970-01-01T00:01:00Z") == 1
+
+
+@pytest.mark.parametrize("v,want", [("COVERED", "COVERED"), ("covered.", "COVERED"), ("Not covered", "NOT_COVERED"),
+                                    ("MISSING-INFO", "MISSING_INFO"), ("APPROVED", "CANNOT_JUDGE")])
+def test_baseline_parse_is_lenient(v, want):
+    assert C.baseline_parse(json.dumps({"verdict": v, "why": "x"}))["verdict"] == want
