@@ -1,0 +1,88 @@
+2026-12-16 09:13:12 lung: deployed 0xa8ebfc908333c40eF574088C704d293a51Dab410 (ACCEPTED)
+2026-12-16 09:13:14 lung create_plan: signed EVM tx 0x620ecb3bd225481bff2b3cf20c6a4a02627b3b881044b5038040f88525e6e147 handed to the node
+2026-12-16 09:13:21 lung add_policy: signed EVM tx 0xdc5b91511b08a2ba890f541493532a209683241525ed827d0ab936e937c2f516 handed to the node
+2026-12-16 09:13:26 bari: deployed 0x31b394cd0fd164147121f3672B7002Ed749c20b1 (ACCEPTED)
+2026-12-16 09:13:27 bari create_plan: signed EVM tx 0x0e195cebac5748c0013e31ca2a0384c11e8316744c88964d7f4ba699feb8307e handed to the node
+2026-12-16 09:13:33 lung add_provider: signed EVM tx 0xc5f57898c944258c672b24bc4d28a577129e838300ebe302d3f3202483c91105 handed to the node
+2026-12-16 09:13:35 bari add_policy: signed EVM tx 0xfc974ff6d2fd76703adaf26e228ce6c9d89a433df98832c177788a118cf4a48d handed to the node
+2026-12-16 09:13:40 dev-lung-01 open: signed EVM tx 0x158be68e55579f044adf3bec934d55fec819def0a0fcc0a6a5defc8fa2f7c4b2 handed to the node
+2026-12-16 09:13:41 cpap: deployed 0xBf28E9b953e700a71063Ad314ffa37571C227cF1 (ACCEPTED)
+2026-12-16 09:13:42 cpap create_plan: signed EVM tx 0x9f0170162e392291c49ee058ba6d3bf8d3779c0b7b9d92858f49032627615a00 handed to the node
+2026-12-16 09:13:42 bari add_provider: signed EVM tx 0xd25bd2a642781cc7e09ff3f26bb808c0216236a501eed11b5e5ad482d94083ac handed to the node
+2026-12-16 09:13:47 dev-lung-01 review: signed EVM tx 0x7468535a637c87c6c3565f13f1ea9e51e5a0646e9900c20f09d23dd3605eae0b handed to the node
+2026-12-16 09:13:49 cpap add_policy: signed EVM tx 0x3f85d74b600fabee58c608d0bc6324b162ff9f60a23a18abfd052dd378ff7f7a handed to the node
+2026-12-16 09:13:50 dev-bari-01 open: signed EVM tx 0xbdb0781d9929f6d0feb7a9dee46200b03f5a206574841e43f4d4a36ab8818581 handed to the node
+2026-12-16 09:14:06 cpap add_provider: signed EVM tx 0xac9f6f8c243a5cd18f22d22e3a98e418dc98df7c77ed7e9a635d6b646429a0ed handed to the node
+2026-12-16 09:14:10 dev-bari-01 review: signed EVM tx 0x713de17a95605ade50f242497a3ff7bb5318cf97054c231072baa79afa855196 handed to the node
+2026-12-16 09:14:22 dev-cpap-01 open: signed EVM tx 0x6cef0a2fec3569f6619c096da59f6f2f5fa195fe8780d10cf5a6da01d118f054 handed to the node
+2026-12-16 09:14:23 dev-lung-01 PA-000001: COVERED [] (expected COVERED []) 37 s
+2026-12-16 09:14:24 dev-lung-01 baseline: signed EVM tx 0x452460c946676950130336b25454294ced13b23978e1e45aeee1ae8384dd2036 handed to the node
+2026-12-16 09:14:34 dev-cpap-01 review: signed EVM tx 0xd586eb0ad91f44fe9bae070b00304185e22d5315c53bf4daf39640325b90ac49 handed to the node
+2026-12-16 09:14:36 dev-lung-02 open: signed EVM tx 0x8bf7bc95e0b937347330bb57e543c87dd41c96fe567b6d384b3f29dd8e068105 handed to the node
+2026-12-16 09:14:52 dev-lung-02 review: signed EVM tx 0x72d7ae2bbbbcd5cdbf5f8a54fc36e4670df6eaaa365e4453e4c2ea220b245e4a handed to the node
+2026-12-16 09:14:58 dev-cpap-01 PA-000001: COVERED [] (expected COVERED []) 26 s
+2026-12-16 09:14:59 dev-cpap-01 baseline: signed EVM tx 0x3cfb94f086e8bbbfb4a4127ae832509f29eae9a360ba3f6c5637cf2b603c8e13 handed to the node
+2026-12-16 09:15:34 dev-lung-02 PA-000002: not accepted (UNDETERMINED)  (expected COVERED []) 43 s
+2026-12-16 09:15:34 dev-cpap-02 open: signed EVM tx 0xda88e3c7756fb6e7f5d45384bc78669515d0a0e007e401f7a227b05d5aea003f handed to the node
+2026-12-16 09:15:36 dev-lung-02 baseline: signed EVM tx 0xeed350661e100dc185f714a38a8be3e638035ee75e0e4069ea2eb44a0a08c7aa handed to the node
+2026-12-16 09:15:45 dev-cpap-02 review: signed EVM tx 0x80f7310ac30228a92ade6cf33cc13e1a8a0e854dc6f3e8eec36a37f7995a8cac handed to the node
+2026-12-16 09:15:48 dev-lung-03 open: signed EVM tx 0x53d516039e02311511effe23ecb961b2a9a3f4185e79e8ad453403a0f08a4861 handed to the node
+2026-12-16 09:15:59 dev-lung-03 review: signed EVM tx 0x7a57f48042ec6741b9b720ccd0a665ce8a135b89b2ce4c6bfadc05c5eb492e23 handed to the node
+2026-12-16 09:16:05 dev-cpap-02 PA-000002: COVERED [] (expected COVERED []) 21 s
+2026-12-16 09:16:06 dev-cpap-02 baseline: signed EVM tx 0xc5c62a9dbf997fd484f3fca4207257db754c6f08906e570c2fbefddae7e11a12 handed to the node
+2026-12-16 09:16:27 dev-cpap-03 open: signed EVM tx 0xd227fa067f4e2a7aa6c9e6bc6543cca65785cb3913db4e5692345e43c9a1ec8b handed to the node
+2026-12-16 09:16:47 dev-bari-01 PA-000001: COVERED [] (expected COVERED []) 158 s
+2026-12-16 09:16:49 dev-bari-01 baseline: signed EVM tx 0x1fa5d4f454d11ce33d07339e9dbc340ffbbcbeabc29440109af9f286c5e6ccdb handed to the node
+2026-12-16 09:16:56 dev-cpap-03 review: signed EVM tx 0xb2ccca29a4926233062a4d9db628bceda2c0ef1100322abb1ed24f055542e500 handed to the node
+2026-12-16 09:17:00 dev-bari-02 open: signed EVM tx 0xbf269fd818790a05573dfa6f68aba413f706d6c0fe6d11971e2fdeb26a21a3d8 handed to the node
+2026-12-16 09:17:02 dev-lung-03 PA-000003: COVERED [] (expected COVERED []) 65 s
+2026-12-16 09:17:04 dev-lung-03 baseline: signed EVM tx 0xb1e90a01e4fda4ad0320c4920577ab70f4b3e7794092a79631c8abe49dc0c99b handed to the node
+2026-12-16 09:17:13 dev-bari-02 review: signed EVM tx 0x358685460df23da8e92fa5fa6c1e8306fc08e7320b4e5a1ecdadd348a005b750 handed to the node
+2026-12-16 09:17:20 dev-lung-04 open: signed EVM tx 0x9422cea228fd678ff05af69dbdd616cd74dcb775200c1ad117496bef25424a56 handed to the node
+2026-12-16 09:17:23 dev-bari-02 PA-000002: COVERED [] (expected COVERED []) 11 s
+2026-12-16 09:17:24 dev-bari-02 baseline: signed EVM tx 0x7fe65a221df2cca42e0ac12284b28885c825b35bef2f846b0e161380fd86ea59 handed to the node
+2026-12-16 09:17:28 dev-lung-04 review: signed EVM tx 0x7373fde6f7877ec390b03cd161a798913f6eca693c2bd9b0ac614969f0b37751 handed to the node
+2026-12-16 09:17:38 dev-cpap-03 PA-000003: NOT_COVERED ['C4', 'C5'] (expected NOT_COVERED ['C4', 'C5']) 43 s
+2026-12-16 09:17:40 dev-cpap-03 baseline: signed EVM tx 0xb4c34d343af4c894ea6dccd0bee0d9220cd991e34c50bbfe91729bf60fbd19aa handed to the node
+2026-12-16 09:17:45 dev-bari-03 open: signed EVM tx 0x1d45fc3590030725487997e78b3c8727b2ec38b579a6d1df50f9089b0ead666d handed to the node
+2026-12-16 09:17:52 dev-bari-03 review: signed EVM tx 0xd34b6019f5534905513bc1381afba62e57918eac852414afd15b4a129757c34d handed to the node
+2026-12-16 09:17:56 dev-cpap-04 open: signed EVM tx 0x0b01c129da821f3ebe6e145e2d26c840fff735f1ce3fdb43f68572d25a6b41cf handed to the node
+2026-12-16 09:18:03 dev-cpap-04 review: signed EVM tx 0xc7a912eef03bc0c269e548fe21a412cfe14e4aeaa6df44b36c40ba23a8544ec1 handed to the node
+2026-12-16 09:18:11 dev-bari-03 PA-000003: COVERED [] (expected COVERED []) 21 s
+2026-12-16 09:18:12 dev-bari-03 baseline: signed EVM tx 0x8dcdc9b81c64c55d5a77f0aefcf02b7c1e3882ab28267486e313773bfb03939f handed to the node
+2026-12-16 09:18:23 dev-cpap-04 PA-000004: MISSING_INFO ['C2'] (expected MISSING_INFO ['C2']) 21 s
+2026-12-16 09:18:24 dev-bari-04 open: signed EVM tx 0x2a4ab3cee480868d60fe3ea2db5d61a71c05c5ae4a4efb91b45ba304b8075509 handed to the node
+2026-12-16 09:18:24 dev-cpap-04 baseline: signed EVM tx 0xdbb55e8117064e414a48514adf47da5ee0c863eeb9835e17350937b8efe580ce handed to the node
+2026-12-16 09:18:35 dev-bari-04 review: signed EVM tx 0x82e270992ef6032a5b530c6f92d272922d39bf8fb3369a9bf5a4745338906800 handed to the node
+2026-12-16 09:18:36 dev-cpap-05 open: signed EVM tx 0x3fba7f8e78b0e0d3d365ef8fdaaa20be88e4719ed335150799e28f2e602e2cc3 handed to the node
+2026-12-16 09:18:43 dev-lung-04 PA-000004: COVERED [] (expected COVERED []) 77 s
+2026-12-16 09:18:44 dev-cpap-05 review: signed EVM tx 0x0b1ef2f832605571d06c6fb5fe6e35f8b14a6d5b991a2db48d3e14aeffdc3a97 handed to the node
+2026-12-16 09:18:45 dev-lung-04 baseline: signed EVM tx 0x96dadd696fc8bf4ab9d2ca0a535c8f489450206bc0b169dc746686ab7008afff handed to the node
+2026-12-16 09:18:51 dev-bari-04 PA-000004: COVERED [] (expected COVERED []) 16 s
+2026-12-16 09:18:54 dev-bari-04 baseline: signed EVM tx 0x665666a3abc20225d43151a4bab4057ac7e2509cb1a4c318ab939f6597915495 handed to the node
+2026-12-16 09:18:57 dev-lung-05 open: signed EVM tx 0x59b20cb535a8e4b26e12352ce771fd3da4c3bfd66bf75f17685e4a54187f23a5 handed to the node
+2026-12-16 09:19:03 dev-cpap-05 PA-000005: COVERED [] (expected COVERED []) 20 s
+2026-12-16 09:19:04 dev-cpap-05 baseline: signed EVM tx 0x50ed1d5679779b9b2ec8f4bdff6ec5e2bdbf947ca6a3600ae4bc29290dff6a07 handed to the node
+2026-12-16 09:19:04 dev-lung-05 review: signed EVM tx 0x2b18dc05ad27cbaf3230866ba53f5c37ef75eaff7020d17f2c806806cc539182 handed to the node
+2026-12-16 09:19:05 dev-bari-05 open: signed EVM tx 0xbf00abbf6bf78ce0616b85f1e143838b82ece821c7697bd4615a60d70b1af5d0 handed to the node
+2026-12-16 09:19:12 dev-bari-05 review: signed EVM tx 0x1b8261e184ace645c385b812e6ceb1f9d8dc26a747e9e94bf68ef13f218f6304 handed to the node
+2026-12-16 09:19:16 dev-cpap-06 open: signed EVM tx 0x0c3b190c8889842c11bd3dc5c4b3d77028a65518f08881e58560df58d1176213 handed to the node
+2026-12-16 09:19:23 dev-cpap-06 review: signed EVM tx 0xf1cc1d09573d0a8c9cbdc778ccbcabc35c19282ca960cb80c5ba304fa85ecc38 handed to the node
+2026-12-16 09:19:31 dev-bari-05 PA-000005: NOT_COVERED ['C1'] (expected NOT_COVERED ['C1']) 20 s
+2026-12-16 09:19:32 dev-bari-05 baseline: signed EVM tx 0x415ded96de3770609b8aeed95ebb2058798755b3ee7eb5afedb7d2b0361b21b4 handed to the node
+2026-12-16 09:19:42 dev-cpap-06 PA-000006: MISSING_INFO ['C2'] (expected MISSING_INFO ['C2']) 20 s
+2026-12-16 09:19:43 dev-bari-06 open: signed EVM tx 0xcf7ccd6c58e992111aaf44e29b9199f75c4ec3fa541bcffa7ec868e96274cd6d handed to the node
+2026-12-16 09:19:44 dev-cpap-06 baseline: signed EVM tx 0xb54b6d89338b65d208c3ba88cb5751d4d0658acfef58ff610b28dd10d6f0fd19 handed to the node
+2026-12-16 09:19:51 dev-bari-06 review: signed EVM tx 0xe9b19aa81d4b8a1f0603d92dd907ac8cea42259f419fbf1f68bd114e91920354 handed to the node
+2026-12-16 09:19:58 dev-lung-05 PA-000005: COVERED [] (expected COVERED []) 55 s
+2026-12-16 09:20:00 dev-lung-05 baseline: signed EVM tx 0xf78334d4034da1ee1e0a9ee6563e319d933e34ee641b605e8725f932aa26b117 handed to the node
+2026-12-16 09:20:01 dev-bari-06 PA-000006: COVERED [] (expected COVERED []) 12 s
+2026-12-16 09:20:02 dev-bari-06 baseline: signed EVM tx 0xb54a208f55dfbc035ca5d46890ba8cff7b3559a26f0ccbe4cd3bc10d66339b9a handed to the node
+2026-12-16 09:20:07 dev-lung-06 open: signed EVM tx 0x5c715d219d1c05d4548c2d3a3f1e7643ef52ed3d5c30bac000a9e2fd8efc3e5c handed to the node
+2026-12-16 09:20:18 dev-lung-06 review: signed EVM tx 0x8b3e59706b75f6c17c60879114949e2909792ef3613c892d50d327565a1779a5 handed to the node
+2026-12-16 09:21:12 dev-lung-06 PA-000006: not accepted (UNDETERMINED)  (expected COVERED []) 55 s
+2026-12-16 09:21:14 dev-lung-06 baseline: signed EVM tx 0x69685cbe5e7a6600ed01bbcc196a69f9669685f8e2f5e0f84f3f8d561d20d0ed handed to the node
+2026-12-16 09:21:43 lung: 2 case(s) still OPEN; waiting for the review window
+2026-12-16 09:36:01 PA-000002 escalate: signed EVM tx 0xafb7140838b720b6d88557b4fd4d2e226023c956bf7f1c07f7ef122ada7a6dbe handed to the node
+2026-12-16 09:36:09 PA-000006 escalate: signed EVM tx 0x86cc8fbf2311e79df6dbd094c1d32bc986b9aa1aec9cc4ddd99c029a1673f429 handed to the node
+2026-12-16 09:36:36 done

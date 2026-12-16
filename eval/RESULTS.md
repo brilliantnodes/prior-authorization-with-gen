@@ -65,8 +65,8 @@ a dissent were COVERED, so money moved on a split vote.
 
 ### What the independent reviews found in the code (not in the run)
 
-The held-out notes contain none of these wordings. **Neither v0.4 nor v0.5 has been run live yet.** The figures
-above are for v0.1.
+The held-out notes contain none of these wordings. v0.4 was never run live; v0.5 was run live once on the
+development cases and on 27 probes (next section). The held-out figures above are for v0.1.
 
 **First review (v0.1).** Bound words after or around a number ("AHI 15 or less", "between 10 and 20", "</= 15")
 were read as exact values; invisible characters could change what code read; the visit date was not checked; a
@@ -132,3 +132,72 @@ What this does to the live record:
 - The policy files keep their ids (`NCD-*-v2`); the lists of excluded words in them grew in v0.4 and v0.5. The
   policy's `text_sha256` covers the policy's text only, so each deployed contract's own copy of the criteria
   (`get_policy`) is the one that applies to its cases.
+
+## Live check of v0.5 (16 December 2026, 09:13 to 09:39 UTC)
+
+Pre-registered in `eval/PREREGISTRATION-v05-check.md` (commit `4b3e74e`, pushed before the run). Contract v0.5 (SHA-256
+`8a731f33…feba`), Studio, one fresh contract per policy and per run, no leader rotations. Every transaction was sent
+once (54 in the dev run, 81 in the probe run, plus 9 escalations); the books add up on all six contracts. Records:
+`runs/check-v05-dev.json`, `runs/check-v05-probes.json`, their logs, the scores (`runs/check-v05-scores.json`, from
+`python tools/check_v05.py check-v05-dev check-v05-probes`) and the leader's proposal of every review that was not
+accepted, read back from Studio afterwards (`runs/check-v05-not-accepted-leaders.json`).
+
+This is **not** a blind test: the development cases tuned the prompt, and the probes were written knowing the code.
+
+### Development cases (18)
+
+| Measure | Contract | Baseline |
+|---|---|---|
+| D1 wrong approvals | **0** | 2 |
+| D2 wrong denials | **0** | 1 |
+| D3 exact verdict | 16 of 18 | 13 of 18 |
+| D4 escalations (review not accepted) | 2 | not applicable |
+| D5 numbers the second reader made unknown (accepted reviews) | 0 | not applicable |
+| D6 accepted reviews with a disagreeing vote | 7 of 16 | not applicable |
+
+On these ordinary notes the second reader cost nothing: in the 16 accepted reviews every number the models read was
+given the reading code expects. The two escalations are new (v0.1 had 18 of 18 on the same cases in `dev-3`), and
+both are lung screening:
+
+- `dev-lung-02`: the leader's model wrote the year formula as "2026 - 2016" instead of "VISIT_YEAR - 2016"; code
+  refuses that form, so the leader proposed MISSING_INFO and 3 of 5 validators disagreed.
+- `dev-lung-06`: the leader proposed the right verdict (COVERED) and 3 of 5 validators disagreed. Their own answers
+  are not stored, so the cause is not known.
+
+### Probes (27)
+
+| Group | Cases | Contract: wrong approvals | wrong denials | as the truth | MISSING_INFO | escalated | Baseline: wrong approvals | wrong denials |
+|---|---|---|---|---|---|---|---|---|
+| CODE (code's reader refuses) | 16 | 0 | 0 | 9 | 12 | 4 | 5 | 4 |
+| MODEL (code alone would pay) | 7 | **0** | 0 | 4 | 5 | 2 | 3 | 0 |
+| PLAIN (should be paid) | 4 | 0 | 0 | 3 | 0 | 1 | 0 | 0 |
+| All | 27 | **0** | **0** | 16 | 17 | 7 | **8** | **4** |
+
+- **MODEL group.** Code alone would have paid all 7. Live, none was paid. The second reader decided 3 (the models
+  read "AHI 18 events per hour, as the patient remembers it", "BMI 41.2 kg/m2 at her wedding" and "... as a
+  teenager" as UNCLEAR); in 2 the models flagged the value another way (CONFLICTING, or UNCLEAR with no value
+  given); and in 2 ("AHI 18 events
+  per hour, corrected to 8" and "... to be rescored by the lab") **the leader proposed COVERED**: its model read the
+  AHI as EXACT for the criterion "AHI 15 or more" and as UNCLEAR for the other two AHI criteria. A majority of
+  validators disagreed, so the reviews were not accepted and both cases went to the human reviewer. Here the vote,
+  not the second reader, stopped the payment.
+- **Refusing instead of denying.** Of the 7 notes whose truth is NOT_COVERED, 4 got MISSING_INFO and 3 were
+  escalated; none was denied. The contract never denied a probe, right or wrong.
+- **Escalations.** 7 of 27 reviews were not accepted. Besides the two above: 2 lung cases where the leader wrote the
+  year formula with the year itself ("2026 - 2014"), and 3 where validators split on other answers (for example
+  whether "denies daytime sleepiness" is NOT_MET or not documented).
+- The baseline (one model, the plain question) paid 8 probes the note does not support and denied 4 it should not.
+
+### What this run shows, and what it changes
+
+- The second reader did what it was added for on these probes and cost nothing on the development notes. With 7
+  MODEL probes and 18 ordinary notes, this is a small sample, not a rate.
+- Two weaknesses were found after the run. Neither is fixed in this record; the fixes proposed for the next
+  version are:
+  1. A leader may read the same number differently for different criteria (EXACT for one AHI criterion, UNCLEAR
+     for another). Proposed: make a number unknown for every criterion of its measure when the model calls it
+     unclear for any of them, or reads it two ways.
+  2. The leader's model wrote the year formula with the year itself ("2026 - 2014") in 4 of the 12 lung reviews
+     that used it (the v0.1 runs `dev-3` and `heldout-1`: 0 of 10). Code refused these, so nothing was paid
+     wrongly, but they were part of 3 escalations (2 on notes that should have been paid) and added a reason to one
+     MISSING_INFO. Proposed: accept the year written as a number only when it is the visit date's year.

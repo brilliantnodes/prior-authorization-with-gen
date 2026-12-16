@@ -73,9 +73,14 @@ Three independent reviews then went looking for note wordings the held-out set d
 that the code of the day misread. With a model that reads each number the same way code does, v0.5 (this code)
 gives MISSING_INFO or the right verdict for every probe of the first two reviews and for 102 of the third review's
 103; the one left pays on a careless answer that misses a date in the next sentence ("AHI 18 events per hour. That
-study was done in 2019."). **v0.5 has not been run live yet**, and its prompt changed, so the live
-answers stored so far were given to an older prompt. Full table, errata and the review findings:
-[eval/RESULTS.md](eval/RESULTS.md).
+study was done in 2019.").
+
+**Live check of v0.5** (pre-registered, not blind, 16 December 2026). On the 18 development cases: 0 wrong
+approvals, 0 wrong denials, 16 of 18 as labelled and 2 sent to the human reviewer (the baseline: 2 wrong approvals,
+1 wrong denial). On 27 made-up wordings, including 7 that code alone would pay, the contract paid none it should not
+and denied none (the baseline: 8 wrong approvals, 4 wrong denials). 7 of the 27 reviews were not agreed and went to
+the human reviewer; in 2 of those the leader had proposed a wrong payment that the other validators voted down. Full
+tables, errata and the review findings: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Policies in this demo
 

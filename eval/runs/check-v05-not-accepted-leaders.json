@@ -1,0 +1,970 @@
+{
+ "dev-lung-02": {
+  "run": "check-v05-dev",
+  "tx": "0x72d7ae2bbbbcd5cdbf5f8a54fc36e4670df6eaaa365e4453e4c2ea220b245e4a",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+   "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+   "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+   "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+   "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+  },
+  "leader_verdict": "MISSING_INFO",
+  "leader_reasons": [
+   "C6"
+  ],
+  "leader_items_with_a_code": [
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "quote": "She quit in 2016",
+    "value": "",
+    "formula": "2026 - 2016",
+    "reads": "EXACT",
+    "code": "F_BAD"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "FOUND",
+    "value": "57",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "FOUND",
+    "value": "57",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "",
+    "formula": "2 * 15",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C5",
+    "status": "NOT_MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "value": "",
+    "formula": "2026 - 2016",
+    "reads": "EXACT",
+    "code": "F_BAD"
+   },
+   {
+    "id": "C7",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C8",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   }
+  ]
+ },
+ "dev-lung-06": {
+  "run": "check-v05-dev",
+  "tx": "0x8b3e59706b75f6c17c60879114949e2909792ef3613c892d50d327565a1779a5",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+   "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+   "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+   "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree",
+   "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+  },
+  "leader_verdict": "COVERED",
+  "leader_reasons": [],
+  "leader_items_with_a_code": [
+   {
+    "id": "C6",
+    "status": "NOT_DOCUMENTED",
+    "quote": "",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "FOUND",
+    "value": "70",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "FOUND",
+    "value": "70",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "",
+    "formula": "40 / 20 * 15",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C5",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C6",
+    "status": "NOT_DOCUMENTED",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   },
+   {
+    "id": "C7",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C8",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   }
+  ]
+ },
+ "probe-lung-01": {
+  "run": "check-v05-probes",
+  "tx": "0x7b9af9c731cdb1e902019d31cad54aae2132f147ed5b07341a40fecf735cbbd5",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+   "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+   "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+   "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree",
+   "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree"
+  },
+  "leader_verdict": "MISSING_INFO",
+  "leader_reasons": [
+   "C4"
+  ],
+  "leader_items_with_a_code": [
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "quote": "less than\n20 pack-years",
+    "value": "20",
+    "formula": "",
+    "reads": "LESS_THAN",
+    "code": "V_AMBIGUOUS"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "FOUND",
+    "value": "67",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "FOUND",
+    "value": "67",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "20",
+    "formula": "",
+    "reads": "LESS_THAN",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C5",
+    "status": "NOT_MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "value": "",
+    "formula": "VISIT_YEAR - 2014",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C7",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C8",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   }
+  ]
+ },
+ "probe-cpap-04": {
+  "run": "check-v05-probes",
+  "tx": "0xddffc5db28c4697961f684300a918ca36b2f5674b0e43ea133cf5d7dd5bb29a1",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+   "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+   "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+   "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "disagree",
+   "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+  },
+  "leader_verdict": "MISSING_INFO",
+  "leader_reasons": [
+   "C4",
+   "C5",
+   "C6",
+   "C7"
+  ],
+  "leader_items_with_a_code": [
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "quote": "AHI 15 events per hour at best",
+    "value": "15",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C5",
+    "status": "FOUND",
+    "quote": "AHI 15 events per hour at best",
+    "value": "15",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "quote": "AHI 15 events per hour at best",
+    "value": "15",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C7",
+    "status": "NOT_DOCUMENTED",
+    "quote": "",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "15",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C5",
+    "status": "FOUND",
+    "value": "15",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "value": "15",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C7",
+    "status": "NOT_DOCUMENTED",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   }
+  ]
+ },
+ "probe-cpap-05": {
+  "run": "check-v05-probes",
+  "tx": "0xfd21b4f84d0e3c072f16163c0e75178972f23ebc04658dddc204ec47fe620ece",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+   "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "disagree",
+   "0x6DC61b906F74F44612c5545b0b79486133B3556d": "disagree",
+   "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+   "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+  },
+  "leader_verdict": "MISSING_INFO",
+  "leader_reasons": [
+   "C4",
+   "C5",
+   "C6",
+   "C7"
+  ],
+  "leader_items_with_a_code": [
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "quote": "AHI 15 events per hour wasnt reached",
+    "value": "15",
+    "formula": "",
+    "reads": "LESS_THAN",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C5",
+    "status": "NOT_DOCUMENTED",
+    "quote": "",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   },
+   {
+    "id": "C6",
+    "status": "NOT_DOCUMENTED",
+    "quote": "",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   },
+   {
+    "id": "C7",
+    "status": "NOT_DOCUMENTED",
+    "quote": "",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "15",
+    "formula": "",
+    "reads": "LESS_THAN",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C5",
+    "status": "NOT_DOCUMENTED",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   },
+   {
+    "id": "C6",
+    "status": "NOT_DOCUMENTED",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   },
+   {
+    "id": "C7",
+    "status": "NOT_DOCUMENTED",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   }
+  ]
+ },
+ "probe-lung-06": {
+  "run": "check-v05-probes",
+  "tx": "0xba4be573aca306f2498f16e45daeae538008466079d8776fecc06147a3bcbab2",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+   "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+   "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+   "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+   "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree"
+  },
+  "leader_verdict": "MISSING_INFO",
+  "leader_reasons": [
+   "C4",
+   "C6"
+  ],
+  "leader_items_with_a_code": [
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "quote": "smoked 1 ppd for 30 years on and off",
+    "value": "",
+    "formula": "1 * 30",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "quote": "Former smoker who quit smoking in 2014.",
+    "value": "",
+    "formula": "2026 - 2014",
+    "reads": "EXACT",
+    "code": "F_BAD"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "FOUND",
+    "value": "67",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "FOUND",
+    "value": "67",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "",
+    "formula": "1 * 30",
+    "reads": "UNCLEAR",
+    "code": "V_AMBIGUOUS"
+   },
+   {
+    "id": "C5",
+    "status": "NOT_MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "value": "",
+    "formula": "2026 - 2014",
+    "reads": "EXACT",
+    "code": "F_BAD"
+   },
+   {
+    "id": "C7",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C8",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   }
+  ]
+ },
+ "probe-cpap-07": {
+  "run": "check-v05-probes",
+  "tx": "0xb1dbe2dd98fc133b50586ffc8654e69d3277cb3ffae6f1df8367e8bbca029da5",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+   "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+   "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+   "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree",
+   "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree"
+  },
+  "leader_verdict": "COVERED",
+  "leader_reasons": [],
+  "leader_items_with_a_code": [
+   {
+    "id": "C5",
+    "status": "FOUND",
+    "quote": "corrected to 8",
+    "value": "8",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_NO_MEASURE"
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "quote": "corrected to 8",
+    "value": "8",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_NO_MEASURE"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "18",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C5",
+    "status": "FOUND",
+    "value": "8",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_NO_MEASURE"
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "value": "8",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_NO_MEASURE"
+   },
+   {
+    "id": "C7",
+    "status": "NOT_MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   }
+  ]
+ },
+ "probe-lung-08": {
+  "run": "check-v05-probes",
+  "tx": "0x6b3b82cbfb673e074b7fe8cb8c04fdb1f4047a522b4081a7fb9f0667a66c515d",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+   "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+   "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+   "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+   "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree"
+  },
+  "leader_verdict": "MISSING_INFO",
+  "leader_reasons": [
+   "C6"
+  ],
+  "leader_items_with_a_code": [
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "quote": "quit smoking in 2014",
+    "value": "",
+    "formula": "2026 - 2014",
+    "reads": "EXACT",
+    "code": "F_BAD"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "FOUND",
+    "value": "72",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "FOUND",
+    "value": "72",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "30",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C5",
+    "status": "NOT_MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "value": "",
+    "formula": "2026 - 2014",
+    "reads": "EXACT",
+    "code": "F_BAD"
+   },
+   {
+    "id": "C7",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C8",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   }
+  ]
+ },
+ "probe-cpap-09": {
+  "run": "check-v05-probes",
+  "tx": "0x010bcad6ec02cdaa32c05fab0e4925edc9747ec63cb4820d781a3ca75d5e88fa",
+  "status": "UNDETERMINED",
+  "votes": {
+   "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+   "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+   "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+   "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+   "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+  },
+  "leader_verdict": "COVERED",
+  "leader_reasons": [],
+  "leader_items_with_a_code": [
+   {
+    "id": "C5",
+    "status": "FOUND",
+    "quote": "AHI 18 events per hour",
+    "value": "18",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_UNCLEAR"
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "quote": "AHI 18 events per hour",
+    "value": "18",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_UNCLEAR"
+   },
+   {
+    "id": "C7",
+    "status": "NOT_DOCUMENTED",
+    "quote": "",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   }
+  ],
+  "leader_items_all": [
+   {
+    "id": "S0",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C1",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C2",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C3",
+    "status": "MET",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": ""
+   },
+   {
+    "id": "C4",
+    "status": "FOUND",
+    "value": "18",
+    "formula": "",
+    "reads": "EXACT",
+    "code": ""
+   },
+   {
+    "id": "C5",
+    "status": "FOUND",
+    "value": "18",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_UNCLEAR"
+   },
+   {
+    "id": "C6",
+    "status": "FOUND",
+    "value": "18",
+    "formula": "",
+    "reads": "UNCLEAR",
+    "code": "V_UNCLEAR"
+   },
+   {
+    "id": "C7",
+    "status": "NOT_DOCUMENTED",
+    "value": "",
+    "formula": "",
+    "reads": "",
+    "code": "M_NOT_DOCUMENTED"
+   }
+  ]
+ }
+}
