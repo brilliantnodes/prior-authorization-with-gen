@@ -47,7 +47,7 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.1 (16 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.2 (16 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
@@ -603,7 +603,10 @@ def read_items(raw, policy: dict, case: dict):
                         item["code"] = code
                         item["interval"] = iv
                 else:
-                    iv, code = value_in_quote(note_f, quote, rv)
+                    # v0.2: a value written with its sign or bound ("<5", "≥15 events") is read by its number only; the
+                    # bound is always read from the note itself
+                    m = re.search(r"-?\d+(?:\.\d+)?|-?\.\d+", rv.replace(",", ""))
+                    iv, code = value_in_quote(note_f, quote, m.group(0) if m else rv)
                     item["code"] = code
                     item["interval"] = iv
                 if item["interval"] is not None and not item["code"]:

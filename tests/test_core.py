@@ -308,3 +308,12 @@ def test_tx_minute():
                                     ("MISSING-INFO", "MISSING_INFO"), ("APPROVED", "CANNOT_JUDGE")])
 def test_baseline_parse_is_lenient(v, want):
     assert C.baseline_parse(json.dumps({"verdict": v, "why": "x"}))["verdict"] == want
+
+
+@pytest.mark.parametrize("value", ["<5", "< 5", "5 events", "<5 events per hour"])
+def test_v02_value_with_its_bound_reads_the_number(value):
+    """v0.2 (found on the try page after the held-out freeze): a model that writes the bound into "value" is read by
+    the number; the bound still comes from the note."""
+    note = CPAP_NOTE.replace("AHI 22 events per hour", "AHI <5 events per hour")
+    r, _ = judge(CPAP, cpap_case(note), cpap_answer(value, "AHI <5 events per hour"))
+    assert (r["verdict"], r["reasons"]) == ("NOT_COVERED", ["C4", "C5"])
