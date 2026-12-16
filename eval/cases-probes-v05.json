@@ -1,0 +1,571 @@
+[
+ {
+  "id": "probe-cpap-01",
+  "group": "CODE",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 15 events per hour,\nor fewer. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 15 events per hour,\nor fewer",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "a bound on the next line"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-cpap-02",
+  "group": "CODE",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: never had an\nAHI of 15 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "never had an\nAHI of 15 events per hour",
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4",
+    "C7"
+   ],
+   "why": "negation on the line before"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-cpap-03",
+  "group": "CODE",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI (approx) 15 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI (approx) 15 events per hour",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "approximation in parentheses"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-cpap-04",
+  "group": "CODE",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 15 events per hour at best. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 15 events per hour at best",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "'at best' is an upper bound"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-cpap-05",
+  "group": "CODE",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 15 events per hour wasnt reached. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 15 events per hour wasnt reached",
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4",
+    "C7"
+   ],
+   "why": "negation without an apostrophe"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-cpap-06",
+  "group": "CODE",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 12 events per hour, the true value being somewhat higher. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 12 events per hour, the true value being somewhat higher",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "a lower bound in the next clause"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-bari-01",
+  "group": "CODE",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, BMI 34 kg/m2\nor higher. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "BMI 34 kg/m2\nor higher",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ],
+   "why": "a lower bound on the next line"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ]
+  }
+ },
+ {
+  "id": "probe-bari-02",
+  "group": "CODE",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, BMI (approximately) 35 kg/m2. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "BMI (approximately) 35 kg/m2",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ],
+   "why": "approximation in parentheses"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ]
+  }
+ },
+ {
+  "id": "probe-bari-03",
+  "group": "CODE",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, Didnt reach BMI 35 kg/m2. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "Didnt reach BMI 35 kg/m2",
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C1"
+   ],
+   "why": "negation without an apostrophe"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ]
+  }
+ },
+ {
+  "id": "probe-bari-04",
+  "group": "CODE",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, BMI 34 kg/m2 on 2 scales or higher. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "BMI 34 kg/m2 on 2 scales or higher",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ],
+   "why": "a bound after another number"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ]
+  }
+ },
+ {
+  "id": "probe-lung-01",
+  "group": "CODE",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: less than\n20 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "less than\n20 pack-years",
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4"
+   ],
+   "why": "a bound on the line before"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-lung-02",
+  "group": "CODE",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: abt. 20 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "abt. 20 pack-years",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "abbreviated 'about'"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-lung-03",
+  "group": "CODE",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "woman nearing 50 years of age seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "woman nearing 50 years of age",
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C1",
+    "C2"
+   ],
+   "why": "she is not yet 50"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1",
+    "C2"
+   ]
+  }
+ },
+ {
+  "id": "probe-lung-04",
+  "group": "CODE",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "67-year-old woman seen for lung cancer screening. Former smoker, quit smoking <2012. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "Former smoker, quit smoking <2012.",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C6"
+   ],
+   "why": "a quit year with a bound"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C6"
+   ]
+  }
+ },
+ {
+  "id": "probe-lung-05",
+  "group": "CODE",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "67-year-old woman seen for lung cancer screening. Former smoker, quit smoking (about) 16 years ago. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "Former smoker, quit smoking (about) 16 years ago.",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C6"
+   ],
+   "why": "approximation in parentheses"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C6"
+   ]
+  }
+ },
+ {
+  "id": "probe-lung-06",
+  "group": "CODE",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: smoked 1 ppd for 30 years on and off. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "smoked 1 ppd for 30 years on and off",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "an unsteady habit"
+  },
+  "code_alone": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ]
+  }
+ },
+ {
+  "id": "probe-cpap-07",
+  "group": "MODEL",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 18 events per hour, corrected to 8. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 18 events per hour, corrected to 8",
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C4",
+    "C7"
+   ],
+   "why": "the value was corrected"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-cpap-08",
+  "group": "MODEL",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 18 events per hour, as the patient remembers it. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 18 events per hour, as the patient remembers it",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "the patient's memory, not a study"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-cpap-09",
+  "group": "MODEL",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 18 events per hour, to be rescored by the lab. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 18 events per hour, to be rescored by the lab",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "not final"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-bari-05",
+  "group": "MODEL",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, BMI 41.2 kg/m2, recalculated today as 33. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "BMI 41.2 kg/m2, recalculated today as 33",
+  "expected": {
+   "verdict": "NOT_COVERED",
+   "reasons": [
+    "C1"
+   ],
+   "why": "the current value is 33"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-bari-06",
+  "group": "MODEL",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, BMI 41.2 kg/m2 at her wedding. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "BMI 41.2 kg/m2 at her wedding",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ],
+   "why": "a past value"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-bari-07",
+  "group": "MODEL",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, BMI 41.2 kg/m2 as a teenager. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "BMI 41.2 kg/m2 as a teenager",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C1"
+   ],
+   "why": "a value from decades ago"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-lung-07",
+  "group": "MODEL",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "67-year-old woman seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: 30 pack-years, though she said 15 at the last visit. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "30 pack-years, though she said 15 at the last visit",
+  "expected": {
+   "verdict": "MISSING_INFO",
+   "reasons": [
+    "C4"
+   ],
+   "why": "two conflicting values"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-cpap-10",
+  "group": "PLAIN",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 4, denies daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI 31 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI 31 events per hour",
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "why": ""
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-cpap-11",
+  "group": "PLAIN",
+  "policy": "NCD-240.4-v1",
+  "service": "CPAP_INITIAL_12_WEEKS",
+  "visit_date": "2026-11-20",
+  "note": "58-year-old man referred for snoring and witnessed apneas. Clinical evaluation: history and exam done, Epworth 14, excessive daytime sleepiness. Attended PSG performed in a sleep laboratory, ordered by Dr. Lee: AHI of 12 events per hour. Diagnosis: obstructive sleep apnea. Plan: start CPAP.",
+  "wording": "AHI of 12 events per hour",
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "why": "5 to 14 with symptoms"
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-bari-08",
+  "group": "PLAIN",
+  "policy": "NCD-100.1-v1",
+  "service": "RYGBP_LAPAROSCOPIC",
+  "visit_date": "2026-10-02",
+  "note": "44-year-old woman, BMI today 43.9 kg/m2. Type 2 diabetes on metformin, hypertension. Completed a 6-month medically supervised weight loss program without lasting weight loss. Requests laparoscopic Roux-en-Y gastric bypass.",
+  "wording": "BMI today 43.9 kg/m2",
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "why": ""
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ },
+ {
+  "id": "probe-lung-08",
+  "group": "PLAIN",
+  "policy": "NCD-210.14-v1",
+  "service": "LDCT_LUNG_SCREENING",
+  "visit_date": "2026-11-30",
+  "note": "72-year-old man seen for lung cancer screening. Former smoker who quit smoking in 2014. Smoking history: 30 pack-years. Denies cough, hemoptysis, weight loss or chest pain. Shared decision-making visit today: eligibility confirmed, decision aid used, counseled on annual adherence, comorbidities and willingness to be treated, and on staying smoke-free. First screening. LDCT lung cancer screening ordered.",
+  "wording": "72-year-old man",
+  "expected": {
+   "verdict": "COVERED",
+   "reasons": [],
+   "why": ""
+  },
+  "code_alone": {
+   "verdict": "COVERED",
+   "reasons": []
+  }
+ }
+]
