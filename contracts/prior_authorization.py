@@ -491,7 +491,8 @@ Rules:
   note does not say), CONFLICTING (the note says it both ways). Give a quote for MET, NOT_MET and CONFLICTING.
 - NUMBER criteria: do NOT compare with the threshold yourself. status FOUND with "value" = the number exactly as it
   is written in your quote (digits only, no sign words), or NOT_DOCUMENTED, or CONFLICTING (two different values for
-  the same measure at the same time). If the criterion says "derive allowed", and the note gives only the parts,
+  the same measure at the same time). A bound or range is still FOUND: for "AHI <5" or "at least 15 events" give
+  the number ("5", "15") and keep the sign or words in the quote; the bound is read from the quote. If the criterion says "derive allowed", and the note gives only the parts,
   you may instead give "formula": arithmetic with + - * / ( ) on numbers that are written in your quote (for
   example "1.5 * 30" for 1.5 packs a day for 30 years, or "30 / 20 * 25" for 30 cigarettes a day for 25 years with
   20 cigarettes in a pack); write VISIT_YEAR for the year of the visit (for example "VISIT_YEAR - 2014"). Then give
