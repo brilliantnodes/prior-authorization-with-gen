@@ -51,7 +51,7 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.5 (16 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.5.1 (16 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
@@ -62,7 +62,7 @@ KINDS = ("FACT", "NUMBER")
 # why code set a criterion to unknown although the model answered (or "" when the model's answer stands)
 ITEM_CODES = ("", "V_UNCLEAR", "V_DISAGREE", "M_NOT_DOCUMENTED", "M_CONFLICTING", "Q_SHORT", "Q_LONG", "Q_NOT_IN_NOTE", "Q_EDGE", "V_NOT_IN_QUOTE",
               "V_AMBIGUOUS", "V_BAD", "F_BAD", "F_NOT_ALLOWED", "F_NUMBER_NOT_IN_QUOTE", "N_BETWEEN",
-              "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "A_HUMAN", "Q_UNVERIFIED", "S_FLAGGED")
+              "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "A_HUMAN", "Q_UNVERIFIED", "S_FLAGGED", "V_SPLIT")
 DERIVE_KINDS = (False, "pack_years", "years_since")
 CASE_STATES = ("OPEN", "AWAITING_INFO", "PAID", "RELEASED", "NEEDS_HUMAN", "CLOSED_NO_INFO", "HUMAN_COVERED", "HUMAN_NOT_COVERED")
 MIN_QUOTE, MAX_QUOTE = 4, 600
@@ -677,10 +677,11 @@ def formula_value(note_l: str, quote: str, formula: str, visit_year: int, crit: 
     note_f = note_l.replace("\n", " ")
     places = find_all(note_f, q)
     if kind == "years_since":
-        m = re.fullmatch(r"VISIT_YEAR-([0-9]{4})", f.replace("VISIT_YEAR".replace("X", "*"), "VISIT_YEAR"))
-        if not m:
+        # the visit year may also be written as that year itself ("2026 - 2014" for a visit in 2026), nothing else
+        m = re.fullmatch(r"(VISIT_YEAR|[0-9]{4})-([0-9]{4})", f)
+        if not m or (m.group(1) != "VISIT_YEAR" and int(m.group(1)) != visit_year):
             return None, "F_BAD"
-        y = float(m.group(1))
+        y = float(m.group(2))
         toks = [(s, e) for i in places for s, e in tokens_in(note_f, i, i + len(q)) if _num(note_f[s:e]) == y]
         if not toks:
             return None, "F_NUMBER_NOT_IN_QUOTE"
@@ -1038,10 +1039,35 @@ def read_items(raw, policy: dict, case: dict):
         if item["interval"] is not None:
             lo, lc, hi, hc = item["interval"]
             item["interval"] = [_fmt(lo), lc, _fmt(hi), hc]
-        if prior:
-            _against_round_one(item, prior.get(c["id"]))
         items.append(item)
+    _one_reading_per_measure(items, policy)
+    if prior:
+        for item in items:
+            _against_round_one(item, prior.get(item["id"]))
     return items, ""
+
+
+def _one_reading_per_measure(items: list, policy: dict):
+    """Criteria that ask about the same measure (CPAP: AHI >= 15, 5 to 14, <= 14; lung: age >= 50, <= 77) must rest on
+    one reading of it. If the model calls the number unclear or conflicting for any of them, or the readings differ
+    (another kind or another interval), the number is unknown for all of them (V_SPLIT)."""
+    by_id = {i["id"]: i for i in items}
+    groups = {}
+    for c in policy["criteria"]:
+        if c["kind"] == "NUMBER":
+            groups.setdefault(fold(c.get("measure", "")), []).append(by_id[c["id"]])
+    for its in groups.values():
+        used = [i for i in its if i["status"] in ("FOUND", "CONFLICTING")]
+        if len(its) < 2 or not used:
+            continue
+        unclear = any(i["status"] == "CONFLICTING" or i["code"] in ("V_UNCLEAR", "V_DISAGREE") or i["reads"] in ("", "UNCLEAR")
+                      for i in used)
+        found = [i for i in used if i["status"] == "FOUND"]
+        same = len({(i["reads"], str(i["interval"])) for i in found}) <= 1
+        if unclear or not same:
+            for i in used:
+                if i["truth"] is not None or i["code"] == "N_BETWEEN":
+                    i["truth"], i["interval"], i["code"] = None, None, "V_SPLIT"
 
 
 def _iv(x):

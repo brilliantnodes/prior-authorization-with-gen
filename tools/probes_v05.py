@@ -57,9 +57,9 @@ P = [
 ]
 
 
-def main():
+def main(probes=P, name="probes-v05"):
     out, counters = [], {}
-    for group, fn, args, truth, reasons, why in P:
+    for group, fn, args, truth, reasons, why in probes:
         policy, raw, answer = fn(*args)
         r, ok = run(policy, raw, answer)
         assert ok, args
@@ -69,7 +69,7 @@ def main():
                     "service": raw["service"], "visit_date": raw["visit_date"], "note": raw["note"], "wording": args[0],
                     "expected": {"verdict": truth, "reasons": reasons, "why": why},
                     "code_alone": {"verdict": r["verdict"], "reasons": r["reasons"]}})
-    path = ROOT / "eval" / "cases-probes-v05.json"
+    path = ROOT / "eval" / f"cases-{name}.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     for c in out:
         print(f"{c['id']:15} {c['group']:6} truth {c['expected']['verdict']:13} code alone {c['code_alone']['verdict']:13} {c['wording']!r}")

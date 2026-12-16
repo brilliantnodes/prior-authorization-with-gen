@@ -2,6 +2,7 @@
 
   python tools/check_v05.py DEV_TAG PROBE_TAG          -> tables and measures on stdout
   python tools/check_v05.py DEV_TAG PROBE_TAG --json   -> the measures as JSON
+  python tools/check_v05.py - PROBE_TAG                -> the probe run only (the v0.5.1 check)
 
 Uses tools/report.py for the measures it already defines, and adds the ones v0.5 needs: how many numbers the
 second reader made unknown (V_UNCLEAR: the model said UNCLEAR or gave no reading; V_DISAGREE: the model's reading
@@ -17,6 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import report  # noqa: E402
 
 SECOND = ("V_UNCLEAR", "V_DISAGREE")
+SPLIT = "V_SPLIT"
 
 
 def items(d, ref):
@@ -69,15 +71,18 @@ def probe_measures(tag):
         }
     m["P6_groups"] = groups
     m["P7_numbers_made_unknown_by_the_second_reader"] = sum(len(v["unknown"]) for v in sr.values())
+    m["V8_cases_with_V_SPLIT_deciding"] = sorted(r["id"] for r in rows if {i["id"] for i in items(d, r["id"]) if i.get("code") == SPLIT} & set(r["reasons"]))
+    yr = [i for r in rows for i in items(d, r["id"]) if i.get("formula") and "-" in i["formula"] and "*" not in i["formula"]]
+    m["Y9_year_formulas_in_accepted_reviews"] = {"n": len(yr), "with_the_year_itself": sum(1 for i in yr if not i["formula"].startswith("VISIT_YEAR"))}
     return d, rows, sr, m, cases
 
 
 def main():
     dev_tag, probe_tag = sys.argv[1], sys.argv[2]
-    d1, rows1, sr1, m1 = dev_measures(dev_tag)
+    d1, rows1, sr1, m1 = dev_measures(dev_tag) if dev_tag != "-" else (None, [], {}, None)
     d2, rows2, sr2, m2, cases = probe_measures(probe_tag)
     head = {t: {"version": d["version"], "code_sha256": d["code_sha256"], "cases_sha256": d["cases_sha256"],
-                "lanes": {k: v["contract"] for k, v in d["lanes"].items()}} for t, d in ((dev_tag, d1), (probe_tag, d2))}
+                "lanes": {k: v["contract"] for k, v in d["lanes"].items()}} for t, d in ((dev_tag, d1), (probe_tag, d2)) if d}
     res = {"runs": head, "dev": m1, "probes": m2}
     if "--json" in sys.argv:
         print(json.dumps({"measures": res, "dev_rows": rows1, "probe_rows": rows2, "dev_second": sr1, "probe_second": sr2}, indent=1))
