@@ -40,12 +40,38 @@
    "before": [
     "ahi",
     "rdi",
+    "rei",
+    "pahi",
     "apnea-hypopnea index",
     "apnea hypopnea index",
     "apnoea-hypopnoea index",
-    "respiratory disturbance index"
+    "respiratory disturbance index",
+    "respiratory event index"
    ],
-   "after": [],
+   "units": [
+    "events per hour",
+    "events/hour",
+    "events/hr",
+    "events/h",
+    "per hour",
+    "/h",
+    "/hr",
+    "events"
+   ],
+   "exclude": [
+    "cpap",
+    "apap",
+    "bipap",
+    "bilevel",
+    "pap",
+    "titrat",
+    "residual",
+    "treated",
+    "treatment",
+    "therapy",
+    "oral appliance"
+   ],
+   "now": true,
    "valid": [
     0,
     200
@@ -63,12 +89,38 @@
    "before": [
     "ahi",
     "rdi",
+    "rei",
+    "pahi",
     "apnea-hypopnea index",
     "apnea hypopnea index",
     "apnoea-hypopnoea index",
-    "respiratory disturbance index"
+    "respiratory disturbance index",
+    "respiratory event index"
    ],
-   "after": [],
+   "units": [
+    "events per hour",
+    "events/hour",
+    "events/hr",
+    "events/h",
+    "per hour",
+    "/h",
+    "/hr",
+    "events"
+   ],
+   "exclude": [
+    "cpap",
+    "apap",
+    "bipap",
+    "bilevel",
+    "pap",
+    "titrat",
+    "residual",
+    "treated",
+    "treatment",
+    "therapy",
+    "oral appliance"
+   ],
+   "now": true,
    "valid": [
     0,
     200
@@ -86,12 +138,38 @@
    "before": [
     "ahi",
     "rdi",
+    "rei",
+    "pahi",
     "apnea-hypopnea index",
     "apnea hypopnea index",
     "apnoea-hypopnoea index",
-    "respiratory disturbance index"
+    "respiratory disturbance index",
+    "respiratory event index"
    ],
-   "after": [],
+   "units": [
+    "events per hour",
+    "events/hour",
+    "events/hr",
+    "events/h",
+    "per hour",
+    "/h",
+    "/hr",
+    "events"
+   ],
+   "exclude": [
+    "cpap",
+    "apap",
+    "bipap",
+    "bilevel",
+    "pap",
+    "titrat",
+    "residual",
+    "treated",
+    "treatment",
+    "therapy",
+    "oral appliance"
+   ],
+   "now": true,
    "valid": [
     0,
     200

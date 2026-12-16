@@ -133,10 +133,10 @@ def test_wrong_service_not_covered_by_code():
     ("AHI < 15 events per hour", "15", ("MISSING_INFO", ["C5", "C6"])),        # below 15: the lower band is unknown
     ("AHI >30 events per hour", "30", ("COVERED", [])),
     ("AHI ≥15 events per hour", "15", ("COVERED", [])),
-    ("AHI of at least 15 events per hour", "15", ("COVERED", [])),
+    ("AHI of at least 15 events per hour", "15", ("MISSING_INFO", ["C4", "C5", "C6"])),  # v0.4: bound words are never read
     ("AHI no more than 15 events per hour", "15", ("MISSING_INFO", ["C4", "C5", "C6"])),
     ("AHI 12-18 events per hour", "12", ("MISSING_INFO", ["C4", "C6"])),       # a range across the threshold
-    ("AHI about 15 events per hour", "15", ("MISSING_INFO", ["C4", "C6"])),
+    ("AHI about 15 events per hour", "15", ("MISSING_INFO", ["C4", "C5", "C6"])),  # v0.4: not read at all
     ("AHI 14.5 events per hour", "14.5", ("NOT_COVERED", ["C4", "C6"])),       # the policy's own gap, read literally
     ("AHI 9 events per hour", "9", ("COVERED", [])),                           # 5 to 14 with daytime sleepiness
 ])

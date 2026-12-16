@@ -51,7 +51,7 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.3 (16 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.4 (16 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
@@ -60,7 +60,7 @@ KINDS = ("FACT", "NUMBER")
 # why code set a criterion to unknown although the model answered (or "" when the model's answer stands)
 ITEM_CODES = ("", "M_NOT_DOCUMENTED", "M_CONFLICTING", "Q_SHORT", "Q_LONG", "Q_NOT_IN_NOTE", "Q_EDGE", "V_NOT_IN_QUOTE",
               "V_AMBIGUOUS", "V_BAD", "F_BAD", "F_NOT_ALLOWED", "F_NUMBER_NOT_IN_QUOTE", "N_BETWEEN",
-              "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "Q_UNVERIFIED")
+              "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "A_HUMAN", "Q_UNVERIFIED", "S_FLAGGED")
 DERIVE_KINDS = (False, "pack_years", "years_since")
 CASE_STATES = ("OPEN", "AWAITING_INFO", "PAID", "RELEASED", "NEEDS_HUMAN", "CLOSED_NO_INFO", "HUMAN_COVERED", "HUMAN_NOT_COVERED")
 MIN_QUOTE, MAX_QUOTE = 4, 600
@@ -86,7 +86,7 @@ FOLD = {"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "“": '"', 
         " ": " ", "　": " ", " ": " ", " ": " ", "\t": " ", "\r": " ", "\n": " ",
         "≤": "<=", "≥": ">=", "⩽": "<=", "⩾": ">=", "≦": "<=", "≧": ">=",
         "˂": "<", "˃": ">", "‹": "<", "›": ">", "＜": "<", "＞": ">", "≈": "~",
-        "≃": "~", "∼": "~", "±": "+/-"}
+        "≃": "~", "∼": "~", "±": "+/-", "×": "x"}
 # words written before a number that turn it into a bound (checked on the note's own text, longest first)
 BOUND_WORDS = (
     ("greater than or equal to", ">="), ("less than or equal to", "<="), ("more than", ">"), ("greater than", ">"),
@@ -100,24 +100,28 @@ SYMBOL_OPS = (">=", "<=", "=>", "=<", "=", ">", "<", "~", "+/-")
 NUM_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?|\.[0-9]+")
 
 
-BAD_CATEGORIES = ("Cf", "Cc", "Mn", "Me", "Zl", "Zp", "Co", "Cn", "Cs")
+# the only characters a note, addendum or policy may hold: printable ASCII, line breaks and tabs, Latin-1 letters, and
+# a few signs clinicians type. Anything else (invisible fillers, look-alike letters, other digits) is refused.
+EXTRA_CHARS = set("\u00a0°µ±×≤≥–—‘’“”•…≈§")
 FENCES = ("<note", "</note", "<policy", "</policy", "<criteria", "</criteria")
 
 
 def unsafe_text(s: str) -> str:
-    """Why a note, addendum or policy text is refused, or "". What a person sees must be what code reads: no invisible
-    or control characters, no combining marks, only ASCII digits, nothing that normalises into a digit, no prompt fences."""
+    """Why a note, addendum or policy text is refused, or "". What a person sees must be what code reads."""
     for k, ch in enumerate(s):
-        if ch in "\n\r\t" or (ch in "\u00b2\u00b3" and k > 0 and s[k - 1].isalpha()):   # m² is a unit, 1⁵ is not
+        o = ord(ch)
+        if 32 <= o <= 126 or ch in "\n\r\t" or ch in EXTRA_CHARS:
             continue
-        cat = unicodedata.category(ch)
-        if cat in BAD_CATEGORIES:
-            return "invisible, control or combining character U+%04X" % ord(ch)
-        if ord(ch) > 127 and (cat == "Nd" or re.search(r"[0-9]", unicodedata.normalize("NFKC", ch))):
-            return "a digit that is not 0-9 (U+%04X)" % ord(ch)
-    low = s.lower()
+        if 0xC0 <= o <= 0xFF and o not in (0xD7, 0xF7):
+            continue
+        if ch in "\u00b2\u00b3" and k > 0 and s[k - 1].isalpha() and not (k + 1 < len(s) and s[k + 1].isdigit()):
+            continue   # m² is a unit; 1⁵ or x²5 is not
+        if unicodedata.category(ch) == "Nd" or re.search(r"[0-9]", unicodedata.normalize("NFKC", ch)):
+            return "a digit that is not 0-9 (U+%04X)" % o
+        return "a character this record does not accept (U+%04X): invisible, control or look-alike" % o
+    flat = fold(s).replace(" ", "")
     for f in FENCES:
-        if f in low:
+        if f in flat:
             return "the text may not contain " + f
     return ""
 
@@ -147,16 +151,25 @@ def canon_json(obj) -> str:
 # ------------------------------------------------------------------ text
 
 
-def fold(s: str) -> str:
-    """Text as compared: look-alike characters mapped (operators and minus signs KEPT), lower case, one space."""
-    s = str(s)
+def fold_lines(s: str) -> str:
+    """Text as compared, keeping line breaks: look-alike characters mapped (operators and minus signs KEPT), lower
+    case, one space, one line break. fold(s) is this with each line break as a space (same length, same places)."""
+    s = str(s).replace("\r\n", "\n")
     for z in ZERO_WIDTH:
         s = s.replace(z, "")
-    s = "".join(FOLD.get(ch, ch) for ch in s)
+    fl = dict(FOLD)
+    fl.pop("\n")
+    s = "".join(fl.get(ch, ch) for ch in s)
     s = unicodedata.normalize("NFKC", s)
-    s = "".join(FOLD.get(ch, ch) for ch in s)
+    s = "".join(fl.get(ch, ch) for ch in s)
     s = s.lower()
-    return re.sub(r" +", " ", s).strip()
+    s = re.sub(r"[ \n]+", lambda m: "\n" if "\n" in m.group(0) else " ", s)
+    return s.strip(" \n")
+
+
+def fold(s: str) -> str:
+    """Text as compared: look-alike characters mapped (operators and minus signs KEPT), lower case, one space."""
+    return fold_lines(s).replace("\n", " ")
 
 
 def _word(ch: str) -> bool:
@@ -341,42 +354,213 @@ def tokens_in(text: str, start: int, end: int) -> list:
     return out
 
 
-# the words between a measure's name and its number may only be plain linking words
-LINK_OK = re.compile(r"^[a-z :,()'\"/-]{0,40}$")
-LINK_BAD = re.compile(r"\b(?:not|no|never|without|between|before|after|prior|until|till|by|cut-?off|threshold|goal|"
-                      r"target|normal|limit|if|unless|other|than|less|more|greater|fewer|under|over|below|above|"
-                      r"exceed\w*|up|least|most|approx\w*|about|around|nearly|almost|roughly|range|vs|versus|"
-                      r"expected|predicted|desired|ideal|maximum|minimum|max|min)\b")
+# ---------------------------------------------------------------- reading a measure in the note (v0.4)
+#
+# A number counts for a NUMBER criterion only when the note writes it in one plain form, next to the measure:
+#   name first:  NAME [plain linking words] [< <= > >= =] N [- or "to" N2] [unit]   ("AHI 18 events per hour",
+#                "AHI on the PSG was 18", "BMI today 43.9 kg/m2", "quit 8 years ago", "quit in 2016", "AHI <5")
+#   unit first:  [< <= > >= =] N[-]UNIT                                              ("53-year-old", "20 pack-years")
+# and nothing else in its clause changes what it means: no negation, comparison or approximation word, no other
+# value offered with it ("10 or 20", "10 through 20", "33/36"), no condition, nobody else's value, and for a value
+# that must be current (AHI, BMI, age) no word that moves it in time. Everything else is unknown (MISSING_INFO),
+# never a payment and never a denial. This is an allowlist: code reads only what it recognises.
+
+LINK_WORDS = ("of", "was", "is", "are", "on", "the", "a", "an", "today", "todays", "measured", "at", "overall", "total",
+              "psg", "hst", "study", "sleep", "test", "testing", "by", "polysomnography", "home", "current", "currently",
+              "calculated", "recorded", "result", "results", "in", "smoking", "index", "this", "visit", "night", "reported",
+              "documented", "value", "level")
+# words that change what a number means when they stand just before it (four words, or the end of the clause before)
+_CMP = (r"less|more|fewer|greater|higher|lower|bigger|smaller|than|under|over|above|below|beneath|exceed\w*|least|most|"
+        r"maximum|minimum|max|min|within|approx\w*|appr|apx|roughly|circa|estimated?|est|range|ranges|ranging|between|"
+        r"through|thru|either|or|nor|versus|vs|plus|minus|lt|gt|le|ge|borderline")
+NEAR_BEFORE = re.compile(r"\b(?:" + _CMP + r"|up to|upto|about|around|nearly|almost|ca|close|from|mid|high|low|upper|"
+                         r"many|much|few|little|just|barely|peak|highest|lowest|average|averaged|mean|median|best|worst|"
+                         r"usual|usually|typical|typically)\b|[<>=~+&]")
+# words that change it when they stand just after it (four words, the start of the next clause after a , or ;, and
+# every clause that continues it: "AHI 15, or fewer")
+NEAR_AFTER = re.compile(r"\b(?:" + _CMP + r"|up|upward|upwards|ish|tops|thereabouts|odd|change)\b|[<>=~+&]")
+# and anywhere later in its clause (before another number): the words that only bound or round a value
+FAR_AFTER = re.compile(r"\b(?:less|more|fewer|greater|higher|lower|above|below|beneath|under|over|exceed\w*|least|most|"
+                       r"maximum|minimum|max|min|up|upward|upwards|plus|minus|approx\w*|roughly|circa|estimated?|est|"
+                       r"ish|tops|thereabouts|lt|gt|le|ge|borderline|peak|highest|lowest|heaviest|lightest)\b|[<>=~+&]")
+# words that change it anywhere in its clause: negation, condition or doubt, someone else
+CLAUSE = re.compile(
+    r"\b(?:no|not|never|none|nor|neither|denies|denied|deny|without|absent|negative|fail|failed|fails|failing|unable|"
+    r"cannot|lacks|lacking|short|missed|\w+n't|if|unless|whether|goal|target|threshold|cut-?off|criteria|criterion|"
+    r"required|requires?|requirement|needs?|needed|must|should|would|could|may|might|expected|predicted|ideal|desired|"
+    r"aim|pending|unknown|unavailable|n/a|tbd|unclear|uncertain|possible|possibly|probable|probably|likely|suspected|"
+    r"presumed|rule out|r/o|family|mother|father|sister|brother|son|daughter|wife|husband|spouse|partner|sibling|"
+    r"parents?|relatives?|fh|friend|perhaps|maybe|unconfirmed|unverified|questionable|doubtful|disputed|estimate|"
+    r"estimates|guess|guessed|recall|recalls|recalled|recollection|reportedly|allegedly|apparently|normal|reference|"
+    r"limit|limits|cutpoint|eligible|eligibility|qualif\w*)\b|\?")
+# for a value that must be current (AHI, BMI, age): words or dates that move it in time
+TEMPORAL = re.compile(r"\b(?:ago|previous|previously|prior|before|after|since|until|last|earlier|later|then|past|"
+                      r"used to|baseline|initial|initially|once|when|while|during|back|pre-?op\w*|post-?op\w*|"
+                      r"pre-?surgery|post-?surgery|at (?:the )?age|age of|yesterday|jan|january|feb|february|mar|march|"
+                      r"apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|"
+                      r"december|(?:19|20)[0-9]{2})\b|[0-9]+/[0-9]+")
+TEMPORAL_BEFORE = re.compile(r"\b(?:former|formerly|old|older|original|originally|highest|lowest|peak)\b")
+CONTINUE = ("or", "nor", "not", "never", "either", "than", "except", "unless", "if", "versus", "vs", "to", "through", "thru")
+CONDITIONAL = re.compile(r"^(?:[a-z/ ]{0,20}: )?(?:if|unless|whether|should|when|once|assuming|provided)\b")
+ABBREV = ("approx", "appr", "apx", "est", "ca", "vs", "max", "min", "dr", "mr", "mrs", "ms", "pt", "e.g", "i.e", "etc")
+ALT_AFTER = re.compile(r"^ ?(?:-|/|to|through|thru|and|or|vs|versus|x|\*|~|\+) ?[0-9]")
+NUMP = r"[0-9]+(?:\.[0-9]+)?"
+END = r"(?=$|[ \n;:.!?()\[\]]|,(?![0-9]))(?!\.[0-9])"
 
 
-def _has_word(text: str, i: int, w: str) -> bool:
-    j = i + len(w)
-    return (i == 0 or not _word(text[i - 1])) and (j >= len(text) or not _word(text[j]) or not _word(w[-1]))
+def _alts(words) -> str:
+    return "|".join(re.escape(w) for w in sorted(words, key=lambda w: -len(w)))
 
 
-def measure_ok(text: str, start: int, end: int, crit: dict) -> bool:
-    """The number at text[start:end] is tied to the criterion's measure: one of its names stands just before it,
-    joined only by plain words ("AHI 18", "AHI on PSG was 18", "BMI today 43.9", "quit in 2016"), or one of its
-    units stands right after it ("53-year-old", "20 pack-years")."""
-    s0 = start - 1 if _minus_before(text, start) else start
-    op, b = _bound_before(text, s0)
-    if op is None:
+def _boundary_at(text: str, i: int) -> bool:
+    """A clause ends at text[i]: a line break, , ; ! ? or a full stop followed by a space (not after an abbreviation)."""
+    ch = text[i]
+    if ch in "\n,;!?":
+        return True
+    if ch == "." and (i + 1 == len(text) or text[i + 1] in " \n"):
+        j = i
+        while j > 0 and (text[j - 1].isalpha() or text[j - 1] == "."):
+            j -= 1
+        return text[j:i] not in ABBREV
+    return False
+
+
+def _clause(text: str, a: int, b: int):
+    """(start, end of the clause holding text[a:b], end after the clauses that continue it after a , or ;
+    ("AHI 15, or fewer"))."""
+    i = a
+    while i > 0 and not _boundary_at(text, i - 1):
+        i -= 1
+    j = b
+    while j < len(text) and not _boundary_at(text, j):
+        j += 1
+    base = k = j
+    while k < len(text) and text[k] in ",;":
+        w = re.match(r"[ \n]*([a-z']+)", text[k + 1:k + 40])
+        if not (w and w.group(1) in CONTINUE):
+            break
+        k += 1
+        while k < len(text) and not _boundary_at(text, k):
+            k += 1
+    return i, base, k
+
+
+def _words(text: str) -> list:
+    return re.findall(r"\S+", text)
+
+
+def _before_digit(words: list) -> list:
+    """The words before the first one that holds a digit: a word after a later number belongs to that number."""
+    out = []
+    for w in words:
+        if any(ch.isdigit() for ch in w):
+            break
+        out.append(w)
+    return out
+
+
+def context_ok(text: str, a: int, b: int, now: bool, exclude=()) -> bool:
+    """Nothing around the plain span text[a:b] changes what its number means (see NEAR_BEFORE, NEAR_AFTER, CLAUSE,
+    TEMPORAL), and no word the criterion excludes (exclude: word starts, "cpap" for an AHI measured on CPAP) stands in
+    its sentence."""
+    ca, base, cb = _clause(text, a, b)
+    nxt, short, nw = "", False, []
+    if base < len(text) and text[base] in ",;":
+        k = base + 1
+        while k < len(text) and not _boundary_at(text, k):
+            k += 1
+        nw = _words(text[base + 1:k])
+        nxt, short = " ".join(_before_digit(nw)[:4]), len(nw) <= 4
+    prev = ""
+    if ca > 0 and text[ca - 1] in ",;":
+        k = ca - 1
+        while k > 0 and not _boundary_at(text, k - 1):
+            k -= 1
+        prev = " ".join(_words(text[k:ca - 1])[-3:])
+    if any(ord(ch) > 126 for ch in text[ca:cb]):
         return False
-    for w in crit.get("after", []):
-        if re.match(r"^[ -]?" + re.escape(w), text[end:end + len(w) + 1]) and _has_word(text, text.find(w, end), w):
-            return True
-    best = -1
-    lo = max(0, b - 60)
-    for w in crit.get("before", []):
-        i = text.rfind(w, lo, b)
-        while i >= 0 and not _has_word(text, i, w):
-            i = text.rfind(w, lo, i)
-        if i >= 0:
-            best = max(best, i + len(w))
-    if best < 0:
+    # a short clause after a , or ; is read as part of this one ("AHI 15, two years ago"); a longer one is its own
+    # statement and only its first words are checked for comparison words
+    before = prev + " | " + " ".join(_words(text[ca:a])[-4:])
+    after = " ".join(_before_digit(_words(text[b:base]))[:4]) + " | " + nxt + " | " + text[base:cb]
+    rest = text[ca:a] + " | " + text[b:cb] + " | " + (" ".join(nw) if short else "")
+    if base < len(text) and text[base] == "?":
         return False
-    link = text[best:b]
-    return bool(LINK_OK.match(link)) and not LINK_BAD.search(link)
+    far = " ".join(_before_digit(_words(text[b:base])))
+    if NEAR_BEFORE.search(before) or NEAR_AFTER.search(after) or FAR_AFTER.search(far) or CLAUSE.search(rest):
+        return False
+    if now and (TEMPORAL.search(rest) or TEMPORAL_BEFORE.search(text[ca:a])):
+        return False
+    sa, sb = _sentence_start(text, a), _sentence_end(text, b)
+    if exclude and re.search(r"\b(?:" + _alts(exclude) + r")", text[sa:sb]):
+        return False
+    return not CONDITIONAL.match(text[sa:a].lstrip(" \n"))
+
+
+def _sentence_start(text: str, a: int) -> int:
+    i = a
+    while i > 0 and not (text[i - 1] == "\n" or text[i - 1] in ";!?" or (text[i - 1] == "." and _boundary_at(text, i - 1))):
+        i -= 1
+    return i
+
+
+def _sentence_end(text: str, b: int) -> int:
+    j = b
+    while j < len(text) and not (text[j] == "\n" or text[j] in ";!?" or (text[j] == "." and _boundary_at(text, j))):
+        j += 1
+    return j
+
+
+def measure_spans(text: str, crit: dict, year: bool = False) -> list:
+    """Every place the note writes this criterion's measure in a plain form: [{"nums": [(s, e)...], "iv": interval or
+    None (written but not read with certainty), "a": start, "b": end}]. text is the note folded with line breaks.
+    year=True reads a four-digit year after the name instead (for "quit in 2016")."""
+    out = []
+    names, units, after = crit.get("before", []), crit.get("units", []), crit.get("after", [])
+    link = r"(?:(?: ?:)|(?: (?:" + _alts(LINK_WORDS) + r")))"
+    if names:
+        unit = (r"(?: ?-?(?P<unit>" + _alts(units) + r"))" + ("" if crit.get("unit_required") and not year else "?")) if units and not year else ""
+        num = r"(?P<n1>[0-9]{4})" if year else r"(?P<n1>" + NUMP + r")(?: ?(?:-|to) ?(?P<n2>" + NUMP + r"))?"
+        rx = (r"(?<![a-z0-9])(?:" + _alts(names) + r")(?![a-z0-9])(?: ?\((?:[a-z][a-z -]*|[34]%)\))?" + link + r"{0,6}" +
+              r"(?: ?(?P<op><=|>=|<|>|=))? ?" + num + unit + END)
+        for m in re.finditer(rx, text):
+            out.append(m)
+    if after and not year:
+        rx = (r"(?<![^ \n(:,;])(?:(?P<op><=|>=|<|>|=) ?)?(?P<n1>" + NUMP + r") ?-? ?(?P<unit>" + _alts(after) + r")(?![a-z0-9])")
+        for m in re.finditer(rx, text):
+            out.append(m)
+    spans = []
+    for m in out:
+        nums = [(m.start("n1"), m.end("n1"))]
+        n2 = m.groupdict().get("n2")
+        if n2:
+            nums.append((m.start("n2"), m.end("n2")))
+        spans.append({"nums": nums, "iv": _span_interval(text, m, crit, n2), "a": m.start(), "b": m.end()})
+    return spans
+
+
+def _span_interval(text: str, m, crit: dict, n2):
+    """The interval a plain span writes, or None if its clause or neighbours make it uncertain."""
+    v = _num(m.group("n1"))
+    op = m.groupdict().get("op") or ""
+    if n2 is not None:
+        w = _num(n2)
+        if op or w < v:
+            return None
+        iv = (v, True, w, True)
+    else:
+        iv = {"": (v, True, v, True), "=": (v, True, v, True), ">=": (v, True, INF, False), ">": (v, False, INF, False),
+              "<=": (-INF, False, v, True), "<": (-INF, False, v, False)}[op]
+    a, b = m.start(), m.end()
+    if ALT_AFTER.match(text[b:b + 12]) or not context_ok(text, a, b, crit.get("now", False), crit.get("exclude") or ()):
+        return None
+    sa = _sentence_start(text, a)
+    ctx = crit.get("context") or []
+    if ctx:
+        sb = _sentence_end(text, b)
+        if not any(c in text[sa:sb] for c in ctx):
+            return None
+    return iv
 
 
 def in_range(interval, crit: dict) -> bool:
@@ -384,108 +568,104 @@ def in_range(interval, crit: dict) -> bool:
     return all(x in (INF, -INF) or lo <= x <= hi for x in (interval[0], interval[2]))
 
 
-def value_in_quote(note_f: str, quote: str, value: str, crit: dict = None):
-    """Every place the quote stands in the note; in each, the number tokens equal to value. All must read the same,
-    and each must be tied to the criterion's measure."""
+def read_value(note_l: str, s: int, e: int, crit: dict, year: bool = False):
+    """What the number token at note_l[s:e] says for this criterion: (interval, "") or (None, code)."""
+    hits = [sp for sp in measure_spans(note_l, crit, year) if (s, e) in sp["nums"]]
+    if not hits:
+        return None, "V_NO_MEASURE"
+    ivs = {sp["iv"] for sp in hits}
+    if None in ivs or len(ivs) > 1:
+        return None, "V_AMBIGUOUS"
+    return ivs.pop(), ""
+
+
+def value_in_quote(note_l: str, quote: str, value: str, crit: dict):
+    """Every place the quote stands in the note; in each, the number tokens equal to value. Each must be the measure,
+    written plainly, and all must read the same."""
     q = fold(quote)
+    note_f = note_l.replace("\n", " ")
     try:
-        want = float(str(value).strip().replace(",", ""))
+        want = float(str(value).strip())
     except Exception:
         return None, "V_BAD"
-    if not math.isfinite(want):
+    if not math.isfinite(want) or want < 0:
         return None, "V_BAD"
-    seen, unlinked = set(), False
+    seen, codes = set(), []
     for i in find_all(note_f, q):
         for s, e in tokens_in(note_f, i, i + len(q)):
-            if _num(note_f[s:e]) == abs(want):
-                iv = number_at(note_f, s, e)
-                if iv is None:
-                    return None, "V_AMBIGUOUS"
-                if want < 0 and not (iv[0] == iv[2] == want):
-                    continue
-                if want >= 0 and iv[0] == iv[2] and iv[0] < 0:
-                    continue
-                if crit is not None and not measure_ok(note_f, s, e, crit):
-                    unlinked = True
-                    continue
-                seen.add(iv)
-    if not seen:
-        return None, ("V_NO_MEASURE" if unlinked else "V_NOT_IN_QUOTE")
-    if len(seen) > 1:
+            if _num(note_f[s:e]) == want:
+                iv, code = read_value(note_l, s, e, crit)
+                if code:
+                    codes.append(code)
+                else:
+                    seen.add(iv)
+    if "V_AMBIGUOUS" in codes or len(seen) > 1:
         return None, "V_AMBIGUOUS"
+    if not seen:
+        return None, ("V_NO_MEASURE" if codes else "V_NOT_IN_QUOTE")
     iv = seen.pop()
-    if crit is not None and not in_range(iv, crit):
+    if not in_range(iv, crit):
         return None, "V_OUT_OF_RANGE"
     return iv, ""
 
 
 # ---------------------------------------------------------------- derived values (pack-years, years since quitting)
 
-RATE_RE = re.compile(r"^ ?(packs?|cigarettes?|cigs?)(?: ?(?:a|per|each|every|/) ?day\b| daily\b)|^ ?(ppd)\b")
-YEARS_RE = re.compile(r"^ ?(?:years?|yrs?)\b")
+PACK_RE = re.compile(
+    r"(?<![0-9./a-z-])(?P<r>" + NUMP + r") ?(?:(?P<k>packs?|cigarettes?|cigs?) ?(?:a|per|each|every|/) ?day|"
+    r"(?P<k2>packs?|cigarettes?|cigs?) daily|(?P<ppd>ppd))(?:,? ?(?:for|x|over) )(?:the (?:past|last) )?"
+    r"(?P<y>" + NUMP + r") ?(?:years?|yrs?)(?![a-z0-9])(?! (?:ago|old|of age|later|earlier|before|after|prior|since))")
+RATE_ANY = re.compile(r"(?<![a-z])(?:packs?|ppd|cigarettes?|cigs?)(?![a-z])")
 
 
-def _point_tokens(note_f: str, q: str):
-    """(value, start, end) of each number token of the quote, wherever the quote stands, read as an exact point."""
-    out = []
-    for i in find_all(note_f, q):
-        for s, e in tokens_in(note_f, i, i + len(q)):
-            iv = number_at(note_f, s, e)
-            if iv is None:
-                return None
-            out.append((_num(note_f[s:e]), s, e, iv))
-    return out
-
-
-def formula_value(note_f: str, quote: str, formula: str, visit_year: int, crit: dict):
+def formula_value(note_l: str, quote: str, formula: str, visit_year: int, crit: dict):
     """The interval a derived value stands for, or (None, code). Only two fixed forms exist:
-      pack_years:  P * Y (packs a day times years) or C / 20 * Y (cigarettes a day / 20 times years), where the note
-                   writes "packs a day" / "ppd" / "cigarettes a day" right after P or C and "years" right after Y;
-      years_since: VISIT_YEAR - YEAR, where YEAR is a four-digit year tied to the measure ("quit in 2016"); known only
-                   to within one year either way."""
+      pack_years:  P * Y or C / 20 * Y, from one plain "P packs a day for Y years" / "C cigarettes a day for Y years"
+                   (or "P ppd for Y years") in the quote, the only smoking rate in its sentence;
+      years_since: VISIT_YEAR - YEAR, where the note writes "quit in YEAR" plainly; known only to within one year."""
     kind = crit.get("derive")
-    f = re.sub(r"\s+", "", str(formula or ""))
+    f = re.sub(r"\s+", "", str(formula or "")).replace("x", "*").replace("X", "*").replace("\u00d7", "*")
     q = fold(quote)
-    toks = _point_tokens(note_f, q)
-    if toks is None:
-        return None, "V_AMBIGUOUS"
+    note_f = note_l.replace("\n", " ")
+    places = find_all(note_f, q)
     if kind == "years_since":
-        m = re.fullmatch(r"VISIT_YEAR-([0-9]{4})", f)
+        m = re.fullmatch(r"VISIT_YEAR-([0-9]{4})", f.replace("VISIT_YEAR".replace("X", "*"), "VISIT_YEAR"))
         if not m:
             return None, "F_BAD"
         y = float(m.group(1))
-        hits = [t for t in toks if t[0] == y]
-        if not hits:
+        toks = [(s, e) for i in places for s, e in tokens_in(note_f, i, i + len(q)) if _num(note_f[s:e]) == y]
+        if not toks:
             return None, "F_NUMBER_NOT_IN_QUOTE"
-        if any(t[3][0] != t[3][2] for t in hits) or not all(measure_ok(note_f, t[1], t[2], crit) for t in hits):
-            return None, "V_NO_MEASURE"
+        got = [read_value(note_l, s, e, crit, year=True) for s, e in toks]
+        if any(code for _iv, code in got):
+            return None, next(code for _iv, code in got if code)
         if not 1900 <= y <= visit_year:
             return None, "V_OUT_OF_RANGE"
         v = visit_year - y
         return ((0.0, True, 1.0, False) if v == 0 else (v - 1, False, v + 1, False)), ""
     if kind == "pack_years":
-        m = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(/20)?\*([0-9]+(?:\.[0-9]+)?)(/20)?", f)
+        m = re.fullmatch(r"(" + NUMP + r")(/20)?\*(" + NUMP + r")(/20)?", f)
         if not m or (m.group(2) and m.group(4)):
             return None, "F_BAD"
         a, b, per20 = float(m.group(1)), float(m.group(3)), bool(m.group(2) or m.group(4))
-        rates, years = [], []
-        for val, s, e, iv in toks:
-            if iv[0] != iv[2]:
-                continue
-            r = RATE_RE.match(note_f[e:e + 30])
-            if r:
-                rates.append((val, "cig" if (r.group(1) or "").startswith("cig") else "pack"))
-            elif YEARS_RE.match(note_f[e:e + 8]):
-                years.append(val)
-        ok = False
-        for rv, rk in rates:
-            for yv in years:
-                if {a, b} == {rv, yv} or (a == b == rv == yv):
-                    if (rk == "cig") == per20:
-                        ok = True
-        if not ok:
-            vals = [t[0] for t in toks]
-            return None, ("F_NUMBER_NOT_IN_QUOTE" if a not in vals or b not in vals else "F_UNITS")
+        found = []
+        for i in places:
+            for pm in PACK_RE.finditer(note_l):
+                if not (i <= pm.start() and pm.end() <= i + len(q)):
+                    continue
+                cig = (pm.group("k") or pm.group("k2") or "").startswith("cig")
+                r, y = _num(pm.group("r")), _num(pm.group("y"))
+                sa = _sentence_start(note_l, pm.start())
+                sb = _sentence_end(note_l, pm.end())
+                ok = (context_ok(note_l, pm.start(), pm.end(), False, crit.get("exclude") or ()) and len(RATE_ANY.findall(note_l[sa:sb])) == 1 and
+                      not ALT_AFTER.match(note_l[pm.end():pm.end() + 12]))
+                found.append((r, y, cig, ok))
+        vals = [x for r, y, _c, _ok in found for x in (r, y)]
+        if not found or a not in vals or b not in vals:
+            return None, "F_NUMBER_NOT_IN_QUOTE"
+        good = [(r, y, cig) for r, y, cig, ok in found if ok and sorted([a, b]) == sorted([r, y]) and cig == per20]
+        if not good:
+            return None, ("V_AMBIGUOUS" if any(not ok for *_x, ok in found) else "F_UNITS")
         v = round(a * b / (20.0 if per20 else 1.0), 9)
         iv = (v, True, v, True)
         if not in_range(iv, crit):
@@ -570,17 +750,23 @@ def normalise_policy(p) -> dict:
             if derive not in DERIVE_KINDS:
                 raise ValueError(f"{cid}: derive is false, \"pack_years\" or \"years_since\"")
             before, after, valid = c.get("before", []), c.get("after", []), c.get("valid")
-            for lst in (before, after):
+            units, context, exclude = c.get("units", []), c.get("context", []), c.get("exclude", [])
+            for lst in (before, after, units, context, exclude):
                 if not isinstance(lst, list) or len(lst) > 16 or \
-                        not all(isinstance(w, str) and 2 <= len(w) <= 40 and w == fold(w) for w in lst):
-                    raise ValueError(f"{cid}: before / after: up to 16 lower-case names of the measure")
+                        not all(isinstance(w, str) and 2 <= len(w) <= 40 and w == fold(w) and w.isascii() for w in lst):
+                    raise ValueError(f"{cid}: before / after / units / context / exclude: up to 16 lower-case ASCII words each")
+            if c.get("unit_required", False) not in (True, False) or c.get("now", False) not in (True, False):
+                raise ValueError(f"{cid}: unit_required and now are true or false")
+            if c.get("unit_required") and not units:
+                raise ValueError(f"{cid}: unit_required needs units")
             if not before and not after:
                 raise ValueError(f"{cid}: give the names of the measure (before) or its units (after)")
             if not isinstance(valid, list) or len(valid) != 2 or \
                     not all(not isinstance(x, bool) and isinstance(x, (int, float)) for x in valid) or not valid[0] < valid[1]:
                 raise ValueError(f"{cid}: valid: [lowest, highest] plausible value")
             n.update({"measure": measure, "op": op, "threshold": th, "unit": str(unit)[:20], "derive": derive,
-                      "before": before, "after": after, "valid": valid})
+                      "before": before, "after": after, "units": units, "unit_required": bool(c.get("unit_required")),
+                      "now": bool(c.get("now")), "context": context, "exclude": exclude, "valid": valid})
         ids.add(cid)
         out.append(n)
     logic = p.get("logic")
@@ -594,15 +780,14 @@ def normalise_policy(p) -> dict:
 
 def _implies(iv, op: str, t: float) -> bool:
     """The interval the policy words write around the threshold is what 'x op t' means ("at least 15" is >= 15;
-    "15" alone or "50 - 77" says nothing against any operator)."""
+    "15" alone says nothing against any operator; in "50 - 77" the 50 may only be a lower bound (>= 50) and the 77
+    only an upper bound (<= 77))."""
     lo, lc, hi, hc = iv
     if lo == hi:
         return True
-    if hi == INF:
-        return op in (">=", ">") and (op == ">=") == lc
-    if lo == -INF:
-        return op in ("<=", "<") and (op == "<=") == hc
-    return True
+    low_end = t == lo and op in (">=", ">") and (op == ">=") == lc      # "at least 50", the 50 of "50 - 77"
+    high_end = t == hi and op in ("<=", "<") and (op == "<=") == hc     # "77 or younger", the 77 of "50 - 77"
+    return low_end or high_end
 
 
 # ---------------------------------------------------------------- the model's reading
@@ -625,6 +810,8 @@ Rules:
   the same measure at the same time). A bound or range is still FOUND: for "AHI <5" or "at least 15 events" give
   the number ("5", "15") and keep the sign or words in the quote; the bound is read from the quote.
   Put the measure's name or unit in the quote with the number ("AHI 18 events per hour", "53-year-old").
+  For years since quitting, give a number only when the note says "N years ago"; if it gives the year, use the year
+  formula below; if it gives months or an age, still answer FOUND with the number (code decides).
 - Derived values: if the criterion says "pack-years formula allowed" and the note gives only packs (or cigarettes) a
   day and years smoked, give "formula": "P * Y" (for example "1.5 * 30") or "C / 20 * Y" (for example "30 / 20 * 25"),
   with the numbers as written in your quote. If it says "year formula allowed" and the note gives only the year the
@@ -649,8 +836,11 @@ def describe_criteria(policy: dict) -> str:
     return "\n".join(lines)
 
 
-SERVICE_ASK = ('S0 (FACT): The note asks for the requested service named above. NOT_MET if the note asks for a different '
-               'procedure or service (quote it); MET if it names the requested service; NOT_DOCUMENTED if it does not say.')
+SERVICE_ASK = ('S0 (FACT): The note asks for the requested service named above. NOT_MET only if the note asks for a '
+               'different procedure INSTEAD OF the requested one (quote that request). Other orders, referrals, tests, '
+               'labs, past history and other people\'s procedures do not count, and an equivalent device or method '
+               'counts as the same service (APAP or auto-CPAP is CPAP). MET if it names the requested service; '
+               'NOT_DOCUMENTED if it does not say.')
 
 
 def build_prompt(policy: dict, case: dict) -> str:
@@ -691,8 +881,11 @@ def read_items(raw, policy: dict, case: dict):
     """The model's answer to per-criterion items {id, status, quote, value, formula, truth, code, interval}. truth is
     True / False / None (unknown). Returns (items, "") or (None, error code). Only text code has checked is kept: a
     quote that is not the note's own words is stored empty (Q_UNVERIFIED); unused fields are stored empty.
-    The first item, S0, says whether the note asks for a different procedure than the requested service; only a
-    quoted NOT_MET counts against the request (an absent or unsure S0 changes nothing)."""
+    The first item, S0, says whether the note asks for a different procedure instead of the requested service: a
+    NOT_MET or CONFLICTING S0 makes it unknown (the case goes to a person); it never denies and never pays.
+    In round 2 (after an addendum) every reading must agree with round 1: a value round 1 read stays, a number round 1
+    read as a range may only be narrowed inside it, and only what round 1 found not documented may be filled in.
+    Anything else is A_CONFLICT or A_HUMAN, and the case goes to a person."""
     try:
         a = _parse(raw)
     except Exception:
@@ -709,7 +902,8 @@ def read_items(raw, policy: dict, case: dict):
     by.setdefault(SERVICE_ITEM, {"id": SERVICE_ITEM, "status": "NOT_DOCUMENTED"})
     if sorted(by) != sorted(want + [SERVICE_ITEM]):
         return None, "M_SCHEMA"
-    note_f = fold(note_text(case))
+    note_l = fold_lines(note_text(case))
+    note_f = note_l.replace("\n", " ")
     vy = int(case["visit_date"][:4])
     prior = case.get("prior") or {}
     items = []
@@ -738,13 +932,13 @@ def read_items(raw, policy: dict, case: dict):
             item["quote"] = quote
             if formula.strip() and rv == "":
                 item["formula"] = formula
-                iv, code = formula_value(note_f, quote, formula, vy, c) if c["derive"] else (None, "F_NOT_ALLOWED")
+                iv, code = formula_value(note_l, quote, formula, vy, c) if c["derive"] else (None, "F_NOT_ALLOWED")
             else:
                 # a value written with its sign or bound ("<5", ">=15 events") is read by its number only; the bound
                 # is always read from the note itself
                 item["value"] = rv
-                m = re.search(r"-?[0-9]+(?:\.[0-9]+)?|-?\.[0-9]+", rv.replace(",", ""))
-                iv, code = value_in_quote(note_f, quote, m.group(0) if m else rv, c)
+                m = re.search(r"[0-9]+(?:\.[0-9]+)?", rv)
+                iv, code = value_in_quote(note_l, quote, m.group(0) if m else rv, c)
             item["code"] = code
             item["interval"] = iv
             if iv is not None and not code:
@@ -753,16 +947,42 @@ def read_items(raw, policy: dict, case: dict):
                 if t is None:
                     item["code"] = "N_BETWEEN"
         if c["id"] == SERVICE_ITEM:
-            item["truth"] = item["truth"] is not False
-        p = prior.get(c["id"])
-        if p is not None and item["truth"] is not None and item["truth"] != p:
-            # an addendum may add what was missing, but it may not overturn what the first review read
-            item["truth"], item["code"] = None, "A_CONFLICT"
+            if st in ("NOT_MET", "CONFLICTING"):
+                item["truth"], item["code"] = None, item["code"] or "S_FLAGGED"
+            else:
+                item["truth"] = True
         if item["interval"] is not None:
             lo, lc, hi, hc = item["interval"]
             item["interval"] = [_fmt(lo), lc, _fmt(hi), hc]
+        if prior:
+            _against_round_one(item, prior.get(c["id"]))
         items.append(item)
     return items, ""
+
+
+def _iv(x):
+    return None if x is None else (float(x[0]), x[1], float(x[2]), x[3])
+
+
+def _inside(new, old) -> bool:
+    lo, lc, hi, hc = new
+    olo, olc, ohi, ohc = old
+    return (lo > olo or (lo == olo and (olc or not lc))) and (hi < ohi or (hi == ohi and (ohc or not hc)))
+
+
+def _against_round_one(item: dict, p):
+    """Round 2: an addendum may fill in what round 1 found not documented, or narrow a range round 1 read; it may not
+    overturn anything round 1 read, nor settle what round 1 could not read (that goes to a person)."""
+    if p is None:
+        return
+    pt, piv, pc = p.get("truth"), _iv(p.get("interval")), p.get("code", "")
+    new = _iv(item["interval"])
+    if pt is not None or pc == "N_BETWEEN":
+        if (pt is not None and item["truth"] is not None and item["truth"] != pt) or \
+                (piv is not None and new is not None and not _inside(new, piv)):
+            item["truth"], item["code"] = None, "A_CONFLICT"
+    elif pc != "M_NOT_DOCUMENTED":
+        item["truth"], item["code"] = None, "A_HUMAN"
 
 
 # ---------------------------------------------------------------- verdict
@@ -803,6 +1023,9 @@ def decide(items, policy: dict, case: dict, code: str = "") -> dict:
     if case["service"] not in policy["services"]:
         return {"verdict": "NOT_COVERED", "reasons": ["SERVICE"], "code": "", "items": items}
     truth = {i["id"]: i["truth"] for i in items}
+    held = sorted(i["id"] for i in items if i["code"] in ("A_CONFLICT", "A_HUMAN"))
+    if held:
+        return {"verdict": "MISSING_INFO", "reasons": held, "code": "", "items": items}
     logic = {"all": [SERVICE_ITEM, policy["logic"]]}
     v = evaluate(logic, truth)
     if v is True:
@@ -1195,7 +1418,7 @@ class PriorAuthorization(gl.Contract):
         elif r["verdict"] == "NOT_COVERED":
             plan["held"] = str(int(plan["held"]) - a)
             case["state"] = "RELEASED"
-        elif r["verdict"] == "MISSING_INFO" and case["round"] == 1:
+        elif r["verdict"] == "MISSING_INFO" and case["round"] == 1 and SERVICE_ITEM not in r["reasons"]:
             case["state"] = "AWAITING_INFO"
             case["window_from"] = now
         else:
@@ -1230,7 +1453,8 @@ class PriorAuthorization(gl.Contract):
         if am is None or not date_minute(case["case"]["visit_date"]) <= am <= now:
             raise gl.vm.UserError("addendum_date: a real date, YYYY-MM-DD, from the visit date to today")
         # what the first review read stays: the addendum may fill in what was missing, not overturn it
-        case["case"]["prior"] = {i["id"]: i["truth"] for i in case["results"][-1]["items"] if i["truth"] is not None}
+        case["case"]["prior"] = {i["id"]: {"truth": i["truth"], "interval": i["interval"], "code": i["code"]}
+                                 for i in case["results"][-1]["items"]}
         case["case"]["addendum"] = addendum
         case["case"]["addendum_date"] = addendum_date
         case["round"] = 2

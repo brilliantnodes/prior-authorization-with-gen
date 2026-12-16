@@ -28,18 +28,22 @@ when the records were in fact enough
 3. **Review.** Each validator's own Artificial Intelligence Agent reports, per criterion, a status and the note's
    exact words. Code then:
    - checks every quote is in the note, and stores only text it has checked;
-   - reads every number **and the sign or bound written with it from the note itself** (so `AHI <5` is stored as
-     "below 5", never as 5). Code reads a number only when the note writes it plainly next to its measure's name or
-     unit ("AHI 18", "AHI on the PSG was 18", "53-year-old"). Wordings it does not read with certainty ("AHI 15 or
-     less", "BMI not greater than 40", "between 10 and 20", "quit before 2014", "high 30s", a decimal comma) give
-     MISSING_INFO, never a payment;
+   - reads every number **and the sign written with it from the note itself** (so `AHI <5` is stored as "below
+     5", never as 5). Code reads a number only in two plain forms, the measure's name then the number ("AHI 18
+     events per hour", "AHI on the PSG was 18", "BMI today 43.9 kg/m2") or the number then its unit ("53-year-old",
+     "20 pack-years"), and only when nothing near it changes what it means (a comparison or approximation word, an
+     alternative value, a negation, a condition, another person, or for a current value a word or date that moves it
+     in time). Everything else ("AHI 15 or less", "at or below 35", "about 20 pack-years", "AHI 10 or 20", "quit 18
+     months ago", "BMI 45 in 2019") gives MISSING_INFO: never a payment and never a denial;
    - recomputes two fixed formulas: pack-years (packs a day times years, or cigarettes a day / 20 times years, with
      the units written in the note) and years since quitting (visit year minus the quit year, known only to within a
      year);
-   - refuses notes with invisible or control characters, digits other than 0 to 9, or prompt fences, and visit dates
-     that are not real, are in the future or are more than a year old;
-   - computes the verdict from the policy's logic with three values (shown / shown not met / unknown). The note must
-     not ask for a different procedure than the service sent (S0).
+   - accepts notes made only of printable ASCII, Latin-1 letters and a few clinical signs (so no invisible or
+     look-alike characters and no digits other than 0 to 9), with no prompt fences, and visit dates that are real
+     and within the last year;
+   - computes the verdict from the policy's logic with three values (shown / shown not met / unknown). If the
+     validators' models say the note may ask for a different procedure than the service sent (S0), the case goes to
+     the human reviewer; S0 never denies and never pays.
 4. **Verdicts:** `COVERED` (provider credited), `NOT_COVERED` (hold released to the plan), `MISSING_INFO` (the
    provider may add one addendum for a second and last review), `CANNOT_JUDGE` (to the human).
 5. **Agreement:** a validator accepts the leader's result only if its own reading gives the same verdict for the same
@@ -49,17 +53,19 @@ when the records were in fact enough
    of the addendum). Our runner and the try page send it once, with no leader rotations, so a split network leaves the
    case open; after the window anyone can escalate it to the plan's human reviewer. The contract itself cannot see a
    review that was not accepted, so it only limits reviews to the window.
-7. **An addendum may add, not overturn.** After MISSING_INFO the provider may add one dated addendum; a criterion the
-   first review read as met or not met cannot be flipped by it (A_CONFLICT, so the case goes to the human).
+7. **An addendum may add, not overturn.** After MISSING_INFO the provider may add one dated addendum. It may fill in
+   only what the first review found not documented, or narrow a range the first review read; a change to anything
+   else sends the case to the human (A_CONFLICT or A_HUMAN).
 8. **Denials are checked too:** the record says whether the insurer's stated reason is supported, partly supported,
    not supported, or cites a rule that is not in the written policy.
 
 ## Results
 
-Held-out run on 60 synthetic cases (contract v0.1, pre-registered): **0 wrong approvals and 0 wrong denials**, 60 of 60
-verdicts as labelled; a plain one-model baseline made 4 wrong approvals (53 of 60). Counted strictly, one review
-needed a second leader, so 59 of 60 with 1 escalation. Full table, errata and what the run does not show:
-[eval/RESULTS.md](eval/RESULTS.md).
+Held-out run on 60 synthetic cases (contract **v0.1**, pre-registered): **0 wrong approvals and 0 wrong denials**, 60
+of 60 verdicts as labelled; a plain one-model baseline made 4 wrong approvals (53 of 60). Counted strictly, one
+review needed a second leader, so 59 of 60 with 1 escalation. Two independent reviews then found note wordings the
+held-out set does not contain that v0.1 and v0.3 misread; v0.4 (this code) answers MISSING_INFO for all of them but
+**has not been run live yet**. Full table, errata and the review findings: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Policies in this demo
 
@@ -78,11 +84,17 @@ words and says so.
 
 ## Limits
 
-- The plan writes each criterion's question ("ask") and the logic. Code checks that every criterion quotes the
-  policy word for word, that a threshold is written in its own quote with the same bound, and that the logic uses
-  every criterion once; it cannot check that the questions and the logic mean what the policy means. Policies are
-  public and can never be changed, so anyone can read them.
-- "About", "approximately" and similar words are read as plus or minus 10%.
+- The plan writes each criterion's question ("ask"), the logic, and the words that name each measure. Code checks
+  that every criterion quotes the policy word for word, that a threshold is written in its own quote with the same
+  bound (in "50 - 77" the 50 may only be a lower bound and the 77 an upper one), and that the logic uses every
+  criterion once; it cannot check that the questions and the logic mean what the policy means (a plan could register
+  logic stricter than its text). Policies are public and can never be changed, so anyone can read them.
+- The reader is strict on purpose: it gives MISSING_INFO for some ordinary wordings too ("AHI 22 events per hour,
+  CPAP recommended", "BMI 41, up from 38", "67 years, female"), and these cost a human review.
+- The visit date and the note are the provider's own statements. Code checks only that the date is real and within
+  the last year; "years since quitting" from a quit year is known only to within a year.
+- An S0 answer of "asks for a different procedure" from the validators' models, even a wrong one, sends the case to
+  the human reviewer. S0 has not been run live.
 - A case sent to the human reviewer has no deadline in this demo.
 
 - A clinical note must never be public on a chain. Real use needs privacy (for example only hashes on chain and the
@@ -97,5 +109,8 @@ words and says so.
 python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
+
+The live tools (`tools/live.py`, `tools/studio.py`) need genlayer-py 0.19.2 (`requirements-live.txt`) in their own
+venv; `tests/test_runner.py` runs there and is skipped in the contract venv.
 
 MIT licence. Coverage policy texts are United States government works (public domain).

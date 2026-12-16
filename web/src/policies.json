@@ -31,9 +31,14 @@
      "years of age",
      "yo",
      "y/o",
+     "y.o.",
      "yr old",
-     "yr-old"
+     "yr-old",
+     "yrs old",
+     "yof",
+     "yom"
     ],
+    "now": true,
     "valid": [
      0,
      120
@@ -59,9 +64,14 @@
      "years of age",
      "yo",
      "y/o",
+     "y.o.",
      "yr old",
-     "yr-old"
+     "yr-old",
+     "yrs old",
+     "yof",
+     "yom"
     ],
+    "now": true,
     "valid": [
      0,
      120
@@ -88,7 +98,7 @@
      "pack-year",
      "pack years",
      "pack year",
-     "pack-year history of"
+     "pack-yrs"
     ],
     "after": [
      "pack-year",
@@ -96,8 +106,19 @@
      "pack year",
      "pack years",
      "pack-yr",
+     "pack-yrs",
+     "pack yrs",
      "pk-yr",
+     "pk-yrs",
+     "pk yrs",
      "py"
+    ],
+    "exclude": [
+     "household",
+     "secondhand",
+     "second-hand",
+     "passive",
+     "exposure"
     ],
     "valid": [
      0,
@@ -122,18 +143,35 @@
     "derive": "years_since",
     "before": [
      "quit",
+     "quit smoking",
      "quitting",
-     "stopped",
      "stopped smoking",
-     "ceased",
-     "gave up",
-     "ex-smoker",
-     "former smoker",
-     "smoke-free",
-     "smoke free",
-     "abstinent"
+     "ceased smoking",
+     "gave up smoking"
     ],
-    "after": [],
+    "units": [
+     "years ago",
+     "year ago",
+     "yrs ago",
+     "yr ago"
+    ],
+    "unit_required": true,
+    "context": [
+     "smok",
+     "tobacco",
+     "cigar"
+    ],
+    "exclude": [
+     "vap",
+     "e-cig",
+     "ecig",
+     "alcohol",
+     "drink",
+     "marijuana",
+     "cannabis",
+     "chew",
+     "snuff"
+    ],
     "valid": [
      0,
      100
@@ -211,12 +249,38 @@
     "before": [
      "ahi",
      "rdi",
+     "rei",
+     "pahi",
      "apnea-hypopnea index",
      "apnea hypopnea index",
      "apnoea-hypopnoea index",
-     "respiratory disturbance index"
+     "respiratory disturbance index",
+     "respiratory event index"
     ],
-    "after": [],
+    "units": [
+     "events per hour",
+     "events/hour",
+     "events/hr",
+     "events/h",
+     "per hour",
+     "/h",
+     "/hr",
+     "events"
+    ],
+    "exclude": [
+     "cpap",
+     "apap",
+     "bipap",
+     "bilevel",
+     "pap",
+     "titrat",
+     "residual",
+     "treated",
+     "treatment",
+     "therapy",
+     "oral appliance"
+    ],
+    "now": true,
     "valid": [
      0,
      200
@@ -234,12 +298,38 @@
     "before": [
      "ahi",
      "rdi",
+     "rei",
+     "pahi",
      "apnea-hypopnea index",
      "apnea hypopnea index",
      "apnoea-hypopnoea index",
-     "respiratory disturbance index"
+     "respiratory disturbance index",
+     "respiratory event index"
     ],
-    "after": [],
+    "units": [
+     "events per hour",
+     "events/hour",
+     "events/hr",
+     "events/h",
+     "per hour",
+     "/h",
+     "/hr",
+     "events"
+    ],
+    "exclude": [
+     "cpap",
+     "apap",
+     "bipap",
+     "bilevel",
+     "pap",
+     "titrat",
+     "residual",
+     "treated",
+     "treatment",
+     "therapy",
+     "oral appliance"
+    ],
+    "now": true,
     "valid": [
      0,
      200
@@ -257,12 +347,38 @@
     "before": [
      "ahi",
      "rdi",
+     "rei",
+     "pahi",
      "apnea-hypopnea index",
      "apnea hypopnea index",
      "apnoea-hypopnoea index",
-     "respiratory disturbance index"
+     "respiratory disturbance index",
+     "respiratory event index"
     ],
-    "after": [],
+    "units": [
+     "events per hour",
+     "events/hour",
+     "events/hr",
+     "events/h",
+     "per hour",
+     "/h",
+     "/hr",
+     "events"
+    ],
+    "exclude": [
+     "cpap",
+     "apap",
+     "bipap",
+     "bilevel",
+     "pap",
+     "titrat",
+     "residual",
+     "treated",
+     "treatment",
+     "therapy",
+     "oral appliance"
+    ],
+    "now": true,
     "valid": [
      0,
      200
@@ -329,7 +445,15 @@
      "body mass index",
      "body-mass index"
     ],
-    "after": [],
+    "units": [
+     "kg/m2",
+     "kg/m^2"
+    ],
+    "exclude": [
+     "pregnan",
+     "postpartum"
+    ],
+    "now": true,
     "valid": [
      10,
      100

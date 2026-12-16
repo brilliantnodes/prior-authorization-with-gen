@@ -40,4 +40,8 @@ def _patch_warp():
     _vm.VMContext._refresh_gl_message = refresh
 
 
-_patch_warp()
+
+try:
+    _patch_warp()
+except ImportError:     # the live venv (tests/test_runner.py only) has no genlayer-test
+    pass

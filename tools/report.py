@@ -4,7 +4,9 @@
   python tools/report.py TAG --json   -> the measures as JSON (used by the project page)
 
 Escalations are split by cause: the review transaction was not accepted (UNDETERMINED or similar), no result came
-back, nothing was sent, or the model gave no usable answer (CANNOT_JUDGE). Rotations are read from
+back, nothing was sent, or the model gave no usable answer (CANNOT_JUDGE). Cases never opened are counted apart
+(OPEN_SENT_NO_ID: the open_case was handed to the node with no id, so the case may exist on chain), and so are cases
+left OPEN or AWAITING_INFO (no measure counts them as decided). Rotations are read from
 <TAG>-rotations.json when it exists (leader rotations the network used for each review, read back from Studio).
 """
 import json
@@ -22,17 +24,20 @@ SUPERVISION = {"heldout-cpap-09", "heldout-cpap-14", "heldout-cpap-16"}
 def score(tag):
     d = json.loads((RUNS / f"{tag}.json").read_text())
     cases = {c["id"]: c for c in json.loads((ROOT / "eval" / f"cases-{d['split']}.json").read_text())}
-    reviews = {}
+    reviews, opens = {}, {}
     for s in d["steps"]:
         if s["what"] == "review":
             reviews[s["case"]] = s
+        if s["what"] == "open_case":
+            opens[s["case"]] = s
     rows = []
     for ref, c in cases.items():
         ch = d["chain"].get(ref)
         exp = c["expected"]
         st = reviews.get(ref)
-        if ch is None:
-            v, rs, b, cause = "NOT_OPENED", [], "", "NOT_OPENED"
+        if ch is None:   # an open_case handed to the node with no id may still exist on chain: say so
+            taken = (opens.get(ref) or {}).get("status") == "TAKEN_NO_ID"
+            v, rs, b, cause = "NOT_OPENED", [], "", ("OPEN_SENT_NO_ID" if taken else "NOT_OPENED")
         else:
             v = ch["verdict"] or ch["state"]
             rs = ch["results"][-1]["reasons"] if ch["results"] else []
@@ -58,7 +63,9 @@ def measures(rows, key):
     if key == "got":
         neg = [r for r in rows if r["got"] == r["expected"] and r["got"] in ("NOT_COVERED", "MISSING_INFO")]
         out["4_reasons_match"] = f"{sum(1 for r in neg if r['reasons'] == r['exp_reasons'])} of {len(neg)}"
-        out["5_escalations"] = dict(Counter(r["cause"] for r in rows if r["cause"]))
+        out["5_escalations"] = dict(Counter(r["cause"] for r in rows if r["cause"] and r["got"] != "NOT_OPENED"))
+        out["not_opened"] = dict(Counter(r["cause"] for r in rows if r["got"] == "NOT_OPENED"))
+        out["left_open"] = sorted(r["id"] for r in rows if r["got"] in ("OPEN", "AWAITING_INFO"))
         acc = [r for r in rows if r["votes"]]
         out["7_accepted_with_a_dissent"] = f"{sum(1 for r in acc if any(v != 'agree' for v in r['votes'] if v != 'idle'))} of {len(acc)}"
         out["voters_per_review"] = dict(Counter(sum(1 for v in r["votes"] if v != "idle") for r in acc))

@@ -165,7 +165,7 @@ def _limited(e) -> bool:
 
 
 def _backoff(call, what):
-    """Retry only when Studio refused the request for its rate limit: a refused request was not taken."""
+    """Retry a read (fee estimate) when Studio refused it for its rate limit. Never used around a send."""
     for i in range(8):
         try:
             return call()
@@ -176,44 +176,85 @@ def _backoff(call, what):
             time.sleep(15 * (i + 1))
 
 
-def send(role, addr, fn, fargs, value=0):
-    """One send only: a retry after the node got it would be a second transaction (rate-limit refusals excepted)."""
-    c, a = ACCTS[role]
-    fees = _backoff(lambda: _fees(c, a, addr, fn, fargs, value), "fee estimate")
-    tx = _backoff(lambda: c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=fees), fn)
-    return tx, result(wait(c, tx))
-
-
 class Taken(Exception):
-    """The node took the transaction (the account's nonce moved) but no transaction id came back. Never send again."""
+    """The signed transaction was handed to the node but no GenLayer transaction id could be read for it. Never send
+    it again. evm: the EVM hash of the signed transaction (known before it was sent)."""
+
+    def __init__(self, msg, evm=None):
+        super().__init__(msg)
+        self.evm = evm
 
 
 def _nonce(c, a):
     return c.w3.eth.get_transaction_count(a.address, "pending")
 
 
-def send_tx(role, addr, fn, fargs, value=0, rotations=None):
-    """The send alone, at most once. Returns the transaction id. If the send raises, the account's pending nonce is
-    read again: if it moved, the node took the transaction and Taken is raised (the caller must never send again);
-    if it did not move, nothing was taken and the error is raised as it is. rotations: the most leader rotations
-    the network may use for this transaction (None = genlayer-py's default, 3 on studionet)."""
+def _tx_id_from_receipt(c, receipt):
+    """The GenLayer transaction id in the consensus contract's NewTransaction or CreatedTransaction event."""
+    from web3.logs import DISCARD
+    cm = c.w3.eth.contract(abi=c.chain.consensus_main_contract["abi"])
+    for name in ("NewTransaction", "CreatedTransaction"):
+        ev = cm.get_event_by_name(name).process_receipt(receipt, DISCARD)
+        if ev:
+            return c.w3.to_hex(ev[0]["args"]["txId"])
+    return None
+
+
+def _recover(c, evm, seconds=900):
+    """Poll for the receipt of the EVM transaction evm and read its GenLayer id; None if none came in time."""
+    deadline = time.time() + seconds
+    while time.time() < deadline:
+        try:
+            receipt = c.w3.eth.get_transaction_receipt(evm)
+            if receipt is not None:
+                return _tx_id_from_receipt(c, receipt) if receipt.status == 1 else None
+        except Exception:
+            pass
+        time.sleep(10)
+    return None
+
+
+def send_tx(role, addr, fn, fargs, value=0, rotations=None, on_raw=None):
+    """The send alone, at most once. Returns the GenLayer transaction id.
+
+    The client's provider is wrapped so the EVM hash of the signed transaction (keccak of its raw bytes) is known,
+    and passed to on_raw (to be written to the run log), BEFORE eth_sendRawTransaction is called. If anything fails
+    after that point, the transaction is never sent again: its id is recovered from the receipt of that hash
+    (NewTransaction or CreatedTransaction event), or Taken is raised with the hash. If the failure came before the
+    raw transaction was handed over (fee estimate, nonce, signing), nothing was sent and the error is raised as it is.
+    rotations: the most leader rotations the network may use for this transaction (None = genlayer-py's default, 3 on
+    studionet)."""
+    from eth_utils import keccak
     c, a = ACCTS[role]
     fees = _backoff(lambda: _fees(c, a, addr, fn, fargs, value), "fee estimate")
-    n0 = _backoff(lambda: _nonce(c, a), "nonce")
     kw = {} if rotations is None else {"consensus_max_rotations": rotations}
+    handed = []
+    inner = c.provider.make_request
+
+    def guarded(method, params, *args, **kwargs):
+        if method == "eth_sendRawTransaction":
+            if handed:
+                raise RuntimeError("a second raw transaction in one send: refused")
+            raw = params[0]
+            evm = "0x" + keccak(hexstr=raw).hex().removeprefix("0x")
+            handed.append(evm)
+            if on_raw is not None:
+                on_raw(evm)
+        return inner(method, params, *args, **kwargs)
+
+    c.provider.make_request = guarded
     try:
         return c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=fees, **kw)
     except Exception as e:
-        for _ in range(6):
-            time.sleep(10)
-            try:
-                n1 = _nonce(c, a)
-                break
-            except Exception:
-                n1 = None
-        if n1 is None or n1 > n0:
-            raise Taken(f"nonce {n0} -> {n1}: {str(e)[:160]}")
-        raise
+        if not handed:
+            raise
+        tx = _recover(c, handed[0])
+        if tx:
+            log(f"  {fn}: recovered the id {tx} from EVM tx {handed[0]} after: {str(e)[:120]}")
+            return tx
+        raise Taken(f"EVM tx {handed[0]} handed to the node, no id: {str(e)[:160]}", evm=handed[0])
+    finally:
+        c.provider.make_request = inner
 
 
 def wait_result(role, tx, seconds=1800):

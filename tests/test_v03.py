@@ -52,14 +52,20 @@ def lung_c6(phrase, quote, formula="", value=""):
     ("AHI not 15 events per hour", "15"), ("AHI no less than 10 and 20 at most", "20"), ("AHI 15 or so", "15"),
 ])
 def test_bound_words_after_or_around_the_number_never_pay(text, value):
-    r = cpap_nosym(text, value)
+    try:
+        r = cpap_nosym(text, value)
+    except ValueError:      # v0.4: look-alike characters are refused when the case is opened
+        return
     assert r["verdict"] == "MISSING_INFO", (text, r["verdict"], [(i["id"], i["code"]) for i in r["items"]])
 
 
 @pytest.mark.parametrize("text", ["BMI 40 or below", "BMI not greater than 40", "BMI not above 40", "BMI no greater than 40",
                                   "BMI != 40", "BMI ≯ 40", "BMI ≲ 40", "BMI ⪕ 40", "BMI in the high 40s"])
 def test_bmi_bounds_never_pay(text):
-    r = bari(text, "40")
+    try:
+        r = bari(text, "40")
+    except ValueError:      # v0.4: characters outside the note repertoire are refused when the case is opened
+        return
     assert r["verdict"] == "MISSING_INFO"
 
 
@@ -80,7 +86,7 @@ def test_plain_values_still_read():
     assert cpap_nosym("AHI: 18 events per hour", "18")["verdict"] == "COVERED"
     assert cpap_nosym("RDI (respiratory disturbance index) 48 events per hour", "48")["verdict"] == "COVERED"
     assert (cpap_sym("AHI <5 events per hour", "<5")["verdict"], cpap_sym("AHI <5 events per hour", "5")["reasons"]) == ("NOT_COVERED", ["C4", "C5"])
-    assert cpap_nosym("AHI 3-9 events per hour", "9")["reasons"] == ["C4"]
+    assert cpap_nosym("AHI 3-9 events per hour", "9")["reasons"] == ["C4", "C7"]   # v0.4 reads the range 3 to 9
     assert bari("BMI today 43.9 kg/m2", "43.9")["verdict"] == "COVERED"
     assert lung_c6("quit 8 years ago", "quit 8 years ago", value="8")["verdict"] == "COVERED"
 
@@ -212,7 +218,8 @@ def test_unchecked_text_is_not_stored():
 
 def test_addendum_cannot_flip_a_reading():
     case = C.normalise_case(lung_case(), LUNG)
-    case.update(addendum="Correction: current smoker.", addendum_date="2026-12-01", prior={"C5": False})
+    case.update(addendum="Correction: current smoker.", addendum_date="2026-12-01",
+                prior={"C5": {"truth": False, "interval": None, "code": ""}})
     r = C.judge_raw(json.dumps(lung_answer(C5={"status": "MET", "quote": "Correction: current smoker."})), LUNG, case)
     assert items(r)["C5"]["code"] == "A_CONFLICT" and items(r)["C5"]["truth"] is None
 
@@ -220,16 +227,19 @@ def test_addendum_cannot_flip_a_reading():
 # ------------------------------------------------------------------ S9: the note must not ask for another procedure
 
 
-def test_note_asking_for_another_procedure_is_not_covered():
+def test_note_asking_for_another_procedure_goes_to_a_human():
     note = BARI_NOTE.replace("Requests laparoscopic Roux-en-Y gastric bypass.", "Requests laparoscopic sleeve gastrectomy.")
     r, case = judge(BARI, bari_case(note), dict(bari_answer(), criteria=[{"id": "S0", "status": "NOT_MET",
                     "quote": "Requests laparoscopic sleeve gastrectomy"}] + bari_answer()["criteria"]))
-    assert (r["verdict"], r["reasons"]) == ("NOT_COVERED", ["S0"]) and C.result_ok(r, BARI, case)
+    # v0.4: S0 never denies (review 2, SF1); a note that may ask for another procedure goes to a human
+    assert (r["verdict"], r["reasons"]) == ("MISSING_INFO", ["S0"]) and C.result_ok(r, BARI, case)
+    assert items(r)["S0"]["code"] == "S_FLAGGED"
     # an S0 the model is unsure of, or leaves out, changes nothing
     r, _ = judge(BARI, bari_case(), dict(bari_answer(), criteria=[{"id": "S0", "status": "NOT_DOCUMENTED", "quote": ""}] + bari_answer()["criteria"]))
     assert r["verdict"] == "COVERED"
+    # v0.4: a NOT_MET S0 with words that are not the note's own also goes to a person (never pays, never denies)
     r, _ = judge(BARI, bari_case(), dict(bari_answer(), criteria=[{"id": "S0", "status": "NOT_MET", "quote": "made up words"}] + bari_answer()["criteria"]))
-    assert r["verdict"] == "COVERED"
+    assert (r["verdict"], r["reasons"]) == ("MISSING_INFO", ["S0"]) and items(r)["S0"]["code"] == "Q_UNVERIFIED"
 
 
 def test_prompt_names_the_service():

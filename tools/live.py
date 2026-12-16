@@ -30,7 +30,7 @@ SEND_TRIES = 3
 G = 10**18
 POOL, AMOUNT = 40 * G, G
 LANES = {"lung": "NCD-210.14-v1", "cpap": "NCD-240.4-v1", "bari": "NCD-100.1-v1"}   # ids in the case files
-POLICY_NOW = {"NCD-210.14-v1": "NCD-210.14-v2", "NCD-240.4-v1": "NCD-240.4-v2", "NCD-100.1-v1": "NCD-100.1-v2"}   # v0.3 encoding
+POLICY_NOW = {"NCD-210.14-v1": "NCD-210.14-v2", "NCD-240.4-v1": "NCD-240.4-v2", "NCD-100.1-v1": "NCD-100.1-v2"}   # the v2 encoding (v0.3 and later)
 ROTATIONS = 0
 
 
@@ -58,37 +58,47 @@ class State:
 
 
 def once(role, addr, fn, args, what, value=0):
-    """Send once. Repeat only when the node took nothing (the account's nonce did not move). If the node took it but
-    gave no id, record TAKEN_NO_ID and never send again. Then wait; never send again. Reviews and baselines allow
-    ROTATIONS leader rotations (0: one leader's proposal, accepted or not)."""
-    tx = None
+    """Send once. Repeat only when nothing was handed to the node (the failure came before the signed transaction was
+    sent). Once it was handed over, its EVM hash is logged first and it is never sent again: its id is recovered
+    from the receipt, or the step is recorded TAKEN_NO_ID with that hash. Then wait; never send again. Reviews and
+    baselines allow ROTATIONS leader rotations (0: one leader's proposal, accepted or not).
+    Returns (tx id or "TAKEN_NO_ID" or None, result or None, EVM hash or None)."""
+    tx, evm = None, []
     rot = ROTATIONS if fn in ("review", "baseline_review") else None
+
+    def on_raw(h):
+        evm.append(h)
+        log(f"{what}: signed EVM tx {h} handed to the node")
+
     for i in range(SEND_TRIES):
         try:
-            tx = S.send_tx(role, addr, fn, args, value=value, rotations=rot)
+            tx = S.send_tx(role, addr, fn, args, value=value, rotations=rot, on_raw=on_raw)
             break
         except S.Taken as e:
-            log(f"{what}: taken with no id, never sent again ({str(e)[:160]})")
-            return "TAKEN_NO_ID", None
+            log(f"{what}: handed over with no id, never sent again ({str(e)[:160]})")
+            return "TAKEN_NO_ID", None, e.evm
         except Exception as e:
-            log(f"{what}: no transaction taken ({i + 1}/{SEND_TRIES}) {str(e)[:160]}")
+            if evm:     # cannot happen (send_tx raises Taken once handed over), but never risk a second send
+                log(f"{what}: error after the hand-over, never sent again ({str(e)[:160]})")
+                return "TAKEN_NO_ID", None, evm[0]
+            log(f"{what}: nothing handed to the node ({i + 1}/{SEND_TRIES}) {str(e)[:160]}")
             time.sleep(15 * (i + 1))
     if tx is None:
-        return None, None
+        return None, None, None
     for _ in range(3):
         try:
-            return tx, S.wait_result(role, tx)
+            return tx, S.wait_result(role, tx), (evm[0] if evm else None)
         except Exception as e:
             log(f"{what}: still waiting on {tx} ({str(e)[:80]})")
-    return tx, None
+    return tx, None, (evm[0] if evm else None)
 
 
 def ok(r):
     return r is not None and r["execution"] == "SUCCESS" and r["status"] in ("ACCEPTED", "FINALIZED")
 
 
-def rec(st, lane, what, case, tx, r, t0):
-    x = {"lane": lane, "what": what, "case": case, "tx": tx,
+def rec(st, lane, what, case, tx, r, t0, evm=None):
+    x = {"lane": lane, "what": what, "case": case, "tx": tx, "evm_tx": evm,
          "status": r["status"] if r else ("TAKEN_NO_ID" if tx == "TAKEN_NO_ID" else "NO_RESULT" if tx else "NOT_SENT"),
          "execution": r["execution"] if r else "", "votes": r["votes"] if r else {}, "result": r["result"] if r else None,
          "rounds": r.get("rounds", {}) if r else {},
@@ -112,29 +122,29 @@ def run_lane(st, lane, case_policy, cases):
              ("add_provider", ["demo-plan", S.ACCTS[doc][1].address], 0)]
     for fn, args, value in setup:
         t0 = time.time()
-        tx, r = once(plan, addr, fn, args, f"{lane} {fn}", value=value)
-        rec(st, lane, fn, "", tx, r, t0)
+        tx, r, evm = once(plan, addr, fn, args, f"{lane} {fn}", value=value)
+        rec(st, lane, fn, "", tx, r, t0, evm)
         if not ok(r):
             raise RuntimeError(f"{lane} {fn} failed: {tx} {r and r['status']} {r and str(r['result'])[:200]}")
     for c in cases:
         raw = {"service": c["service"], "visit_date": c["visit_date"], "note": c["note"], "ref": c["id"]}
         t0 = time.time()
-        tx, r = once(doc, addr, "open_case", ["demo-plan", policy_id, str(AMOUNT), json.dumps(raw)], f"{c['id']} open")
-        rec(st, lane, "open_case", c["id"], tx, r, t0)
+        tx, r, evm = once(doc, addr, "open_case", ["demo-plan", policy_id, str(AMOUNT), json.dumps(raw)], f"{c['id']} open")
+        rec(st, lane, "open_case", c["id"], tx, r, t0, evm)
         if not ok(r):
             log(f"{c['id']}: open failed ({r and r['status']} {r and str(r['result'])[:160]})")
             continue
         cid = r["result"]["case_id"]
         st.d["lanes"][lane]["case_ids"][c["id"]] = cid
         t0 = time.time()
-        tx, r = once(doc, addr, "review", [cid], f"{c['id']} review")
-        x = rec(st, lane, "review", c["id"], tx, r, t0)
+        tx, r, evm = once(doc, addr, "review", [cid], f"{c['id']} review")
+        x = rec(st, lane, "review", c["id"], tx, r, t0, evm)
         got = (r["result"] or {}).get("verdict") if ok(r) and isinstance(r["result"], dict) else f"not accepted ({x['status']})"
         log(f"{c['id']} {cid}: {got} {(r['result'] or {}).get('reasons') if ok(r) and isinstance(r['result'], dict) else ''} "
             f"(expected {c['expected']['verdict']} {c['expected']['reasons']}) {x['seconds']} s")
         t0 = time.time()
-        tx, r = once(plan, addr, "baseline_review", [cid], f"{c['id']} baseline")
-        rec(st, lane, "baseline", c["id"], tx, r, t0)
+        tx, r, evm = once(plan, addr, "baseline_review", [cid], f"{c['id']} baseline")
+        rec(st, lane, "baseline", c["id"], tx, r, t0, evm)
     # the review window: anything still OPEN goes to the human reviewer
     time.sleep(5)
     opened = []
@@ -148,8 +158,8 @@ def run_lane(st, lane, case_policy, cases):
         S.until(last * 60 + (C.REVIEW_WINDOW_MINUTES + 1) * 60)
         for cid, _c in opened:
             t0 = time.time()
-            tx, r = once(plan, addr, "escalate", [cid], f"{cid} escalate")
-            rec(st, lane, "escalate", cid, tx, r, t0)
+            tx, r, evm = once(plan, addr, "escalate", [cid], f"{cid} escalate")
+            rec(st, lane, "escalate", cid, tx, r, t0, evm)
 
 
 def main():

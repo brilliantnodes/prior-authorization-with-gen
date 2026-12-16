@@ -32,7 +32,15 @@
     "body mass index",
     "body-mass index"
    ],
-   "after": [],
+   "units": [
+    "kg/m2",
+    "kg/m^2"
+   ],
+   "exclude": [
+    "pregnan",
+    "postpartum"
+   ],
+   "now": true,
    "valid": [
     10,
     100
