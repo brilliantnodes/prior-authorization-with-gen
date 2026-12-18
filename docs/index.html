@@ -42,15 +42,15 @@
     <section id="how">
       <h2>How it works</h2>
       <ol class="flow">
-        <li><span class="n">1</span><h3>The plan registers its rules</h3><p>The policy's own words, split into criteria. Each criterion quotes the policy; code checks every quote and every threshold.</p></li>
+        <li><span class="n">1</span><h3>The plan registers its rules</h3><p>The policy's own words, split into criteria that quote it. Code reads each threshold and its bound from the words ("35 or less" is at most 35), and the validators' Artificial Intelligence Agents check every rule against the whole text. A rule the words do not say is refused.</p></li>
         <li><span class="n">2</span><h3>Money is held</h3><p>The plan funds a pool. When a provider opens a case, the amount is held from it.</p></li>
         <li><span class="n">3</span><h3>Validators read the note</h3><p>Each validator's Artificial Intelligence Agent quotes the note for every criterion and says how each number is written.</p></li>
-        <li><span class="n">4</span><h3>Code decides</h3><p>Every quote must be in the note; code reads every number and its sign itself, and both readings must agree. The policy's logic gives the verdict.</p></li>
+        <li><span class="n">4</span><h3>Code decides</h3><p>Every quote must be in the note, sign included; code reads every number and its sign itself, and both readings must agree. The policy's logic gives the verdict, and validators accept only a record that is their own in full.</p></li>
         <li><span class="n">5</span><h3>Money moves, or a person decides</h3><p>COVERED pays the provider, NOT_COVERED returns the hold. Missing information allows one addendum. No agreement goes to the plan's human reviewer.</p></li>
       </ol>
       <div class="grid2">
         <div class="card"><h3>Why numbers get two readers</h3><p class="small">"AHI 15 events per hour, or fewer" is not an AHI of 15. Code reads a number only in two plain forms and only when no word it knows changes the meaning. Separately, each model must say whether the note writes the number exactly, as a bound, as a range, or unclearly. If the two readers differ, the number is unknown, and an unknown number never pays and never denies.</p></div>
-        <div class="card"><h3>What the record keeps</h3><p class="small">Every verdict is stored with the note's exact words for each criterion, the number read and its interval, and why anything was left unknown. If the insurer gave a reason for a denial, the record says whether the written policy supports it, or whether it cites a rule that is not in the policy.</p></div>
+        <div class="card"><h3>What the record keeps</h3><p class="small">Every verdict is stored with the note's words for each criterion (checked to be in the note, sign included), code's own reading of each number ("&lt;5" stays "&lt;5"), and why anything was left unknown. If the insurer gave a reason for a denial, the record says whether the verdict supports it, or whether it cites a rule that is not in the policy. Every policy is stored with the validators' check of its registration.</p></div>
       </div>
     </section>
 
@@ -88,6 +88,15 @@
             <tr><td>Wrong denials</td><td class="yes">0</td><td>0</td></tr></table>
           <p class="small">The wrong payment: "AHI 17 events per hour on the preliminary read". Neither code nor the models treated "preliminary" as a reason for doubt.</p>
         </div>
+        <div class="run">
+          <h4>Steward finding · v0.7 · registration check · 10 registrations</h4>
+          <p class="small">18 December 2026. A GenLayer steward showed that v0.5.1 let a plan register "BMI 35 or less" as "BMI &gt;= 35". v0.7 checks every registration in code and with the validators' own models. Pre-registered, not blind.</p>
+          <table><tr><th></th><th>Expected</th><th>Result</th></tr>
+            <tr><td>Our three real policies</td><td>accepted</td><td class="yes">3 of 3</td></tr>
+            <tr><td>Wrong rules code can see (the steward's case and two more)</td><td>refused</td><td class="yes">3 of 3</td></tr>
+            <tr><td>Wrong rules only the models can see (a non-covered service, a reversed, a widened and a dropped requirement)</td><td>refused</td><td class="yes">4 of 4</td></tr></table>
+          <p class="small">A simulated steward review then found four more gaps (a ".90" policy number, validators accepting a different first review, a stored value that dropped a "&lt;", the try page on the old contract); v0.7.1 fixes all four.</p>
+        </div>
       </div>
       <p class="small">Full tables, errata and every transaction: <a href="https://github.com/brilliantnodes/prior-authorization-with-gen/blob/main/eval/RESULTS.md">eval/RESULTS.md</a>.</p>
     </section>
@@ -97,7 +106,8 @@
       <ul class="tight">
         <li><b>The word lists cannot be complete.</b> Each review found new wordings, and the live check found one more that paid. The second reader lowers the chance that a new wording pays; it is not a proof.</li>
         <li><b>It is strict on purpose.</b> About a third of ordinary wordings tested (53 of 145) are not read and cost an addendum or a human review.</li>
-        <li><b>Agreement is by majority.</b> A review is accepted by a majority of the validators that vote, not by all of them.</li>
+        <li><b>Agreement is by majority.</b> A review is accepted by a majority of the validators that vote, not by all of them. Each must agree on the whole record, so reviews read differently go to the human reviewer more often.</li>
+        <li><b>The registration check is partly an Artificial Intelligence Agent reading.</b> Code checks numbers, bounds, measures, ranges, negations and alternatives; whether a question, a service or a left-out condition matches the words is judged by the validators' models. A refused registration can be sent again. The strict reader also refuses some correct wordings ("35 minimum", ".90").</li>
         <li><b>Not blind since the first run.</b> The later checks were written by the person who wrote the code. A fair test of the current version needs new cases from someone who has not seen it.</li>
         <li><b>Validators read what the note says.</b> They cannot tell a true note from a false one, and the visit date is the provider's own statement.</li>
         <li><b>Real use needs privacy and regulation.</b> Notes would have to stay off chain (for example only hashes on chain), with a regulatory review and policies kept current.</li>
@@ -106,7 +116,7 @@
 
     <section id="try-it">
       <h2>Try it</h2>
-      <p class="sub">On the <a href="./try.html">try page</a> you play the health plan, the doctor's office and the human reviewer with a temporary account and test GEN on GenLayer Studio. Pick a policy and a synthetic note, edit it (remove a fact, change "AHI 22" to "AHI &lt;5"), and watch the validators decide and the money move.</p>
+      <p class="sub">On the <a href="./try.html">try page</a> you play the health plan, the doctor's office and the human reviewer with a temporary account and test GEN on GenLayer Studio. Pick a policy and a synthetic note, edit it (remove a fact, change "AHI 18" to "AHI &lt;5"), and watch the validators decide and the money move.</p>
       <div class="cta"><a class="btn" href="./try.html">Open the try page</a></div>
     </section>
   </main>
