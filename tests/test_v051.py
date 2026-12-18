@@ -42,7 +42,7 @@ def test_one_number_read_two_ways_is_unknown_for_every_criterion_of_its_measure(
     r = raw_judge(CPAP, cpap_case(note), cpap_answer(C4=dict(c4), C5=dict(c5c6), C6=dict(c5c6), C7=C7_NO))
     assert r["verdict"] == "MISSING_INFO" and "C4" in r["reasons"]
     # v0.7.2 reads "rescored" and "corrected" as words that leave the number unknown in its own clause (V_AMBIGUOUS)
-    assert items(r)["C4"]["code"] in ("V_SPLIT", "V_AMBIGUOUS") and items(r)["C4"]["interval"] is None
+    assert items(r)["C4"]["code"] in ("V_SPLIT", "V_UNREAD") and items(r)["C4"]["interval"] is None
 
 
 def test_one_plain_reading_for_all_criteria_still_pays():
@@ -61,7 +61,7 @@ def test_a_criterion_not_documented_beside_a_plain_reading_is_left_as_it_is():
 def test_age_read_two_ways_is_unknown_for_both_age_criteria():
     r = raw_judge(LUNG, lung_case(), lung_answer(C2={"status": "FOUND", "quote": "67-year-old woman", "value": "67", "reads": "AT_LEAST"}))
     assert (r["verdict"], r["reasons"]) == ("MISSING_INFO", ["C1", "C2"])
-    assert (items(r)["C1"]["code"], items(r)["C2"]["code"]) == ("V_SPLIT", "V_DISAGREE")
+    assert (items(r)["C1"]["code"], items(r)["C2"]["code"]) == ("V_SPLIT", "V_UNREAD")
 
 
 def test_measures_that_differ_are_not_tied():
@@ -83,7 +83,7 @@ def test_the_visit_year_may_be_written_as_that_year_only(formula, ok):
     if ok:
         assert r["verdict"] == "COVERED" and items(r)["C6"]["interval"] == ["11.0", False, "13.0", False]
     else:
-        assert (r["verdict"], r["reasons"]) == ("MISSING_INFO", ["C6"]) and items(r)["C6"]["code"] == "F_BAD"
+        assert (r["verdict"], r["reasons"]) == ("MISSING_INFO", ["C6"]) and items(r)["C6"]["code"] == "V_UNREAD" and items(r)["C6"]["formula"] == ""
 
 
 def test_the_written_year_still_needs_a_plain_quit_year():

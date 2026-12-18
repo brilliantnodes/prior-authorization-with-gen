@@ -249,7 +249,8 @@ const CODES = {
   V_OUT_OF_RANGE: "outside the measure's possible range", V_BAD: "not a number", F_BAD: "formula not in an allowed form",
   F_NUMBER_NOT_IN_QUOTE: "formula numbers not in the quote", F_UNITS: "formula units do not match the note",
   N_BETWEEN: "the value could be on either side of the threshold", Q_UNVERIFIED: "the quote is not the note's own words",
-  Q_CUT: "the quote leaves out a negation, a condition or another person that its sentence puts on it",
+  Q_TWICE: "the quoted words stand in two sentences of the note, so which one is meant is not known",
+  V_UNREAD: "code could not read this number from the quote with certainty, so it is unknown (nothing the model wrote is kept)",
   A_CONFLICT: "the addendum contradicts the first review", A_HUMAN: "the addendum needs a person", S_FLAGGED: "may be a different procedure",
 };
 async function sha256hex(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }

@@ -382,7 +382,7 @@ def test_the_stored_value_is_codes_own_reading_and_a_contrary_sign_is_refused():
         if want:
             assert c4["value"] == want and c4["code"] == ""
         else:
-            assert c4["truth"] is None and c4["code"] == "V_DISAGREE"
+            assert c4["truth"] is None and c4["code"] == "V_UNREAD" and c4["value"] == "" and c4["reads"] == ""
 
 
 def test_a_quote_with_an_invisible_character_is_not_kept():

@@ -96,13 +96,13 @@ def test_formula_number_not_in_quote_is_refused():
     r, _ = judge(LUNG, lung_case(), lung_answer(
         C4={"status": "FOUND", "quote": "smoked 1.5 packs per day for 30 years", "formula": "2 * 30"}))
     item = {i["id"]: i for i in r["items"]}["C4"]
-    assert item["code"] == "F_NUMBER_NOT_IN_QUOTE" and r["verdict"] == "MISSING_INFO"
+    assert item["code"] == "V_UNREAD" and r["verdict"] == "MISSING_INFO"
 
 
 def test_formula_on_a_fact_free_criterion_is_refused():
     note = LUNG_NOTE.replace("67-year-old", "born 1959, 67-year-old")
     r, _ = judge(LUNG, lung_case(note), lung_answer(C1={"status": "FOUND", "quote": "born 1959", "formula": "VISIT_YEAR - 1959"}))
-    assert {i["id"]: i for i in r["items"]}["C1"]["code"] == "F_NOT_ALLOWED"
+    assert {i["id"]: i for i in r["items"]}["C1"]["code"] == "V_UNREAD"
 
 
 def test_symptomatic_patient_not_covered():
@@ -149,7 +149,7 @@ def test_ahi_readings(text, value, want):
 
 def test_value_not_in_quote():
     r, _ = judge(CPAP, cpap_case(), cpap_answer("23", "AHI 22 events per hour"))
-    assert {i["id"]: i for i in r["items"]}["C4"]["code"] == "V_NOT_IN_QUOTE"
+    assert {i["id"]: i for i in r["items"]}["C4"]["code"] == "V_UNREAD"
 
 
 def test_a_quote_cut_after_the_operator_is_refused():

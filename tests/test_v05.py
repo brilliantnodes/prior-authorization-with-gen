@@ -45,7 +45,7 @@ def test_when_both_readers_agree_the_value_is_read(text, value, reads, want):
 ])
 def test_when_the_readers_differ_the_value_is_unknown(text, value, reads):
     r = ahi(text, value, reads, symptoms=True)
-    assert r["verdict"] == "MISSING_INFO" and {items(r)[k]["code"] for k in ("C4", "C5", "C6")} <= {"V_UNCLEAR", "V_DISAGREE"}
+    assert r["verdict"] == "MISSING_INFO" and {items(r)[k]["code"] for k in ("C4", "C5", "C6")} == {"V_UNREAD"}
     assert all(items(r)[k]["interval"] is None for k in ("C4", "C5", "C6"))
 
 

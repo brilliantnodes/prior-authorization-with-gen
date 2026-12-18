@@ -121,6 +121,23 @@ def finish(tag):
     for lane, L in st.d["lanes"].items():
         for role in L["accounts"]:
             S.load_account(tag, role)
+    # a case opened, or a review handed to the node, after the last save: read it back, never send it again
+    log_lines = Path(sys.argv[3]).read_text().splitlines() if len(sys.argv) > 3 else []
+    for x in list(st.d["steps"]):
+        if x["what"] == "open_case" and x["status"] == "ACCEPTED" and isinstance(x["result"], dict):
+            st.d["lanes"][x["lane"]]["case_ids"].setdefault(x["case"], x["result"]["case_id"])
+    for lane, L in st.d["lanes"].items():
+        for ref, cid in L["case_ids"].items():
+            if ("review", ref) in sent:
+                continue
+            evm = [ln.split("signed EVM tx ")[1].split()[0] for ln in log_lines if f" {ref} review: signed EVM tx " in ln]
+            t0 = time.time()
+            c, _a = S.ACCTS[f"{lane}-doc"]
+            tx = S._recover(c, evm[0], seconds=120) if evm else None
+            r = S.wait_result(f"{lane}-doc", tx) if tx else None
+            rec(st, lane, "review", ref, tx or "TAKEN_NO_ID", r, t0, evm[0] if evm else None)
+            st.d["steps"][-1]["recovered"] = "sent by the run before its process stopped; result read back, not sent again"
+            log(f"{ref} {cid}: review recovered {tx} {r and r['status']} {r and str(r['result'])[:120]}")
     for lane, L in st.d["lanes"].items():
         for ref, cid in L["case_ids"].items():
             case = S.view(ADDR, "get_case", [cid])
@@ -143,7 +160,7 @@ def finish(tag):
 
 def main():
     tag = sys.argv[1]
-    if sys.argv[2:] == ["--finish"]:
+    if sys.argv[2:3] == ["--finish"]:
         return finish(tag)
     st = State(tag)
     ts = []

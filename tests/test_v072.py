@@ -42,24 +42,29 @@ def lung01(c3_quote):
 
 
 def test_a_quote_that_drops_denies_is_not_evidence():
+    # v0.7.3: the evidence stored for a finding is the note's whole sentence, so a quote cut out of "Denies ..." is
+    # stored with its "Denies" and reads as what it is; validators bind that sentence
     honest = lung01("Denies cough, coughing up blood, weight loss and chest pain")
     cut = lung01("cough, coughing up blood, weight loss and chest pain")
-    assert honest["verdict"] == "COVERED"
-    assert cut["verdict"] == "MISSING_INFO" and items(cut)["C3"]["code"] == "Q_CUT" and items(cut)["C3"]["truth"] is None
-    assert not C.agree(honest, cut)                      # validators quoting "Denies ..." do not accept it
+    assert honest["verdict"] == cut["verdict"] == "COVERED"
+    assert items(cut)["C3"]["quote"] == items(honest)["C3"]["quote"]
+    assert items(cut)["C3"]["quote"].startswith("denies cough")
+    assert C.agree(honest, cut)
 
 
-@pytest.mark.parametrize("note,quote,cut", [
-    ("Cough: denied. LDCT ordered.", "Cough", True),
-    ("No fever, cough or weight loss.", "cough or weight loss", True),
-    ("If symptoms appear, CT chest.", "symptoms appear", True),
-    ("Mother has insomnia and daytime sleepiness.", "insomnia and daytime sleepiness", True),
-    ("No diabetes but has hypertension.", "has hypertension", False),     # the words after "but" start over
-    ("Hypertension on two medicines, no recent changes.", "Hypertension on two medicines", False),
-    ("Denies cough, coughing up blood and chest pain.", "Denies cough, coughing up blood and chest pain", False),
+@pytest.mark.parametrize("note,quote,sentence", [
+    ("Cough: denied. LDCT ordered.", "Cough", "cough: denied."),
+    ("No fever, cough or weight loss.", "cough or weight loss", "no fever, cough or weight loss."),
+    ("If symptoms appear, CT chest.", "symptoms appear", "if symptoms appear, ct chest."),
+    ("Mother has insomnia and daytime sleepiness.", "insomnia and daytime sleepiness", "mother has insomnia and daytime sleepiness."),
+    ("Hypertension: no. Diabetes: yes.", "Hypertension", "hypertension: no. diabetes: yes."),   # "no." may be "No. 5": runs on
+    ("ROS negative for cough; LDCT ordered.", "cough", "ros negative for cough;"),
+    ("Denies cough. LDCT ordered.", "Denies cough.", "denies cough."),
+    ("Former smoker; quit in 2016. Denies cough.", "quit in 2016.", "quit in 2016."),
+    ("Has cough. No cough now.", "cough", None),                  # the quote stands in two sentences
 ])
-def test_fact_cut(note, quote, cut):
-    assert C.fact_cut(C.join_soft_lines(C.fold_lines(note)), quote) is cut
+def test_fact_sentence(note, quote, sentence):
+    assert C.fact_sentence(C.join_soft_lines(C.fold_lines(note)), quote) == sentence
 
 
 def test_validators_bind_whether_the_evidence_is_a_denial():
@@ -131,10 +136,9 @@ def test_an_unknown_number_stores_no_sign_the_model_wrote(value, reads, line):
     ans = cpap_answer(value, "AHI <5 events per hour", reads=reads)
     r = C.judge_raw(json.dumps(ans), CPAP, case)
     c4 = items(r)["C4"]
-    assert c4["truth"] is None and c4["value"] == "5" and c4["quote"] == "AHI <5 events per hour"
-    assert c4["reads"] in ("", "LESS_THAN", "AT_MOST") or c4["code"] == "V_DISAGREE"
-    if c4["code"] != "V_DISAGREE":
-        assert c4["reads"] == ""
+    # v0.7.3: an unknown number is stored in one form, with no value, reading or formula from the model
+    assert c4["truth"] is None and c4["quote"] == "AHI <5 events per hour"
+    assert (c4["value"], c4["reads"], c4["formula"]) == ("", "", "") and c4["code"] == "V_UNREAD"
     assert C.result_ok(r, CPAP, case)                    # the stored record still re-judges to itself
 
 

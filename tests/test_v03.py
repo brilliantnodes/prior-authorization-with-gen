@@ -147,7 +147,7 @@ def test_holds_open_end_at_the_threshold():
 def test_number_of_another_measure_is_not_read():
     note = NO_SYMPTOMS.replace("AHI 22 events per hour", "AHI 4 events per hour, Epworth 22")
     r, _ = judge(CPAP, cpap_case(note), cpap_answer("22", "Epworth 22", C7={"status": "NOT_MET", "quote": "denies daytime sleepiness"}))
-    assert r["verdict"] == "MISSING_INFO" and items(r)["C4"]["code"] == "V_NO_MEASURE"
+    assert r["verdict"] == "MISSING_INFO" and items(r)["C4"]["code"] == "V_UNREAD"
     r = cpap_nosym("AHI 4 and Epworth 22", "22")
     assert r["verdict"] == "MISSING_INFO"
 
@@ -156,7 +156,7 @@ def test_age_needs_its_unit():
     note = LUNG_NOTE.replace("67-year-old woman", "Woman, 67")
     r, _ = judge(LUNG, lung_case(note), lung_answer(C1={"status": "FOUND", "quote": "Woman, 67", "value": "67"},
                                                     C2={"status": "FOUND", "quote": "Woman, 67", "value": "67"}))
-    assert r["verdict"] == "MISSING_INFO" and items(r)["C1"]["code"] == "V_NO_MEASURE"
+    assert r["verdict"] == "MISSING_INFO" and items(r)["C1"]["code"] == "V_UNREAD"
 
 
 # ------------------------------------------------------------------ S3: formulas have fixed forms and units
@@ -187,7 +187,7 @@ def test_pack_year_formulas_that_match(phrase, formula, lo):
 
 
 def test_values_outside_the_plausible_range():
-    assert items(bari("BMI 410 kg/m2", "410"))["C1"]["code"] == "V_OUT_OF_RANGE"
+    assert items(bari("BMI 410 kg/m2", "410"))["C1"]["code"] == "V_UNREAD"
     assert lung_c6("quit 8 years ago", "quit 8 years ago", value="8")["verdict"] == "COVERED"
 
 
