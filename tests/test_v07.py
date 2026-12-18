@@ -45,8 +45,10 @@ def test_r1a_a_device_channel_count_is_not_the_ahi():
 
 
 def test_r1b_pack_years_are_not_an_age():
-    refused(with_crit(LUNG_ID, "C1", threshold=20, unit="pack-years",
+    refused(with_crit(LUNG_ID, "C1", threshold=20,
                       policy_quote="Tobacco smoking history of at least 20 pack-years"), "measure's own name")
+    refused(with_crit(LUNG_ID, "C1", threshold=20, unit="pack-years",
+                      policy_quote="Tobacco smoking history of at least 20 pack-years"), "reader's own")
 
 
 def test_r1c_a_waist_number_is_not_a_bmi():
@@ -407,7 +409,7 @@ def test_plan_written_text_gets_the_same_checks_as_the_policy_text(field):
     if field == "title":
         raw["title"] = "Bariatric " + bad
     else:
-        raw["criteria"][0][field] = raw["criteria"][0][field] + bad
+        raw["criteria"][0][field] = raw["criteria"][0].get(field, "BMI") + bad
     refused(raw)
 
 

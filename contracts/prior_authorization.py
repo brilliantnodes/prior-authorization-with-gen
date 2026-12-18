@@ -51,7 +51,7 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.7.1 (18 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.7.2 (18 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
@@ -62,7 +62,7 @@ KINDS = ("FACT", "NUMBER")
 # why code set a criterion to unknown although the model answered (or "" when the model's answer stands)
 ITEM_CODES = ("", "V_UNCLEAR", "V_DISAGREE", "M_NOT_DOCUMENTED", "M_CONFLICTING", "Q_SHORT", "Q_LONG", "Q_NOT_IN_NOTE", "Q_EDGE", "V_NOT_IN_QUOTE",
               "V_AMBIGUOUS", "V_BAD", "F_BAD", "F_NOT_ALLOWED", "F_NUMBER_NOT_IN_QUOTE", "N_BETWEEN",
-              "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "A_HUMAN", "Q_UNVERIFIED", "S_FLAGGED", "V_SPLIT")
+              "V_NO_MEASURE", "V_OUT_OF_RANGE", "F_UNITS", "A_CONFLICT", "A_HUMAN", "Q_UNVERIFIED", "S_FLAGGED", "V_SPLIT", "Q_CUT")
 DERIVE_KINDS = (False, "pack_years", "years_since")
 CASE_STATES = ("OPEN", "AWAITING_INFO", "PAID", "RELEASED", "NEEDS_HUMAN", "CLOSED_NO_INFO", "HUMAN_COVERED", "HUMAN_NOT_COVERED")
 MIN_QUOTE, MAX_QUOTE = 4, 600
@@ -406,19 +406,31 @@ CLAUSE = re.compile(
     r"sibling|parents?|relatives?|fh|friend|aunt|uncle|grand\w*|cousin|child|children|kid|kids|niece|nephew|twin|"
     r"perhaps|maybe|unconfirmed|unverified|questionable|doubtful|disputed|estimate|estimates|guess|guessed|recall|"
     r"recalls|recalled|recollection|reportedly|allegedly|alleged|apparently|normal|reference|limit|limits|cutpoint|"
-    r"eligible|eligibility|qualif\w*|unreliable|invalid|inaccurate|error|erroneous|suspect|retracted|wrong)\b|\?|\.\.")
+    r"eligible|eligibility|qualif\w*|unreliable|invalid|inaccurate|error|erroneous|suspect|retracted|wrong\w*|"
+    # a result that is not the final one, or was changed later (steward simulation 2: "AHI 17 events per hour on the
+    # preliminary read" was paid live on v0.5.1), or that someone stated or reported
+    r"preliminary|prelim|provisional|draft|drafts|unscored|interim|awaiting|superseded?|supersedes|rescored|re-scored|"
+    r"rescore|revised|revision|recalculated|re-calculated|recalc\w*|corrected|correction|voided?|"
+    r"artifact\w*|artefact\w*|invalidated|incorrect\w*|mistake\w*|mistaken\w*|typo|technician|tech|"
+    r"self-reported|self-report|selfreported|stated|states|claims|claimed|says|said|according|per patient|"
+    r"patient report\w*|patient-reported|actual\w*|rule|repeat|repeated|retest\w*|re-test\w*|dream\w*|imagin\w*|"
+    r"hypothetical\w*|example|e\.g)\b|\?|\.\.")
 # for a value that must be current (AHI, BMI, age): words or dates that move it in time
 TEMPORAL = re.compile(r"\b(?:ago|previous|previously|prior|before|after|since|until|last|earlier|later|then|past|"
                       r"used to|baseline|initial|initially|once|when|while|during|back|pre-?op\w*|post-?op\w*|"
                       r"pre-?surgery|post-?surgery|at (?:the )?age|age of|yesterday|starting|start|prev|will|turning|"
                       r"turns|turn|soon|next|yet|upcoming|future|planned|by then|jan|january|feb|february|mar|march|"
                       r"apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|"
-                      r"december|(?:19|20)[0-9]{2})\b|[0-9]+/[0-9]+|'[0-9]{2}\b")
+                      r"december|admission|admitted|intake|enrollment|enrolment|referral|first visit|historically|historical|"
+                      r"teen|teens|teenager|college|school|childhood|child|discharge|discharged|scale|"
+                      r"(?:19|20)[0-9]{2})\b|[0-9]+/[0-9]+|'[0-9]{2}\b")
 TEMPORAL_BEFORE = re.compile(r"\b(?:former|formerly|old|older|original|originally|highest|lowest|peak)\b")
 # the pack-year formula only reads a steady habit
 UNSTEADY = re.compile(r"\b(?:on and off|on-and-off|off and on|intermittent\w*|sometimes|occasional\w*|at times|"
                       r"weekends?|social\w*|some days|most days|binge\w*|varied|varies|varying|cut down|cut back|"
-                      r"reduced|increased|decreased|then|later|before that|after that|previously|up to|down to)\b")
+                      r"reduced|increased|decreased|then|later|before that|after that|previously|up to|down to|"
+                      r"a week|per week|weekly|days a week|a month|per month|monthly|only|break|breaks|season\w*|"
+                      r"winter|summer|holiday\w*|vacation\w*)\b")
 CONTINUE = ("or", "nor", "not", "never", "either", "than", "except", "unless", "if", "versus", "vs", "to", "through", "thru")
 CONDITIONAL = re.compile(r"^(?:[a-z/ ]{0,20}: )?(?:if|unless|whether|should|when|once|assuming|provided)\b")
 ABBREV = ("approx", "appr", "appx", "aprox", "aprx", "apprx", "abt", "est", "estd", "estim", "prob", "poss", "susp",
@@ -811,7 +823,12 @@ _POLICY_NEG_WORDS = (
     r"failure|absent|absence|unable|denied|deny|denies|exclude|excludes|excluded|excluding|exclusion|exclusions|"
     r"non-covered|noncovered|uncovered|ineligible|contraindicated|contraindication|contraindications|disqualified|"
     r"disqualifies|disqualify|unless|except|excepting|exception|exceptions|outside|instead|previously|formerly|"
-    r"superseded|replaced|expired|withdrawn|rescinded|retired|obsolete|other|others|otherwise|[a-z]+n't")
+    r"superseded|replaced|expired|withdrawn|rescinded|retired|obsolete|other|others|otherwise|[a-z]+n't|"
+    r"contraindicates?|precludes?|precluded|precluding|investigational|experimental|rejected|rejects?|withheld|"
+    r"withholds?|dropped|waived?|waives|optional|once|originally|suffices?|sufficient|only|inverted|inverse|"
+    r"reversed?|cap|caps|capped|ceiling|floor|upper|top|bottom|limit|limits|beneath|bigger|down|downward|downwards|"
+    r"lesser|removed|deleted|irrelevant|considered|consider|may|might|proposed|bars?|barred|barring|prohibit\w*|"
+    r"refuse\w*|unproven|avoid\w*|scope|old|ban|bans|banned|forbid\w*|disallow\w*|denial|unlikely|harmful")
 POLICY_COMPARE = re.compile(r"\b(?:" + _POLICY_COMPARE_WORDS + "|" + _POLICY_NEG_WORDS + r")\b|[<>~+!\u00b1\u2248]"
                             r"|(?<![a-z0-9])-(?![a-z0-9])")
 POLICY_NEG = re.compile(r"\b(?:" + _POLICY_NEG_WORDS + r")\b")
@@ -820,11 +837,20 @@ POLICY_ITEM_NEG = re.compile(r"\b(?:no|not|never|nor|neither|cannot|[a-z]+n't|un
                              r"exceptions|excluded|exclude|excludes|excluding|exclusion|exclusions|non-covered|noncovered|"
                              r"uncovered|ineligible|contraindicated|contraindication|disqualified|disqualify|outside|"
                              r"instead|otherwise|superseded|replaced|expired|withdrawn|rescinded|obsolete|no longer|"
+                             r"contraindicates?|precludes?|precluded|investigational|experimental|rejected|withheld|"
+                             r"dropped|waived?|optional|originally|suffices?|sufficient|removed|deleted|irrelevant|"
+                             r"proposed|may|might|bars?|barred|prohibit\w*|refuse\w*|unproven|avoid\w*|scope|old|"
+                             r"ban|bans|banned|forbid\w*|disallow\w*|"
                              r"inclusive|inclusively|exclusive|exclusively)\b")
 # a section of the policy that lists what is NOT covered: no rule may be quoted from after such a marker
 POLICY_NONCOVERED = re.compile(r"\b(?:non-covered|noncovered|not covered|uncovered|exclusions?|excluded|ineligible|"
                                r"not eligible|contraindicat[a-z]*|not reasonable and necessary)\b")
 POLICY_RANGE = ("-", "\u2013", "\u2014", "to", "through", "thru")
+# a threshold is registered only from a sentence (or the line that introduces its list) that makes it a condition of
+# coverage; words that turn it into an exception are refused above (steward simulation 2: a bound quoted from "...
+# contraindicates surgery" or "... is waived" was accepted by code)
+COVER_CUE = re.compile(r"\b(?:covered|coverage|cover|covers|eligible|eligibility|criteria|criterion|must|required|"
+                       r"requires?|requirements?|qualif\w*|reasonable and necessary)\b")
 # ".90" is a number too (FigureLock's steward, 17 Dec): the reader sees it, and reads it as UNREAD
 POLICY_NUM = re.compile(r"(?<![a-z0-9.^,])(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?![0-9])")
 POLICY_LINK = ("of", "a", "an", "the", "is", "was", "be", "has", "have", "with", "at", "value", "level", "score")
@@ -915,6 +941,8 @@ def policy_bound(text: str, start: int, end: int):
         _, after = _policy_prefix(after)                     # the bound that opens the next number's clause
     if POLICY_COMPARE.search(after) or (op and sop):
         return "UNREAD", None
+    if op and re.search(r"\bor\b", after):
+        return "UNREAD", None                                   # "at least 35 or beneath", "under 35 or bigger"
     op = op or sop
     if not op:
         return "PLAIN", None
@@ -1041,6 +1069,10 @@ def check_policy_words(text_f: str, crits: list, logic) -> None:
                     if POLICY_NEG.search(_mask_bounds(text_f[g0:g1])) or POLICY_ITEM_NEG.search(_mask_bounds(text_f[lead:i1])):
                         raise ValueError(f"{c['id']}: the clause around the threshold has a word of negation, exclusion "
                                          "or another time; such a rule is not registered")
+                    st = max([m.end() for m in re.finditer(r"\.\s", text_f[:g0])], default=0)   # its sentence, or its list's
+                    if not COVER_CUE.search(text_f[st:i1]):
+                        raise ValueError(f"{c['id']}: the sentence of the threshold (or the line that introduces its list) "
+                                         "must make it a condition of coverage")
                     where.setdefault((g0, g1), {}).setdefault((s0, e0), []).append(c)
     # every number in a clause that holds a registered threshold is registered too, with its own bound, and the logic
     # joins them as the words do: "and", "but", a range -> all; "or" -> any
@@ -1061,13 +1093,35 @@ def check_policy_words(text_f: str, crits: list, logic) -> None:
             if iv0[0] != -INF and iv0[2] != INF:
                 want = "all"                                    # the two ends of one range
             else:
-                _, rest = _policy_prefix(between)
-                want = "any" if re.search(r"\bor\b", rest) else "all"
+                want = join_between(between, got.get((s0, e0), []) + got.get((s1, e1), []))
             for a in got.get((s0, e0), []):
                 for b in got.get((s1, e1), []):
                     if logic_join(logic, a["id"], b["id"]) != want:
                         raise ValueError(f"{a['id']} and {b['id']}: the logic must join them with {want}, "
                                          "as the policy words do")
+
+
+def join_between(between: str, crits: list) -> str:
+    """How the words between two bounds of one clause join them: "all" (and, but, with) or "any" (or). The first
+    bound's own suffix ("15 or more"), the second's prefix ("or less than 14"), and the measures' own names and units
+    ("AHI or RDI", "events") are not joining words. Both or neither: the words are not read, and nothing is registered
+    (steward simulation 2: an "or" inside "AHI or RDI" or "15 or more" made code demand ANY)."""
+    rest = " " + between + " "
+    m = POLICY_SUFFIX.match(rest.lstrip())
+    if m:
+        rest = " " + rest.lstrip()[m.end():]
+    _, rest = _policy_prefix(rest)
+    rest = " " + rest + " "
+    names = sorted({fold(n) for c in crits for n in c.get("before", []) + c.get("after", []) + c.get("units", [])}
+                   | {"events", "event"}, key=lambda n: -len(n))
+    for n in names:
+        rest = re.sub(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", " ", rest)
+    has_or = bool(re.search(r"\bor\b", rest))
+    has_and = bool(re.search(r"\b(?:and|but|with|plus|while)\b", rest))
+    if has_or == has_and:
+        raise ValueError("the words between two bounds of one clause must join them with \"and\" or with \"or\": "
+                         + between.strip()[:60])
+    return "any" if has_or else "all"
 
 
 def _ids_under(node) -> list:
@@ -1097,10 +1151,49 @@ def check_alternatives(text_f: str, crits: list, logic) -> None:
         spans = sorted((min(at[i][0] for i in _ids_under(k)), max(at[i][1] for i in _ids_under(k))) for k in node["any"])
         for (a0, a1), (b0, b1) in zip(spans, spans[1:]):
             between = text_f[a1:b0]
-            if b0 < a1 or len(between) > 60 or not re.search(r"\bor\b", between):
+            # only the word "or" (with commas and spaces) may stand between two alternatives: an "or" borrowed from
+            # another phrase ("no signs or symptoms") does not join them (steward simulation 2)
+            if b0 < a1 or not re.fullmatch(r"[\s,;]*(?:either\s+)?or[\s,]*", between):
                 raise ValueError("ANY joins only alternatives the policy words offer with \"or\": "
                                  + ", ".join(_ids_under(node)))
     walk(logic)
+
+
+# The five measures code reads in a note, with code's own names, units and reading rules. A plan's NUMBER rule names one
+# of them ("reader") and may not change how it is read (steward simulation 2: a plan that adds "channels" to the AHI's
+# units, or drops "titration" from its exclusions, changed what code reads as the patient's AHI).
+_AGE_AFTER = ["year-old", "year old", "years old", "years of age", "yo", "y/o", "y.o.", "yr old", "yr-old", "yrs old", "yof", "yom"]
+READERS = {
+    "age": {"measure": "age", "unit": "years", "derive": False, "before": ["age", "aged"], "after": _AGE_AFTER, "units": [],
+            "unit_required": False, "now": True, "context": [], "exclude": [], "valid": [0, 120]},
+    "bmi": {"measure": "BMI", "unit": "kg/m2", "derive": False, "before": ["bmi", "body mass index", "body-mass index"],
+            "after": [], "units": ["kg/m2", "kg/m^2"], "unit_required": False, "now": True, "context": [],
+            "exclude": ["pregnan", "postpartum", "gestation", "starting", "highest", "lowest", "peak", "heaviest", "goal",
+                        "target", "admission", "admitted"], "valid": [10, 100]},
+    "ahi": {"measure": "AHI or RDI", "unit": "events per hour", "derive": False,
+            "before": ["ahi", "rdi", "apnea-hypopnea index", "apnea hypopnea index", "apnoea-hypopnoea index",
+                       "respiratory disturbance index"],
+            "after": [], "units": ["events per hour", "events/hour", "events/hr", "events/h", "per hour", "/h", "/hr"],
+            "unit_required": False, "now": True, "context": [],
+            "exclude": ["pap", "bilevel", "titrat", "residual", "treated", "treatment", "therapy", "oral appliance", "appliance",
+                        "mandibular", "rem sleep", "in rem", "rem ahi", "rem-ahi", "(rem)", "supine", "positional", "non-rem",
+                        "lateral", "split-night", "split night", "first", "hours of", "partial"], "valid": [0, 200]},
+    "pack_years": {"measure": "smoking history", "unit": "pack-years", "derive": "pack_years",
+                   "before": ["pack-years", "pack-year", "pack years", "pack year", "pack-yrs"],
+                   "after": ["pack-year", "pack-years", "pack year", "pack years", "pack-yr", "pack-yrs", "pack yrs", "pk-yr",
+                             "pk-yrs", "pk yrs", "py"], "units": [], "unit_required": False, "now": False, "context": [],
+                   "exclude": ["household", "secondhand", "second-hand", "passive", "exposure", "marijuana", "cannabis", "chew",
+                               "snuff", "vap", "e-cig", "hookah", "pipe", "cigars", "cigarillo", "a week", "per week", "weekly",
+                               "weekend"], "valid": [0, 300]},
+    "years_since_quit": {"measure": "years since quitting", "unit": "years", "derive": "years_since",
+                         "before": ["quit", "quit smoking", "quitting", "stopped smoking", "ceased smoking", "gave up smoking"],
+                         "after": [], "units": ["years ago", "year ago", "yrs ago", "yr ago"], "unit_required": True,
+                         "now": False, "context": ["smok", "tobacco", "cigar"],
+                         "exclude": ["vap", "e-cig", "ecig", "alcohol", "drink", "marijuana", "cannabis", "chew", "snuff",
+                                     "occasional", "relapse", "resumed", "restarted", "smokes", "again", "still"],
+                         "valid": [0, 100]},
+}
+READER_FIELDS = ("measure", "unit", "derive", "before", "after", "units", "unit_required", "now", "context", "exclude", "valid")
 
 
 def normalise_policy(p) -> dict:
@@ -1148,13 +1241,13 @@ def normalise_policy(p) -> dict:
             raise ValueError(f"{cid}: policy_quote must be the policy's own words, word for word")
         n = {"id": cid, "kind": kind, "ask": ask, "policy_quote": pq}
         if kind == "NUMBER":
-            measure, op, th, unit = c.get("measure"), c.get("op"), c.get("threshold"), c.get("unit", "")
-            if not isinstance(measure, str) or not 2 <= len(measure) <= 60 or len(re.findall(r"[A-Za-z]", measure)) < 2:
-                raise ValueError(f"{cid}: measure, 2 to 60 characters")
-            if not isinstance(unit, str) or len(unit) > 20 or not unit.isascii():
-                raise ValueError(f"{cid}: unit, up to 20 ASCII characters")
-            if unsafe_text(measure) or unsafe_text(unit):
-                raise ValueError(f"{cid}: measure and unit: " + (unsafe_text(measure) or unsafe_text(unit)))
+            reader, op, th = c.get("reader"), c.get("op"), c.get("threshold")
+            if reader not in READERS:
+                raise ValueError(f"{cid}: reader is one of " + ", ".join(READERS) + " (the measures code reads)")
+            r = READERS[reader]
+            for f in READER_FIELDS:
+                if f in c and c[f] != r[f] and not (f == "derive" and not c[f] and not r[f]):
+                    raise ValueError(f"{cid}: {f} is the {reader} reader's own; leave it out")
             if op not in OPS:
                 raise ValueError(f"{cid}: op is one of " + " ".join(OPS))
             if isinstance(th, bool) or not isinstance(th, (int, float)) or not math.isfinite(float(th)):
@@ -1163,34 +1256,14 @@ def normalise_policy(p) -> dict:
             spots = [(s0, e0) for s0, e0 in tokens_in(pq_f, 0, len(pq_f)) if _num(pq_f[s0:e0]) == float(th)]
             if not spots:
                 raise ValueError(f"{cid}: the threshold must be written in the criterion's own policy words")
-            if not all(_implies(r[1], op, float(th)) for r in
+            if not all(_implies(r2[1], op, float(th)) for r2 in
                        [policy_bound(text_f, i + s0, i + e0) for i in find_all(text_f, pq_f) for s0, e0 in spots]
-                       if r[0] == "BOUND"):
+                       if r2[0] == "BOUND"):
                 raise ValueError(f"{cid}: op must be the bound the policy words write")
-            derive = c.get("derive", False)
-            if derive not in DERIVE_KINDS:
-                raise ValueError(f"{cid}: derive is false, \"pack_years\" or \"years_since\"")
-            before, after, valid = c.get("before", []), c.get("after", []), c.get("valid")
-            units, context, exclude = c.get("units", []), c.get("context", []), c.get("exclude", [])
-            for lst in (before, after, units, context, exclude):
-                if not isinstance(lst, list) or len(lst) > 16 or \
-                        not all(isinstance(w, str) and 2 <= len(w) <= 40 and w == fold(w) and w.isascii() for w in lst):
-                    raise ValueError(f"{cid}: before / after / units / context / exclude: up to 16 lower-case ASCII words each")
-            if c.get("unit_required", False) not in (True, False) or c.get("now", False) not in (True, False):
-                raise ValueError(f"{cid}: unit_required and now are true or false")
-            if c.get("unit_required") and not units:
-                raise ValueError(f"{cid}: unit_required needs units")
-            if not before and not after:
-                raise ValueError(f"{cid}: give the names of the measure (before) or its units (after)")
-            if exclude and any(fold(x) in fold(n) for x in exclude for n in before + after + units):
-                raise ValueError(f"{cid}: an exclude word may not be one of the measure's own names")
-            if not isinstance(valid, list) or len(valid) != 2 or \
-                    not all(not isinstance(x, bool) and isinstance(x, (int, float)) for x in valid) or \
-                    not valid[0] < float(th) < valid[1]:
-                raise ValueError(f"{cid}: valid: [lowest, highest] plausible value, with the threshold inside")
-            n.update({"measure": measure, "op": op, "threshold": th, "unit": str(unit)[:20], "derive": derive,
-                      "before": before, "after": after, "units": units, "unit_required": bool(c.get("unit_required")),
-                      "now": bool(c.get("now")), "context": context, "exclude": exclude, "valid": valid})
+            if not r["valid"][0] < float(th) < r["valid"][1]:
+                raise ValueError(f"{cid}: the threshold must lie inside the {reader} reader's plausible values")
+            n.update({"reader": reader, "op": op, "threshold": th})
+            n.update({f: (list(r[f]) if isinstance(r[f], list) else r[f]) for f in READER_FIELDS})
         ids.add(cid)
         out.append(n)
     logic = p.get("logic")
@@ -1244,7 +1317,9 @@ Rules:
     UNCLEAR   anything else: approximate, estimated, rounded or "about"; one of several values or alternatives;
               negated, hypothetical, conditional, planned or future; a goal, target, normal value or cut-off; someone
               else's value; a past or other-time value where the criterion asks for a current one; an AHI measured on
-              treatment (CPAP, APAP, an oral appliance) or for part of the night only (REM, supine); or any doubt.
+              treatment (CPAP, APAP, an oral appliance) or for part of the night only (REM, supine); a preliminary,
+              draft, unscored, provisional or interim result, or one later corrected, rescored, superseded or
+              invalidated; a value the patient or someone else stated or reported; or any doubt.
   Put the measure's name or unit in the quote with the number ("AHI 18 events per hour", "53-year-old").
   For years since quitting, give a number only when the note says "N years ago"; if it gives the year, use the year
   formula below; if it gives months or an age, still answer FOUND with the number (code decides).
@@ -1455,6 +1530,36 @@ def _parse(raw):
 SERVICE_ITEM = "S0"
 
 
+_FAMILY = (r"family|mother|father|mom|mum|dad|sister|brother|son|daughter|wife|husband|spouse|partner|sibling|parents?|"
+           r"relatives?|fh|friend|aunt|uncle|grand\w*|cousin|child|children|niece|nephew|twin")
+FACT_BEFORE = re.compile(r"\b(?:" + _NEG + r"|if|unless|whether|rule out|ruled out|r/o|consider|considering|"
+                         + _FAMILY + r")\b")
+FACT_AFTER = re.compile(r"^[\s,:(-]*(?:(?:was|were|is|are|has been|have been)\s+)?(?:denied|absent|negative|none|"
+                        r"not present|not seen|not found|ruled out|resolved)\b")
+CONTRAST = re.compile(r"\b(?:but|however|although|though|whereas|yet)\b")
+# what a FACT quote itself says, bound between leader and validators: a negated statement, or one about someone else
+FACT_NEG = re.compile(r"\b(?:no|not|never|none|nor|neither|denies|denied|deny|denying|without|absent|negative|"
+                      r"asymptomatic|ruled out|[a-z]+n't)\b")
+FACT_OTHER = re.compile(r"\b(?:" + _FAMILY + r")\b")
+
+
+def fact_cut(note_l: str, quote: str) -> bool:
+    """A FACT quote that leaves out what its own sentence says about it: a negation, a condition or another person
+    before it ("Denies cough, weight loss and chest pain" quoted as "weight loss and chest pain"), or a denial right
+    after it ("cough: denied"). Such a quote is not stored as evidence (Q_CUT). The words after a "but" start over."""
+    note_f = note_l.replace("\n", " ")
+    q = fold(quote)
+    places = find_all(note_f, q)
+    for a in places:
+        b = a + len(q)
+        before = note_f[_sentence_start(note_l, a):a]
+        parts = CONTRAST.split(before)
+        if FACT_BEFORE.search(parts[-1]) or FACT_AFTER.match(note_f[b:_sentence_end(note_l, b)]):
+            continue
+        return False
+    return bool(places)
+
+
 def _quote_ok(quote: str, note_f: str) -> bool:
     return quote_problem(quote, note_f) == ""
 
@@ -1488,7 +1593,7 @@ def read_items(raw, policy: dict, case: dict):
     note_f = note_l.replace("\n", " ")
     vy = int(case["visit_date"][:4])
     prior = case.get("prior") or {}
-    items = []
+    items, own = [], {}
     for c in [{"id": SERVICE_ITEM, "kind": "FACT"}] + policy["criteria"]:
         e = by[c["id"]]
         st = str(e.get("status", "")).strip().upper()[:20]
@@ -1510,7 +1615,10 @@ def read_items(raw, policy: dict, case: dict):
             item["code"] = "Q_UNVERIFIED"
         elif c["kind"] == "FACT":
             item["quote"] = quote
-            item["truth"] = st == "MET"
+            if fact_cut(note_l, quote):
+                item["code"] = "Q_CUT"
+            else:
+                item["truth"] = st == "MET"
         else:
             item["quote"] = quote
             item["reads"] = reads if reads in READS else ""
@@ -1520,9 +1628,11 @@ def read_items(raw, policy: dict, case: dict):
                 kind = "EXACT"
             else:
                 # the bound is always read from the note itself; a sign or bound the model wrote into the value
-                # ("<5", ">5", "-5") must be the one code reads there, and what is stored is code's own reading
-                item["value"] = rv
+                # ("<5", ">5", "-5") must be the one code reads there, and what is stored is code's own reading, or,
+                # when code does not read the number, only the digits the model gave (steward simulation 2: ">5" was
+                # stored for "AHI <5")
                 m = re.search(r"[0-9]+(?:\.[0-9]+)?", rv)
+                item["value"] = m.group(0) if m else ""
                 iv, code = value_in_quote(note_l, quote, m.group(0) if m else rv, c)
                 kind = kind_of(iv) if iv is not None else ""
                 sg = VALUE_SIGN.match(rv)
@@ -1539,6 +1649,7 @@ def read_items(raw, policy: dict, case: dict):
                 elif item["reads"] != kind:
                     iv, code = None, "V_DISAGREE"
             item["code"] = code
+            own[c["id"]] = code
             item["interval"] = iv
             if iv is not None and not code and not item["formula"]:
                 item["value"] = value_text(iv)
@@ -1546,7 +1657,7 @@ def read_items(raw, policy: dict, case: dict):
                 t = holds(iv, c["op"], float(c["threshold"]))
                 item["truth"] = t
                 if t is None:
-                    item["code"] = "N_BETWEEN"
+                    item["code"] = own[c["id"]] = "N_BETWEEN"
         if c["id"] == SERVICE_ITEM:
             if st in ("NOT_MET", "CONFLICTING"):
                 item["truth"], item["code"] = None, item["code"] or "S_FLAGGED"
@@ -1560,6 +1671,9 @@ def read_items(raw, policy: dict, case: dict):
     if prior:
         for item in items:
             _against_round_one(item, prior.get(item["id"]))
+    for item in items:
+        if own.get(item["id"]) not in ("", "N_BETWEEN", "V_UNCLEAR", "V_DISAGREE"):
+            item["reads"] = ""         # code could not read the number: the model's "reads" decided nothing, and is not kept
     return items, ""
 
 
@@ -1675,7 +1789,11 @@ def _bound(item: dict) -> tuple:
         why = item["code"]
     else:
         why = "UNKNOWN"
-    return item["id"], item["truth"], why, tuple(item["interval"]) if item["interval"] else None
+    said = None
+    if item["truth"] is not None and not item["interval"] and item["id"] != SERVICE_ITEM:
+        q = fold(item.get("quote") or "")        # a FACT finding: whether its quote is a negated statement, or about someone else
+        said = (bool(FACT_NEG.search(q)), bool(FACT_OTHER.search(q)))
+    return item["id"], item["truth"], why, tuple(item["interval"]) if item["interval"] else None, said
 
 
 def agree(mine: dict, leader: dict) -> bool:

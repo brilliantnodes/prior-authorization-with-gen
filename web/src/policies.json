@@ -16,66 +16,18 @@
     "kind": "NUMBER",
     "ask": "The patient's age at the visit is at least 50.",
     "policy_quote": "Age 50 - 77 years",
-    "measure": "age",
     "op": ">=",
     "threshold": 50,
-    "unit": "years",
-    "before": [
-     "age",
-     "aged"
-    ],
-    "after": [
-     "year-old",
-     "year old",
-     "years old",
-     "years of age",
-     "yo",
-     "y/o",
-     "y.o.",
-     "yr old",
-     "yr-old",
-     "yrs old",
-     "yof",
-     "yom"
-    ],
-    "now": true,
-    "valid": [
-     0,
-     120
-    ]
+    "reader": "age"
    },
    {
     "id": "C2",
     "kind": "NUMBER",
     "ask": "The patient's age at the visit is at most 77.",
     "policy_quote": "Age 50 - 77 years",
-    "measure": "age",
     "op": "<=",
     "threshold": 77,
-    "unit": "years",
-    "before": [
-     "age",
-     "aged"
-    ],
-    "after": [
-     "year-old",
-     "year old",
-     "years old",
-     "years of age",
-     "yo",
-     "y/o",
-     "y.o.",
-     "yr old",
-     "yr-old",
-     "yrs old",
-     "yof",
-     "yom"
-    ],
-    "now": true,
-    "valid": [
-     0,
-     120
-    ]
+    "reader": "age"
    },
    {
     "id": "C3",
@@ -88,50 +40,9 @@
     "kind": "NUMBER",
     "ask": "The patient's tobacco smoking history in pack-years (packs per day times years smoked; 20 cigarettes = 1 pack).",
     "policy_quote": "Tobacco smoking history of at least 20 pack-years",
-    "measure": "smoking history",
     "op": ">=",
     "threshold": 20,
-    "unit": "pack-years",
-    "derive": "pack_years",
-    "before": [
-     "pack-years",
-     "pack-year",
-     "pack years",
-     "pack year",
-     "pack-yrs"
-    ],
-    "after": [
-     "pack-year",
-     "pack-years",
-     "pack year",
-     "pack years",
-     "pack-yr",
-     "pack-yrs",
-     "pack yrs",
-     "pk-yr",
-     "pk-yrs",
-     "pk yrs",
-     "py"
-    ],
-    "exclude": [
-     "household",
-     "secondhand",
-     "second-hand",
-     "passive",
-     "exposure",
-     "marijuana",
-     "cannabis",
-     "chew",
-     "snuff",
-     "vap",
-     "e-cig",
-     "hookah",
-     "pipe"
-    ],
-    "valid": [
-     0,
-     300
-    ]
+    "reader": "pack_years"
    },
    {
     "id": "C5",
@@ -144,46 +55,9 @@
     "kind": "NUMBER",
     "ask": "For a former smoker: years since the patient quit smoking.",
     "policy_quote": "one who has quit smoking within the last 15 years",
-    "measure": "years since quitting",
     "op": "<=",
     "threshold": 15,
-    "unit": "years",
-    "derive": "years_since",
-    "before": [
-     "quit",
-     "quit smoking",
-     "quitting",
-     "stopped smoking",
-     "ceased smoking",
-     "gave up smoking"
-    ],
-    "units": [
-     "years ago",
-     "year ago",
-     "yrs ago",
-     "yr ago"
-    ],
-    "unit_required": true,
-    "context": [
-     "smok",
-     "tobacco",
-     "cigar"
-    ],
-    "exclude": [
-     "vap",
-     "e-cig",
-     "ecig",
-     "alcohol",
-     "drink",
-     "marijuana",
-     "cannabis",
-     "chew",
-     "snuff"
-    ],
-    "valid": [
-     0,
-     100
-    ]
+    "reader": "years_since_quit"
    },
    {
     "id": "C7",
@@ -250,150 +124,27 @@
     "kind": "NUMBER",
     "ask": "The apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) from that sleep test, in events per hour.",
     "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
-    "measure": "AHI or RDI",
     "op": ">=",
     "threshold": 15,
-    "unit": "events per hour",
-    "before": [
-     "ahi",
-     "rdi",
-     "apnea-hypopnea index",
-     "apnea hypopnea index",
-     "apnoea-hypopnoea index",
-     "respiratory disturbance index"
-    ],
-    "units": [
-     "events per hour",
-     "events/hour",
-     "events/hr",
-     "events/h",
-     "per hour",
-     "/h",
-     "/hr"
-    ],
-    "exclude": [
-     "pap",
-     "bilevel",
-     "titrat",
-     "residual",
-     "treated",
-     "treatment",
-     "therapy",
-     "oral appliance",
-     "rem sleep",
-     "in rem",
-     "rem ahi",
-     "rem-ahi",
-     "(rem)",
-     "supine",
-     "positional",
-     "non-rem"
-    ],
-    "now": true,
-    "valid": [
-     0,
-     200
-    ]
+    "reader": "ahi"
    },
    {
     "id": "C5",
     "kind": "NUMBER",
     "ask": "The same AHI or RDI (events per hour), for the lower band.",
     "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour",
-    "measure": "AHI or RDI",
     "op": ">=",
     "threshold": 5,
-    "unit": "events per hour",
-    "before": [
-     "ahi",
-     "rdi",
-     "apnea-hypopnea index",
-     "apnea hypopnea index",
-     "apnoea-hypopnoea index",
-     "respiratory disturbance index"
-    ],
-    "units": [
-     "events per hour",
-     "events/hour",
-     "events/hr",
-     "events/h",
-     "per hour",
-     "/h",
-     "/hr"
-    ],
-    "exclude": [
-     "pap",
-     "bilevel",
-     "titrat",
-     "residual",
-     "treated",
-     "treatment",
-     "therapy",
-     "oral appliance",
-     "rem sleep",
-     "in rem",
-     "rem ahi",
-     "rem-ahi",
-     "(rem)",
-     "supine",
-     "positional",
-     "non-rem"
-    ],
-    "now": true,
-    "valid": [
-     0,
-     200
-    ]
+    "reader": "ahi"
    },
    {
     "id": "C6",
     "kind": "NUMBER",
     "ask": "The same AHI or RDI (events per hour), for the upper end of the lower band.",
     "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour",
-    "measure": "AHI or RDI",
     "op": "<=",
     "threshold": 14,
-    "unit": "events per hour",
-    "before": [
-     "ahi",
-     "rdi",
-     "apnea-hypopnea index",
-     "apnea hypopnea index",
-     "apnoea-hypopnoea index",
-     "respiratory disturbance index"
-    ],
-    "units": [
-     "events per hour",
-     "events/hour",
-     "events/hr",
-     "events/h",
-     "per hour",
-     "/h",
-     "/hr"
-    ],
-    "exclude": [
-     "pap",
-     "bilevel",
-     "titrat",
-     "residual",
-     "treated",
-     "treatment",
-     "therapy",
-     "oral appliance",
-     "rem sleep",
-     "in rem",
-     "rem ahi",
-     "rem-ahi",
-     "(rem)",
-     "supine",
-     "positional",
-     "non-rem"
-    ],
-    "now": true,
-    "valid": [
-     0,
-     200
-    ]
+    "reader": "ahi"
    },
    {
     "id": "C7",
@@ -454,35 +205,9 @@
     "kind": "NUMBER",
     "ask": "The patient's body-mass index (BMI), in kg/m2.",
     "policy_quote": "body-mass index ≥ 35",
-    "measure": "BMI",
     "op": ">=",
     "threshold": 35,
-    "unit": "kg/m2",
-    "before": [
-     "bmi",
-     "body mass index",
-     "body-mass index"
-    ],
-    "units": [
-     "kg/m2",
-     "kg/m^2"
-    ],
-    "exclude": [
-     "pregnan",
-     "postpartum",
-     "starting",
-     "highest",
-     "lowest",
-     "peak",
-     "heaviest",
-     "goal",
-     "target"
-    ],
-    "now": true,
-    "valid": [
-     10,
-     100
-    ]
+    "reader": "bmi"
    },
    {
     "id": "C2",

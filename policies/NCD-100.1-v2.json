@@ -23,35 +23,9 @@
    "kind": "NUMBER",
    "ask": "The patient's body-mass index (BMI), in kg/m2.",
    "policy_quote": "body-mass index ≥ 35",
-   "measure": "BMI",
    "op": ">=",
    "threshold": 35,
-   "unit": "kg/m2",
-   "before": [
-    "bmi",
-    "body mass index",
-    "body-mass index"
-   ],
-   "units": [
-    "kg/m2",
-    "kg/m^2"
-   ],
-   "exclude": [
-    "pregnan",
-    "postpartum",
-    "starting",
-    "highest",
-    "lowest",
-    "peak",
-    "heaviest",
-    "goal",
-    "target"
-   ],
-   "now": true,
-   "valid": [
-    10,
-    100
-   ]
+   "reader": "bmi"
   },
   {
    "id": "C2",

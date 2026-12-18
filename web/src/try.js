@@ -249,6 +249,7 @@ const CODES = {
   V_OUT_OF_RANGE: "outside the measure's possible range", V_BAD: "not a number", F_BAD: "formula not in an allowed form",
   F_NUMBER_NOT_IN_QUOTE: "formula numbers not in the quote", F_UNITS: "formula units do not match the note",
   N_BETWEEN: "the value could be on either side of the threshold", Q_UNVERIFIED: "the quote is not the note's own words",
+  Q_CUT: "the quote leaves out a negation, a condition or another person that its sentence puts on it",
   A_CONFLICT: "the addendum contradicts the first review", A_HUMAN: "the addendum needs a person", S_FLAGGED: "may be a different procedure",
 };
 async function sha256hex(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }
@@ -266,7 +267,7 @@ function renderCase(c) {
       const crit = pol ? pol.criteria.find((x) => x.id === i.id) : null;
       const r = el("tr");
       const c1 = el("td"); c1.append(el("b", null, i.id), el("div", "small", crit ? crit.ask : ""));
-      r.append(c1, el("td", null, `${i.status}${i.reads ? ` · ${READS[i.reads] || i.reads}` : ""}`), el("td", i.truth === true ? "ok" : i.truth === false ? "no" : "unk", `${TRUTH(i.truth)}${i.code && !i.code.startsWith("M_") ? ` (${CODES[i.code] || i.code})` : ""}`), el("td", "quote", i.quote ? `“${i.quote}”` : ""), el("td", "small", i.interval ? `${i.interval[1] ? "[" : "("}${i.interval[0]}, ${i.interval[2]}${i.interval[3] ? "]" : ")"}${crit && crit.op ? ` vs ${crit.op} ${crit.threshold}` : ""}${i.formula ? ` = ${i.formula}` : ""}` : ""));
+      r.append(c1, el("td", null, `${i.status}${i.reads ? ` · ${READS[i.reads] || i.reads}${i.code === "V_DISAGREE" ? " (refused: not how the note writes it)" : ""}` : ""}`), el("td", i.truth === true ? "ok" : i.truth === false ? "no" : "unk", `${TRUTH(i.truth)}${i.code && !i.code.startsWith("M_") ? ` (${CODES[i.code] || i.code})` : ""}`), el("td", "quote", i.quote ? `“${i.quote}”` : ""), el("td", "small", i.interval ? `${i.interval[1] ? "[" : "("}${i.interval[0]}, ${i.interval[2]}${i.interval[3] ? "]" : ")"}${crit && crit.op ? ` vs ${crit.op} ${crit.threshold}` : ""}${i.formula ? ` = ${i.formula}` : ""}` : ""));
       t.append(r);
     });
     box.append(t);

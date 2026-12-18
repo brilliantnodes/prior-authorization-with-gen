@@ -15,6 +15,7 @@
      "kind": "NUMBER",
      "ask": "The patient's age at the visit is at least 50.",
      "policy_quote": "Age 50 - 77 years",
+     "reader": "age",
      "op": ">=",
      "threshold": 50,
      "unit": "years"
@@ -24,6 +25,7 @@
      "kind": "NUMBER",
      "ask": "The patient's age at the visit is at most 77.",
      "policy_quote": "Age 50 - 77 years",
+     "reader": "age",
      "op": "<=",
      "threshold": 77,
      "unit": "years"
@@ -39,6 +41,7 @@
      "kind": "NUMBER",
      "ask": "The patient's tobacco smoking history in pack-years (packs per day times years smoked; 20 cigarettes = 1 pack).",
      "policy_quote": "Tobacco smoking history of at least 20 pack-years",
+     "reader": "pack_years",
      "op": ">=",
      "threshold": 20,
      "unit": "pack-years"
@@ -54,6 +57,7 @@
      "kind": "NUMBER",
      "ask": "For a former smoker: years since the patient quit smoking.",
      "policy_quote": "one who has quit smoking within the last 15 years",
+     "reader": "years_since_quit",
      "op": "<=",
      "threshold": 15,
      "unit": "years"
@@ -105,6 +109,7 @@
      "kind": "NUMBER",
      "ask": "The apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) from that sleep test, in events per hour.",
      "policy_quote": "AHI or RDI greater than or equal to 15 events per hour",
+     "reader": "ahi",
      "op": ">=",
      "threshold": 15,
      "unit": "events per hour"
@@ -114,6 +119,7 @@
      "kind": "NUMBER",
      "ask": "The same AHI or RDI (events per hour), for the lower band.",
      "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour",
+     "reader": "ahi",
      "op": ">=",
      "threshold": 5,
      "unit": "events per hour"
@@ -123,6 +129,7 @@
      "kind": "NUMBER",
      "ask": "The same AHI or RDI (events per hour), for the upper end of the lower band.",
      "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour",
+     "reader": "ahi",
      "op": "<=",
      "threshold": 14,
      "unit": "events per hour"
@@ -170,6 +177,7 @@
      "kind": "NUMBER",
      "ask": "The patient's body-mass index (BMI), in kg/m2.",
      "policy_quote": "body-mass index ≥ 35",
+     "reader": "bmi",
      "op": ">=",
      "threshold": 35,
      "unit": "kg/m2"

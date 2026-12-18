@@ -29,11 +29,14 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT / "tools"))
     from policies import SERVICES  # noqa: E402
     raw = {i: json.loads((ROOT / "policies" / f"{i}.json").read_text()) for i in IDS.values()}
+    sys.path.insert(0, str(ROOT))
+    from tests.common import C  # noqa: E402  (the contract's own reading of each policy: units come from its readers)
+    norm = {i: C.normalise_policy(p) for i, p in raw.items()}
     data = {"policies": {}, "samples": []}
     for i, p in raw.items():
         data["policies"][i] = {"title": p["title"], "source_url": p["source_url"], "services": SERVICES[i], "covered": p["services"],
-                               "criteria": [{k: c[k] for k in ("id", "kind", "ask", "policy_quote", "op", "threshold", "unit") if k in c}
-                                            for c in p["criteria"]]}
+                               "criteria": [{k: c[k] for k in ("id", "kind", "ask", "policy_quote", "reader", "op", "threshold", "unit") if k in c}
+                                            for c in norm[i]["criteria"]]}
     for c in json.loads((ROOT / "eval" / "cases-dev.json").read_text()):
         pid = IDS[c["policy"]]
         n = c["id"].split("-")[-1]

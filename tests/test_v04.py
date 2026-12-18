@@ -149,7 +149,7 @@ def test_an_addendum_cannot_overturn_a_range_read_in_round_one():
     note = NO_SYMPTOMS.replace("AHI 22 events per hour", "AHI 10-20 events per hour")
     c7 = {"status": "NOT_MET", "quote": "denies daytime sleepiness"}
     r1, r2 = two_rounds(CPAP, cpap_case(note), cpap_answer("20", "AHI 10-20 events per hour", C7=c7),
-                        "Corrected report: AHI 30 events per hour.", cpap_answer("30", "AHI 30 events per hour", C7=c7))
+                        "Final report: AHI 30 events per hour.", cpap_answer("30", "AHI 30 events per hour", C7=c7))
     assert r1["verdict"] == "MISSING_INFO" and r2["verdict"] == "MISSING_INFO"
     assert {items(r2)[k]["code"] for k in ("C4", "C5", "C6")} <= {"A_CONFLICT", "A_HUMAN"}
 
@@ -157,7 +157,7 @@ def test_an_addendum_cannot_overturn_a_range_read_in_round_one():
 def test_an_addendum_may_narrow_a_range():
     note = CPAP_NOTE.replace("AHI 22 events per hour", "AHI 10-20 events per hour")
     r1, r2 = two_rounds(CPAP, cpap_case(note), cpap_answer("20", "AHI 10-20 events per hour"),
-                        "Final scored report: AHI 18 events per hour.", cpap_answer("18", "AHI 18 events per hour"))
+                        "Final report: AHI 18 events per hour.", cpap_answer("18", "AHI 18 events per hour"))
     assert r1["verdict"] == "MISSING_INFO" and r2["verdict"] == "COVERED"
 
 
@@ -210,10 +210,16 @@ def test_age_shorthand_is_read(text):
     assert lung_age(text, "67")["verdict"] == "COVERED"
 
 
-@pytest.mark.parametrize("text", ["REI 22 events per hour", "pAHI 22 events per hour", "AHI (3%) 22 events per hour",
-                                  "AHI by PSG 22 events per hour", "AHI 22.0/h", "AHI 22/hr"])
+@pytest.mark.parametrize("text", ["AHI (3%) 22 events per hour", "AHI by PSG 22 events per hour", "AHI 22.0/h", "AHI 22/hr"])
 def test_ahi_shorthand_is_read(text):
     assert cpap_nosym(text, "22.0" if "22.0" in text else "22")["verdict"] == "COVERED"
+
+
+@pytest.mark.parametrize("text", ["REI 22 events per hour", "pAHI 22 events per hour"])
+def test_rei_and_pahi_are_not_the_ahi_the_policy_names(text):
+    # since v0.7.2 the AHI reader is the contract's own, and it reads only the AHI and RDI the policy names (the
+    # validators' models found at registration that REI and pAHI are other measures)
+    assert cpap_nosym(text, "22")["verdict"] == "MISSING_INFO"
 
 
 @pytest.mark.parametrize("text", ["25 pack-yrs", "25 pack yrs", "25 pk-yrs", "25-pack-year", "25 PY"])

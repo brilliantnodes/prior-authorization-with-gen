@@ -151,6 +151,17 @@ SERVICES = {
                      "SLEEVE_OPEN", "AGB_OPEN", "VBG", "INTESTINAL_BYPASS", "GASTRIC_BALLOON"],
 }
 
+# since v0.7.2 a NUMBER rule names one of the contract's own measure readers; how the measure is read in a note (its
+# names, units, exclusions, plausible values) is the contract's, not the plan's
+READER_OF = {"age": "age", "BMI": "bmi", "AHI or RDI": "ahi", "smoking history": "pack_years", "years since quitting": "years_since_quit"}
+READER_FIELDS = ("measure", "unit", "derive", "before", "after", "units", "unit_required", "now", "context", "exclude", "valid")
+for _p in ALL:
+    for _c in _p["criteria"]:
+        if _c["kind"] == "NUMBER":
+            _c["reader"] = READER_OF[_c["measure"]]
+            for _f in READER_FIELDS:
+                _c.pop(_f, None)
+
 if __name__ == "__main__":
     for p in ALL:
         (ROOT / "policies" / (p["id"] + ".json")).write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")

@@ -41,7 +41,8 @@ def test_one_number_read_two_ways_is_unknown_for_every_criterion_of_its_measure(
     note = NO_SYMPTOMS.replace("AHI 22 events per hour", text)
     r = raw_judge(CPAP, cpap_case(note), cpap_answer(C4=dict(c4), C5=dict(c5c6), C6=dict(c5c6), C7=C7_NO))
     assert r["verdict"] == "MISSING_INFO" and "C4" in r["reasons"]
-    assert items(r)["C4"]["code"] == "V_SPLIT" and items(r)["C4"]["interval"] is None
+    # v0.7.2 reads "rescored" and "corrected" as words that leave the number unknown in its own clause (V_AMBIGUOUS)
+    assert items(r)["C4"]["code"] in ("V_SPLIT", "V_AMBIGUOUS") and items(r)["C4"]["interval"] is None
 
 
 def test_one_plain_reading_for_all_criteria_still_pays():

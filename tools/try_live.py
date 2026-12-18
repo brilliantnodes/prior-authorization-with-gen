@@ -110,8 +110,41 @@ def run_lane(st, lane, policy_id, samples):
             rec(st, lane, "escalate", cid, tx, r, t0, evm)
 
 
+def finish(tag):
+    """For a run whose process stopped after the reviews: send the escalations it did not reach (each once, never a
+    review again), read the cases back and close the record. The record notes when and how this was done."""
+    st = State.__new__(State)
+    st.path = RUNS / f"{tag}.json"
+    st.d = json.loads(st.path.read_text())
+    sent = {(x["what"], x["case"]) for x in st.d["steps"]}
+    st.d["finished_by"] = f"tools/try_live.py {tag} --finish, started {S.utc()} (the run's process stopped during the review-window wait)"
+    for lane, L in st.d["lanes"].items():
+        for role in L["accounts"]:
+            S.load_account(tag, role)
+    for lane, L in st.d["lanes"].items():
+        for ref, cid in L["case_ids"].items():
+            case = S.view(ADDR, "get_case", [cid])
+            if case["state"] != "OPEN" or ("escalate", cid) in sent:
+                continue
+            S.until(int(case["window_from"]) * 60 + (C.REVIEW_WINDOW_MINUTES + 1) * 60)
+            t0 = time.time()
+            tx, r, evm = once(f"{lane}-plan", ADDR, "escalate", [cid], f"{cid} escalate")
+            rec(st, lane, "escalate", cid, tx, r, t0, evm)
+            log(f"{ref} {cid}: escalated {r and r['status']} {r and str(r['result'])[:120]}")
+    st.d["chain"] = {}
+    for lane, L in st.d["lanes"].items():
+        for ref, cid in L["case_ids"].items():
+            st.d["chain"][ref] = S.view(ADDR, "get_case", [cid])
+    st.d["stats"] = S.view(ADDR, "get_stats", [])
+    st.d["finished"] = S.utc()
+    st.save()
+    log("done")
+
+
 def main():
     tag = sys.argv[1]
+    if sys.argv[2:] == ["--finish"]:
+        return finish(tag)
     st = State(tag)
     ts = []
     for lane, pid in LANES.items():
