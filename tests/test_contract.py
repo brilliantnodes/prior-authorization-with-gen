@@ -3,12 +3,13 @@ Every note here is made up; none is a patient."""
 import copy
 import hashlib
 import json
+import re
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from tests.common import (BARI_ID, CONTRACT, CPAP_ID, CPAP_NOTE, LUNG_ID, C, bari_answer, bari_case, cpap_answer, cpap_case,
-                          lung_answer, lung_case, policy_raw)
+from tests.common import (BARI_ID, CONTRACT, CPAP_ID, CPAP_NOTE, LUNG_ID, REG_RE, C, bari_answer, bari_case, cpap_answer,
+                          cpap_case, faithful_answer, lung_answer, lung_case, policy_raw)
 from tests.conftest import to_hex
 
 PROMPT_RE = r"(?s)You check one clinical note"
@@ -83,9 +84,15 @@ def say(e, answer, pattern=PROMPT_RE):
     e.vm.mock_llm(pattern, answer if isinstance(answer, str) else json.dumps(answer))
 
 
+def mock_registration(e, raw, **kw):
+    """The validators' check of a registration finds it faithful (or as given), for this policy id only."""
+    e.vm.mock_llm(REG_RE + r".*Policy id: " + re.escape(raw["id"]) + r"\n", json.dumps(faithful_answer(raw, **kw)))
+
+
 def setup_plan(e, pool=10 * G, policies=(BARI_ID, CPAP_ID, LUNG_ID)):
     call(e, "create_plan", "demo-plan", "Demo Health Plan", e.hex["rev"], value=pool)
     for pid in policies:
+        mock_registration(e, policy_raw(pid))
         call(e, "add_policy", "demo-plan", json.dumps(policy_raw(pid)))
     call(e, "add_provider", "demo-plan", e.hex["doc"])
 

@@ -102,11 +102,51 @@ BARIATRIC = {
     "logic": {"all": ["C1", "C2", "C3"]},
 }
 
-ALL = [LUNG, CPAP, BARIATRIC]
+# v3 of the CPAP registration (18 Dec 2026): the validators' registration check found that v2 asks nobody whether the
+# sleep test was "furnished under appropriate physician supervision". v3 registers that sentence as its own rule (C8);
+# C3 now judges only the type of test. v2 stays as it was: the earlier records were made with it.
+CPAP3 = json.loads(json.dumps(CPAP))
+CPAP3["id"] = "NCD-240.4-v3"
+CPAP3["criteria"][2]["ask"] = (
+    "The sleep test was of an accepted type: attended polysomnography (PSG) in a sleep laboratory, or an unattended "
+    "home sleep test (HST) with a Type II or Type III device, or a Type IV device measuring at least 3 channels. "
+    "Judge only the type of test here; who ordered and supervised it is C8, and the result is judged by the AHI criteria.")
+CPAP3["criteria"].append({
+    "id": "C8", "kind": "FACT",
+    "ask": "The sleep test was ordered beforehand by the patient's treating physician and was furnished under appropriate "
+           "physician supervision.",
+    "policy_quote": "The sleep test must have been previously ordered by the beneficiary\u2019s treating physician and furnished "
+                    "under appropriate physician supervision."})
+CPAP3["logic"] = {"all": ["C1", "C2", "C3", "C8", {"any": ["C4", {"all": ["C5", "C6", "C7"]}]}]}
+# the policy names the AHI and the RDI only: v3 drops REI and pAHI (related measures the policy does not name, which
+# the validators' check refused) and the bare word "events" after the number
+for _c in CPAP3["criteria"]:
+    if _c["kind"] == "NUMBER":
+        _c["before"] = [b for b in _c["before"] if b not in ("rei", "pahi", "respiratory event index")]
+        _c["units"] = [u for u in _c["units"] if u != "events"]
+
+# v3 of the lung registration (18 Dec 2026): the validators' registration check found that v2 narrows two rules. C7
+# asked for an order by the treating practitioner (the policy asks only that the patient receive an order), and C8
+# left out parts of the counseling visit the policy lists ("diagnosis and treatment", cessation information). v3 asks
+# what the policy's words ask. v2 stays as it was: the earlier records were made with it.
+LUNG3 = json.loads(json.dumps(LUNG))
+LUNG3["id"] = "NCD-210.14-v3"
+LUNG3["criteria"][6]["ask"] = ("The patient has received an order for lung cancer screening with LDCT (an order given, not "
+                               "only discussed).")
+LUNG3["criteria"][7]["ask"] = (
+    'For a first LDCT screening only: a counseling and shared decision-making visit before it, documented in the no'
+    'te, covering eligibility; shared decision-making with one or more decision aids; adherence to annual screening'
+    ', impact of comorbidities, and ability or willingness to undergo diagnosis and treatment; and staying smoke-fr'
+    'ee (former smoker) or quitting (current smoker), with cessation information if appropriate. MET also if the no'
+    'te shows this is not the first screening.')
+
+ALL = [LUNG, CPAP, BARIATRIC, CPAP3, LUNG3]
 # every service a provider may ask for in the demo (the policy lists only the covered ones)
 SERVICES = {
     "NCD-210.14-v2": ["LDCT_LUNG_SCREENING"],
+    "NCD-210.14-v3": ["LDCT_LUNG_SCREENING"],
     "NCD-240.4-v2": ["CPAP_INITIAL_12_WEEKS"],
+    "NCD-240.4-v3": ["CPAP_INITIAL_12_WEEKS"],
     "NCD-100.1-v2": ["RYGBP_LAPAROSCOPIC", "RYGBP_OPEN", "BPD_DS_LAPAROSCOPIC", "BPD_DS_OPEN", "LAGB_LAPAROSCOPIC", "LSG_LAPAROSCOPIC",
                      "SLEEVE_OPEN", "AGB_OPEN", "VBG", "INTESTINAL_BYPASS", "GASTRIC_BALLOON"],
 }

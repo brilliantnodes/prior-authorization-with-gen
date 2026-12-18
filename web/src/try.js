@@ -167,7 +167,7 @@ async function send(functionName, args, value, what) {
 }
 
 // ---------------------------------------------------------------- plan
-const SHORT = { "NCD-210.14-v2": "lung", "NCD-240.4-v2": "cpap", "NCD-100.1-v2": "bari" };
+const SHORT = { "NCD-210.14-v3": "lung", "NCD-240.4-v3": "cpap", "NCD-100.1-v2": "bari" };
 const today = () => new Date().toISOString().slice(0, 10);
 // this page sends one review per case; a review the validators do not accept is not sent again from here
 const sentReview = () => { try { return JSON.parse(store.get("pa.reviewed") || "[]"); } catch { return []; } };

@@ -133,3 +133,15 @@ def agreeing_reads(answer, policy, case):
 def judge(policy, raw_case, answer):
     case = C.normalise_case(raw_case, policy)
     return C.judge_raw(json.dumps(agreeing_reads(answer, policy, case)), policy, case), case
+
+
+REG_RE = r"(?s)You check one health plan's registration"
+
+
+def faithful_answer(raw, answer="FAITHFUL", logic="FAITHFUL", services="FAITHFUL", not_registered=()):
+    """A registration check that finds every registered rule faithful (or the given answers)."""
+    ids = [c["id"] for c in raw["criteria"]]
+    ans = answer if isinstance(answer, dict) else {i: answer for i in ids}
+    return {"rules": [{"id": i, "answer": ans.get(i, "FAITHFUL"), "why": "as the policy words say"} for i in ids],
+            "logic": logic, "logic_why": "as written", "services": services, "services_why": "covered by the text",
+            "not_registered": [{"condition": c, "kind": k} for k, c in not_registered]}
