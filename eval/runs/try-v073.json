@@ -1,0 +1,84 @@
+{
+ "tag": "try-v073",
+ "contract": "0xA06C234F52D660D7E62626aa5944496B3051EFD7",
+ "deploy_tx": "0x21ff3f8fbae4156281d2b131f2d50026d3e052e37ba821c7c01e601c51fbffbd",
+ "deploy_status": "ACCEPTED",
+ "steps": [
+  {
+   "step": "create_plan library",
+   "tx": "0x260f37d13adfd95b0e121ea3edd5ec55648a90725542fdecc0629094754012c3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  },
+  {
+   "step": "add_policy NCD-210.14-v3",
+   "tx": "0x066d16450b3d56c366eee847cea4851eea150b9b75cad2b1cd3b526881b698a0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "library/NCD-210.14-v3",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree"
+   }
+  },
+  {
+   "step": "add_policy NCD-240.4-v3",
+   "tx": "0x8cba124ad00960795cf8779f1ded411171e932fce5c72c83430c8a7fe2fc47af",
+   "status": "UNDETERMINED",
+   "execution": "ERROR",
+   "result": "the validators found registered rules that are not what the policy words say: M_SCHEMA (no rules list: {})",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   }
+  },
+  {
+   "step": "add_policy NCD-100.1-v2",
+   "tx": "0x775df56d2db0e79333dc0d2e71af23145e90421e613ac2574f89b51ddfc6e68c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 3,
+    "policy": "library/NCD-100.1-v2",
+    "text_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   }
+  },
+  {
+   "step": "add_policy NCD-240.4-v3 (second send: the first leader's model returned no rules list)",
+   "tx": "0x0a13c666517c1944007003c23cd028cc39708862f55038aa4222f3bcbc192775",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "library/NCD-240.4-v3",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  }
+ ],
+ "started": "2026-12-18 20:55:51",
+ "finished": "2026-12-18 20:58:19"
+}
