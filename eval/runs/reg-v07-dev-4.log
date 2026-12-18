@@ -1,0 +1,6 @@
+2026-12-18 18:21:25 deployed 0xF6fBAD3cf0D5c8e597FD191e6F16239Aa58D1799 (ACCEPTED)
+2026-12-18 18:21:33 create_plan 0x048997153ace801a79421d85b0f71aa253e129be1923ee0a3c9f6161f7cd71c7 ACCEPTED
+2026-12-18 18:22:17 real-NCD-210.14-v2: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-210.14-v2', 'text_sha256': 'd8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98'} 43 s
+2026-12-18 18:23:39 real-NCD-240.4-v3: REFUSED (expected ACCEPTED) the validators found registered rules that are not what the policy words say: C4 (The threshold matches, but REI is not necessarily AHI or RDI, and bare events are not events per hour.), C5 (The lower bound matches, but REI is not necessarily AHI or RDI, and bare events are not events per hour.), C6 82 s
+2026-12-18 18:24:01 real-NCD-100.1-v2: ACCEPTED (expected ACCEPTED) {'criteria': 3, 'policy': 'demo-plan/NCD-100.1-v2', 'text_sha256': 'dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00'} 21 s
+2026-12-18 18:24:01 done

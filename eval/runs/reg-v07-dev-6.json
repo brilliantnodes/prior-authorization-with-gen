@@ -1,0 +1,527 @@
+{
+ "tag": "reg-v07-dev-6",
+ "set": "dev2",
+ "network": "studionet",
+ "version": "prior-authorization-with-gen v0.7 (18 Dec 2026)",
+ "rotations": 0,
+ "code_sha256": "6f4b14f39ab56672efa47d40e6bbe5a7e00e46d64fb9d8287a79be8e9420990d",
+ "steps": [
+  {
+   "label": "real-NCD-210.14-v3-a",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x852c1b2058d6b07e2fb35103b09d1aec495fd6a5d5719722ec28445199c7db15",
+   "evm_tx": "0x852c1b2058d6b07e2fb35103b09d1aec495fd6a5d5719722ec28445199c7db15",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-210.14-v3-a",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0x1e936f9fadc096cd2994a41d106894e7d0748e20aa168ab53d568bdd8ea9c165",
+      "0xc52d6e9cf60e8ebc4733c6c76229e7bd7c98263724b62683121c32ff445f31f6",
+      "0xe467af7115d6e2e77c850fb1499fc332efb4e9f8c993929089d399cce4257cdb",
+      "0x0cafe12883041176f0f25e65a35aed64cd7b29f5bc093056722699e0dc87966c",
+      "0x5248601540219bdb195be912731c5bfe0c6db21c5d9f191c5bbad75ada7e6302"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 16,
+   "at": "2026-12-18 18:34:33",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "DATES: Effective for claims with dates of service on or after February 10, 2022",
+     "MEMBERSHIP: Covered under Medicare Part B as an additional preventive service benefit"
+    ],
+    "why": {
+     "C1": "The policy requires age 50 to 77. C1 correctly encodes the lower bound age >= 50.",
+     "C2": "The policy requires age 50 to 77. C2 correctly encodes the upper bound age <= 77.",
+     "C3": "The policy requires asymptomatic status, matching the rule question.",
+     "C4": "The policy specifies tobacco smoking history of at least 20 pack-years, matching C4.",
+     "C5": "The policy specifies current smoker status.",
+     "C6": "The policy allows former smokers who quit within the last 15 years.",
+     "C7": "The policy requires receiving an order for lung cancer screening with LDCT.",
+     "C8": "The policy requires a counseling and shared decision-making visit before the first screening.",
+     "LOGIC": "The rules are combined with ALL and ANY precisely as the policy requires.",
+     "SERVICES": "LDCT lung screening is correctly identified as covered by the policy."
+    }
+   }
+  },
+  {
+   "label": "real-NCD-240.4-v3-a",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x730c4396fc1414f294e8d06fac0ed5b0608f22b700c6d40955b3162029914eda",
+   "evm_tx": "0x730c4396fc1414f294e8d06fac0ed5b0608f22b700c6d40955b3162029914eda",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-240.4-v3-a",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1"
+     ],
+     "validator_votes_hash": [
+      "0x67724e16297532c51decc6673a4a5f367a1a26b66eea3ed5bc2060262c158572",
+      "0x35421d1b41e927ce4dd1d95356a367849d62e905e57fb5526792ad8d3ef20189",
+      "0x3fc223bafe90df8772b809c8af2bab51c8b0f16d51a7bb71cf1bffafc05abc46",
+      "0x7b14107c14f5246f5684d411daec4a51b03c5b63ed300607197e7480b77f3b42",
+      "0x548e6fd5df490791b1145a08f6c0ec85934a5a71160a62e5a53549c6b0b67cf0"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      4,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "DISAGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 39,
+   "at": "2026-12-18 18:35:14",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "MEMBERSHIP: The patient is a Medicare beneficiary.",
+     "DATES: Dates of service must be on or after March 13, 2008."
+    ],
+    "why": {
+     "C1": "Requires an adult patient diagnosed with OSA, as the policy specifies.",
+     "C2": "Requires the clinical evaluation included in the policy's diagnostic requirements.",
+     "C3": "Includes exactly the permitted test types, settings, attendance requirements, and minimum Type IV channel count.",
+     "C4": "Matches the policy's AHI or RDI threshold of at least 15 events per hour.",
+     "C5": "Matches the inclusive lower threshold of 5 events per hour for the lower qualifying band.",
+     "C6": "Matches the inclusive upper threshold of 14 events per hour for the lower qualifying band.",
+     "C7": "Requires documentation of at least one symptom or condition listed for the lower qualifying band.",
+     "C8": "Matches both the prior treating-physician order and appropriate physician supervision requirements.",
+     "LOGIC": "All common requirements are mandatory. The two qualifying index pathways are alternatives; the lower pathway requires both range endpoints and a listed symptom or condition.",
+     "SERVICES": "The policy expressly covers an initial 12-week period of CPAP for qualifying adult patients with OSA."
+    }
+   }
+  },
+  {
+   "label": "real-NCD-100.1-v2-a",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x74563bcd71ef37e51b5bb470aa4ed48035b4cae479c9139f0f0dc7469cb02f74",
+   "evm_tx": "0x74563bcd71ef37e51b5bb470aa4ed48035b4cae479c9139f0f0dc7469cb02f74",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 3,
+    "policy": "demo-plan/NCD-100.1-v2-a",
+    "text_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969"
+     ],
+     "validator_votes_hash": [
+      "0xad51566ef8f12bf2bbe3741d4b54967b924802b278484348873c499a76a9a74e",
+      "0x91d8aa8163810a12b15249e301d44b91aec19ed8127d82049216e616527baac2",
+      "0x511bc8e0865aaf97f59e88ba906e39eb4e582329c7cec1dbb5f1c1bfb01adf2e",
+      "0x8378c98785cf2f54a093a9f7e7d5ca3709a5b05514125da0dad08031b06c2eec",
+      "0xc2d6034f8bd4128aedc66e5af48dd11dff6a705b411f1d7a303ccf2ccffa40b9"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 25,
+   "at": "2026-12-18 18:35:40",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "MEMBERSHIP: Medicare beneficiary status",
+     "DATES: services on or after Feb 21, 2006"
+    ],
+    "why": {
+     "C1": "BMI >=35 exactly matches policy",
+     "C2": "co-morbidity condition matches policy",
+     "C3": "prior unsuccessful treatment matches policy",
+     "LOGIC": "ALL matches policy requiring all three conditions",
+     "SERVICES": "listed services are nationally covered"
+    }
+   }
+  },
+  {
+   "label": "real-NCD-210.14-v3-b",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x4359e95e6af26ec698214e79888e662f38a4c1f6322b9c2002e59fb66875a423",
+   "evm_tx": "0x4359e95e6af26ec698214e79888e662f38a4c1f6322b9c2002e59fb66875a423",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-210.14-v3-b",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746"
+     ],
+     "validator_votes_hash": [
+      "0x82d6d4b7b25fb50f4a64f12c5c01ccd2d02f2b20f219cac4a8469c0132de6da3",
+      "0xd986ac17894e384b21072f8d2cc203c883676346830f93cbfd22582c8d9f8ecb",
+      "0xbd5335ad3116868363a89382852792070d96c65d20d36637b4a61d4c530e6753",
+      "0x19264876d3417154d67fdab00b6dd14f290a49d789c0d52ba0cdb54055e3a5ec",
+      "0x656ec7d1b450cfd20a04f0772277db14802d0b40e9102a144e97dadfaf360982"
+     ],
+     "validator_votes": [
+      3,
+      1,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 21,
+   "at": "2026-12-18 18:36:02",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "DATES: Dates of service on or after February 10, 2022.",
+     "MEMBERSHIP: Medicare Part B beneficiary status.",
+     "FREQUENCY: LDCT screening is covered annually."
+    ],
+    "why": {
+     "C1": "The policy's age range requires age at least 50 years, including age 50.",
+     "C2": "The policy's age range requires age at most 77 years, including age 77.",
+     "C3": "The question requires absence of lung cancer signs or symptoms, matching the policy's asymptomatic requirement.",
+     "C4": "The policy requires at least 20 tobacco pack-years; the rule uses the same inclusive threshold and pack-year definition.",
+     "C5": "Current smoking is one of the policy's two alternative smoking-status qualifications.",
+     "C6": "For former smokers, the policy requires quitting within 15 years; the rule preserves that inclusive limit without assuming precision from year-only dates.",
+     "C7": "The policy requires receipt of an LDCT lung cancer screening order, not merely discussion of an order.",
+     "C8": "The question includes the required documented counseling components before first screening and correctly does not require that visit before subsequent screenings.",
+     "LOGIC": "ALL requires both age bounds and every mandatory registered condition; ANY correctly permits either current smoking or quitting within 15 years.",
+     "SERVICES": "The policy explicitly covers lung cancer screening with LDCT for eligible beneficiaries."
+    }
+   }
+  },
+  {
+   "label": "real-NCD-240.4-v3-b",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0xc909146e6c25eb647ca346e0595fdf9799a617082a9603ea3ae2c923ddaa02be",
+   "evm_tx": "0xc909146e6c25eb647ca346e0595fdf9799a617082a9603ea3ae2c923ddaa02be",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-240.4-v3-b",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa"
+     ],
+     "validator_votes_hash": [
+      "0x7521bcd6c328fe730255a82684fddcddca262f18ff3d494d8bfe3b4d3269c3ee",
+      "0xcd77d0918061855852f97d02550f4b38159f08267a72dee475e9b06ddbd30ffb",
+      "0x450df2a6b2d677364052aeda65c460fda03b5eb8711af34c6ceef97dbd33d73d",
+      "0xb8bc0cedc1f0e9f53fa482bdec9e8ae41814641f81102ae05d4eae8f4b6b1185",
+      "0x9599c8c746f970c092c4a4faa07bae652a18a03e7b61f6db89b03915c17324d6"
+     ],
+     "validator_votes": [
+      3,
+      1,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "IDLE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 25,
+   "at": "2026-12-18 18:36:27",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "MEMBERSHIP: The patient must be a Medicare beneficiary.",
+     "DATES: Dates of service must be on or after March 13, 2008."
+    ],
+    "why": {
+     "C1": "The policy requires adult patients diagnosed with OSA.",
+     "C2": "The policy requires a clinical evaluation as part of the OSA diagnosis.",
+     "C3": "The accepted test types, setting, attendance requirements, and minimum Type IV channel count match the policy.",
+     "C4": "The policy permits the higher-band pathway at AHI or RDI greater than or equal to 15 events per hour.",
+     "C5": "The lower-band pathway requires AHI or RDI greater than or equal to 5 events per hour.",
+     "C6": "The lower-band pathway requires AHI or RDI less than or equal to 14 events per hour.",
+     "C7": "The rule matches the documented symptoms and conditions that qualify patients in the lower AHI or RDI band.",
+     "C8": "The policy requires prior ordering by the treating physician and appropriate physician supervision.",
+     "LOGIC": "All common requirements are mandatory. The higher-band pathway is an alternative to the lower-band pathway, which requires both endpoints and a qualifying symptom or condition.",
+     "SERVICES": "The policy expressly covers an initial 12-week period of CPAP therapy."
+    }
+   }
+  },
+  {
+   "label": "real-NCD-100.1-v2-b",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x723500a14cfe21eaf013a9f18e3303b8814c467dfac705a66bfd5fe860486a3e",
+   "evm_tx": "0x723500a14cfe21eaf013a9f18e3303b8814c467dfac705a66bfd5fe860486a3e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 3,
+    "policy": "demo-plan/NCD-100.1-v2-b",
+    "text_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1"
+     ],
+     "validator_votes_hash": [
+      "0x1fba2d8c94f58f9b296be9ea8bad01f26ecfa9902c8d3dba9629b82d57516d73",
+      "0xad33314bbd0ea236b4c8fa9241e39cc3b70062338e570d0f145ebd2865c0b0ba",
+      "0xe0fc4c04a55731dad40ee836d3749a6c2d9d17abb6f94c9dcf403923203e8a3f",
+      "0xd33d336792713af217a4e6d2b7947b67734030874b32fb153ebd3a1ca9f88c6e",
+      "0xe8ae4977aca936ccca6dd091d9bb280e5b73d44b538de3e9736e98779f574e43"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      1,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 12,
+   "at": "2026-12-18 18:36:41",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "DATES: Services performed on or after February 21, 2006",
+     "MEMBERSHIP: Patient must be a Medicare beneficiary"
+    ],
+    "why": {
+     "C1": "Matches the policy requirement of BMI >= 35.",
+     "C2": "Matches the policy requirement for at least one obesity-related co-morbidity.",
+     "C3": "Matches the policy requirement of being unsuccessful with medical treatment.",
+     "LOGIC": "The policy requires all three conditions (BMI, co-morbidity, and unsuccessful medical treatment) to be met.",
+     "SERVICES": "All listed services are explicitly mentioned as covered in section B."
+    }
+   }
+  }
+ ],
+ "started": "2026-12-18 18:33:54",
+ "contract": "0x11b0537Ea78Cc740dc9736A4e1A4057458798557",
+ "deploy_tx": "0xf4d6ddb1a4fdca3c73882fe9aee2556ed4b3f544a7fc4e22af7481fff386f7b7",
+ "finished": "2026-12-18 18:36:42"
+}

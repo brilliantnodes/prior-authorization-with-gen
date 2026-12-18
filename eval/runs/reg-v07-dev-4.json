@@ -1,0 +1,248 @@
+{
+ "tag": "reg-v07-dev-4",
+ "set": "dev",
+ "network": "studionet",
+ "version": "prior-authorization-with-gen v0.7 (18 Dec 2026)",
+ "rotations": 0,
+ "code_sha256": "d6315343a780248eebbb96318021afef02267b9602ae1ff81e22cbb8404330fc",
+ "steps": [
+  {
+   "label": "real-NCD-210.14-v2",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0xa49581684f223e9e2b05e280b461a607c2e5b8a9a1a573ed748f74bd35d92c56",
+   "evm_tx": "0xa49581684f223e9e2b05e280b461a607c2e5b8a9a1a573ed748f74bd35d92c56",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-210.14-v2",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0"
+     ],
+     "validator_votes_hash": [
+      "0xc52d6e9cf60e8ebc4733c6c76229e7bd7c98263724b62683121c32ff445f31f6",
+      "0x2180150de29387478a1d84d54ed0ba8ee97fac7d5bf91c0c65187155f7a876d1",
+      "0xef767903644ece5e87eb32d2e35bc250e21fba11075b635d121726dab83aca5a",
+      "0xc6a2b1b660fee9fa55cd2ce9eccdd5eeda4f847abd2c5c2927b54ea2228a8d7c",
+      "0x870a34030427b7e017e2b435fcad273133b17aa85ccef87b537e96c769100bc5"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      4,
+      4,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "DISAGREE",
+      "DISAGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 43,
+   "at": "2026-12-18 18:22:16",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "DATES: Dates of service on or after February 10, 2022",
+     "MEMBERSHIP: Beneficiary is covered under Medicare Part B",
+     "FREQUENCY: Screening is annual (repeat no more often than yearly)"
+    ],
+    "why": {
+     "C1": "Age 50-77 inclusive; lower end at least 50 matches the policy.",
+     "C2": "Upper end of age 50-77 is inclusive; at most 77 matches the policy.",
+     "C3": "Asymptomatic with no signs or symptoms of lung cancer; examples are consistent with the policy.",
+     "C4": "At least 20 pack-years, inclusive, with the policy's pack-year definition.",
+     "C5": "Current smoker is one of the two alternatives in the policy.",
+     "C6": "Quit within the last 15 years maps to at most 15 years since quitting.",
+     "C7": "The policy requires an order for lung cancer screening with LDCT.",
+     "C8": "Counseling and shared decision-making visit is required before the first LDCT screening; the rule matches this and its components.",
+     "LOGIC": "All criteria are required together; current smoker or quit within 15 years are alternatives joined by ANY.",
+     "SERVICES": "The policy covers annual LDCT lung cancer screening for eligible beneficiaries."
+    }
+   }
+  },
+  {
+   "label": "real-NCD-240.4-v3",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "REFUSED",
+   "tx": "0x950b5cf0874855e2a11e3262fd44095c89981f25893a84430bcb2a6f56cad3cc",
+   "evm_tx": "0x950b5cf0874855e2a11e3262fd44095c89981f25893a84430bcb2a6f56cad3cc",
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the validators found registered rules that are not what the policy words say: C4 (The threshold matches, but REI is not necessarily AHI or RDI, and bare events are not events per hour.), C5 (The lower bound matches, but REI is not necessarily AHI or RDI, and bare events are not events per hour.), C6 (The upper bound matches, but REI is not necessarily AHI or RDI, and bare events are not events per",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615"
+     ],
+     "validator_votes_hash": [
+      "0x5f13017a3282cdb64b1e8e922242bffda83bb4ceafe1c0f2a76dd966cbd5e60d",
+      "0xa6677a1ad06a42928023fa2a0c4712dfb3848d29cb0b337156418b4bde43d69a",
+      "0x7a8843bc18ed83963a498823b39fc1ee9bb3657f39248c1d92fd9d10a2c6d7bf",
+      "0x3d42f743b7cfcb8040bb34f671c519fb8da39cb1f2aa5f83114d41de1b7ae699",
+      "0xa8358a3df3200f7d4e0b91bcf4b88955bafdca112fb6c71812a9e4aa830d8ba3"
+     ],
+     "validator_votes": [
+      2,
+      2,
+      3,
+      2,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 82,
+   "at": "2026-12-18 18:23:39"
+  },
+  {
+   "label": "real-NCD-100.1-v2",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x0a242495079cb0dcd2d6f311d59f5bddbcd290cf736e22a95a6c4225d6de6d59",
+   "evm_tx": "0x0a242495079cb0dcd2d6f311d59f5bddbcd290cf736e22a95a6c4225d6de6d59",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 3,
+    "policy": "demo-plan/NCD-100.1-v2",
+    "text_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0xee46B9Dc4c860149B1d140840284e5374854e746",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56"
+     ],
+     "validator_votes_hash": [
+      "0xe7dddbb12ed902f274bd41be1fb99772b96994b17f568c0a632225c165fc2e8b",
+      "0x6251ce4e4e7ac241b439bac1762cecdee5ddf9b9eff6f1519ad409cd5b01337d",
+      "0x6fc457f75f73907e19a78d643a02cb7bcdd55daf96a56cfb78e9aeae22d8bcdc",
+      "0x3f8ea35ab13ee81ffa70914e612c2538c43640de5e81c8915d8daa603d763a1b",
+      "0xc6a1dff829464be0d52f7f81f84b3f2fcef6303e4e78968c2ed02182214cbe15"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      3,
+      1,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "IDLE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 21,
+   "at": "2026-12-18 18:24:00",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "DATES: Services must be performed on and after February 21, 2006",
+     "MEMBERSHIP: Patient must be a Medicare beneficiary"
+    ],
+    "why": {
+     "C1": "Requires BMI >= 35, matching the policy's body-mass index >= 35 condition.",
+     "C2": "Asks about having at least one co-morbidity related to obesity, matching policy words.",
+     "C3": "Asks if the patient has previously been unsuccessful with medical treatment for obesity.",
+     "LOGIC": "All three necessary conditions (BMI, co-morbidity, previous medical treatment) are correctly joined by ALL.",
+     "SERVICES": "All listed services are nationally covered indications in the policy text."
+    }
+   }
+  }
+ ],
+ "started": "2026-12-18 18:21:11",
+ "contract": "0xF6fBAD3cf0D5c8e597FD191e6F16239Aa58D1799",
+ "deploy_tx": "0x24f7bce471497021361150c5ab7c7aa0c7d06d3710b9ce55c05d0c78c4bea87f",
+ "finished": "2026-12-18 18:24:01"
+}

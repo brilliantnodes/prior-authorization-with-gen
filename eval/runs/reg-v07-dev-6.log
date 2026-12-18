@@ -1,0 +1,9 @@
+2026-12-18 18:34:10 deployed 0x11b0537Ea78Cc740dc9736A4e1A4057458798557 (ACCEPTED)
+2026-12-18 18:34:17 create_plan 0x61ef1ee400b352e49de3c0a9a49a8bd6b234918cba299fcbecba93a4c6004307 ACCEPTED
+2026-12-18 18:34:35 real-NCD-210.14-v3-a: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-210.14-v3-a', 'text_sha256': 'd8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98'} 16 s
+2026-12-18 18:35:15 real-NCD-240.4-v3-a: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-240.4-v3-a', 'text_sha256': '9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00'} 39 s
+2026-12-18 18:35:41 real-NCD-100.1-v2-a: ACCEPTED (expected ACCEPTED) {'criteria': 3, 'policy': 'demo-plan/NCD-100.1-v2-a', 'text_sha256': 'dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00'} 25 s
+2026-12-18 18:36:02 real-NCD-210.14-v3-b: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-210.14-v3-b', 'text_sha256': 'd8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98'} 21 s
+2026-12-18 18:36:29 real-NCD-240.4-v3-b: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-240.4-v3-b', 'text_sha256': '9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00'} 25 s
+2026-12-18 18:36:42 real-NCD-100.1-v2-b: ACCEPTED (expected ACCEPTED) {'criteria': 3, 'policy': 'demo-plan/NCD-100.1-v2-b', 'text_sha256': 'dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00'} 12 s
+2026-12-18 18:36:42 done

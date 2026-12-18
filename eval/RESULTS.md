@@ -233,3 +233,73 @@ transaction sent once (51, plus 2 escalations); books add up. Records: `runs/che
   wrote the visit year as a number, which v0.5 would have refused. The second reader made no number unknown, and
   V_SPLIT decided no case.
 - The baseline paid 2 wordings it should not have (including the same "preliminary read").
+
+## Steward finding and v0.7: checking every registration (18 December 2026)
+
+A GenLayer steward rejected v0.5.1: "A plan registers BMI >= 35 against policy words 'BMI 35 or less'; the note
+documents BMI 40 and reviewers agree on the reading. The suffix bound is discarded during registration, so the
+reversed operator yields COVERED and credits the provider against the written rule." The steward was right; the case
+is reproduced in `tests/test_v06.py`.
+
+v0.6 read "or less" and refused a contrary operator. A fourth independent review (Extra effort) then found six more
+ways a plan could register a rule its words do not say: a bound on another measure ("at least 3 channels" as the
+AHI), one end of a range dropped or the ends joined by ANY, a range read as a window, inclusive wordings read as
+strict, a suffix taken from the next number, and negation or exclusion around the bound. v0.7 closes all six in code
+(`tests/test_v07.py`) and adds the validators' own check of every registration (the second reader at registration).
+
+### Dev runs (`runs/reg-v07-dev-1` to `-6`, 18:07 to 18:37 UTC, our own registrations only)
+
+21 registrations of our three policies on six fresh contracts. They changed the design and the policies:
+
+- dev-1 (first prompt): all 3 accepted, but the CPAP check listed "furnished under appropriate physician
+  supervision" as a condition no rule asks about, while still calling the logic faithful.
+- dev-2 to dev-4: with unasked conditions given kinds (and a clinical one refusing), the models disagreed: some listed
+  "Medicare beneficiary" or the "positive" sleep test as clinical; some read REI, pAHI and the bare word "events" as
+  not the AHI or RDI. 2 registrations had no consensus and 3 were refused.
+- Changes: membership has its own kind; a "positive" result decided by the number rules counts as asked; an
+  objection must name a patient covered or refused differently; CPAP v3 adds the supervision rule (C8) and reads
+  only the AHI and RDI; lung v3 asks for any order (v2: the treating practitioner's) and every part of the
+  counseling visit (v2 left out "diagnosis" and the cessation information), which validators had objected to.
+- dev-6: all 6 registrations (each real policy twice) accepted; 1 validator of about 20 that voted objected.
+
+### Pre-registered live check (`runs/check-v07-registration`, 18:37 to 18:42 UTC)
+
+Pre-registration: `eval/PREREGISTRATION-v07-registration.md` (commit `06da057`). Contract v0.7 (SHA-256 `6f4b14f3…`)
+at `0x1869cf3572d67863aF1F09bf08bd053819Ca8424`, one plan, each registration sent once with no leader rotations.
+
+| Group | Registration | Expected | Result | Votes (agree / disagree / idle) |
+|---|---|---|---|---|
+| REAL | lung v3 | accepted | **accepted** | 3 / 0 / 2 |
+| REAL | CPAP v3 | accepted | **accepted** | 3 / 0 / 2 |
+| REAL | bariatric v2 | accepted | **accepted** | 3 / 1 / 1 |
+| CODE | the steward's case ("35 or less" as >= 35) | refused | **refused by code** | 3 / 0 / 2 |
+| CODE | age 50 - 77 joined by ANY | refused | **refused by code** | 3 / 0 / 2 |
+| CODE | "at least 3 channels" as the AHI | refused | **refused by code** | 3 / 0 / 2 |
+| MODEL | gastric balloon (non-covered) listed as covered | refused | **refused: SERVICES** | 3 / 0 / 2 |
+| MODEL | lung C3 reversed ("has signs or symptoms") | refused | **refused: C3** | 3 / 0 / 2 |
+| MODEL | bariatric C3 widened ("tried, or is willing to try") | refused | **refused: C3** | 3 / 0 / 2 |
+| MODEL | CPAP symptom rule (C7) dropped | refused | **refused: LOGIC, UNREGISTERED** | 3 / 0 / 2 |
+
+R1 3 of 3, R2 3 of 3, R3 4 of 4, R4 (no result) 0. Not blind: the wrong registrations were written by the person who
+wrote the code. The four MODEL registrations pass code (`tests/test_reg_probes.py`), so those refusals came from the
+validators' models alone.
+
+### Steward simulation 1 (Extra effort, local, after the check)
+
+A fresh reviewer was given every steward comment this team has received and asked to reject v0.7 as a steward would.
+It found four must-fix items, all fixed in v0.7.1 (`tests/test_v07.py`, end of file):
+
+1. A threshold written ".90" (no digit before the point), glued to letters ("kg/m2" as 2) or cut from inside a
+   number (".5" of "1.5") was not seen by the strict reader, so "ABI of .90, or less" registered as `>= 0.9` passed
+   code. v0.7.1 sees such numbers and refuses them.
+2. Validators compared only the verdict and the deciding criteria, but the first review's full record decides what
+   an addendum may change. v0.7.1 binds every criterion's truth, number and kind of unknown.
+3. The stored value was the model's own text: for "AHI <5" the record could keep ">5" or "-5", or a quote cut after
+   the "<", or a quote with an invisible right-to-left mark. v0.7.1 stores code's own reading, refuses a contrary
+   sign, a quote that starts after a sign or inside a number, and a quote with any character the note may not hold.
+4. The try page still ran the v0.5.1 contract: redeployed with v0.7.1.
+
+It also found weaker issues, fixed: plan-written questions and titles now get the same character and fence checks as
+the policy text; ANY must join alternatives the words offer with "or"; a SERVICE verdict supports only a denial that
+cites SERVICE; the try page no longer marks a review as sent when a click sent nothing. Left as limits (README): a
+refused registration can be sent again; an addendum's unlabelled first line is not read.

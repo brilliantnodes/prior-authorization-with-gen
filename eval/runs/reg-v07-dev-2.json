@@ -1,0 +1,214 @@
+{
+ "tag": "reg-v07-dev-2",
+ "set": "dev",
+ "network": "studionet",
+ "version": "prior-authorization-with-gen v0.7 (18 Dec 2026)",
+ "rotations": 0,
+ "code_sha256": "8f89dd5d14bad6ab202729ec2b6ecaa2bfced41650b8af16a90f2541cb575e7e",
+ "steps": [
+  {
+   "label": "real-NCD-210.14-v2",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "UNDETERMINED",
+   "tx": "0xcb9b016b1e2fe12adc9c8bead13216dc91ff329b92dc799f244983b7a7612b91",
+   "evm_tx": "0xcb9b016b1e2fe12adc9c8bead13216dc91ff329b92dc799f244983b7a7612b91",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-210.14-v2",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 2,
+     "round_validators": [
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56"
+     ],
+     "validator_votes_hash": [
+      "0xef767903644ece5e87eb32d2e35bc250e21fba11075b635d121726dab83aca5a",
+      "0x7dbe4fb85d3c072fba5b63c6e8d569891ac4451f1fb1d4e30fe385caa4dbeea6",
+      "0x0cafe12883041176f0f25e65a35aed64cd7b29f5bc093056722699e0dc87966c",
+      "0x66bfe6218b54e6c493d14364fcc7704ed5926c0a4d39ca7913e49b93e1a0ca5c",
+      "0xec92acc35a7dab093a819bed3b2f97e6669657879a61e4bed5fd5be53551a8f4"
+     ],
+     "validator_votes": [
+      4,
+      4,
+      1,
+      4,
+      3
+     ],
+     "validator_votes_name": [
+      "DISAGREE",
+      "DISAGREE",
+      "AGREE",
+      "DISAGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 25,
+   "at": "2026-12-18 18:13:37"
+  },
+  {
+   "label": "real-NCD-240.4-v3",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "UNDETERMINED",
+   "tx": "0x175a1e206f835d43f06db7398fe6a129a8208cb1026ee98ffac60b3db2dddf9c",
+   "evm_tx": "0x175a1e206f835d43f06db7398fe6a129a8208cb1026ee98ffac60b3db2dddf9c",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-240.4-v3",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 2,
+     "round_validators": [
+      "0xe358f855C96d8E7243836cf986eb037175B9467e",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3"
+     ],
+     "validator_votes_hash": [
+      "0x9b45eed17198b195ff9d61ada3d46b7a30acb6aa1566fd0fcff4bbe5b6c7c9ad",
+      "0xcf0d79d11fa25cea0f13330d1889f4996578118afe3a24ff83e03500940a84a6",
+      "0xe2cf2281a8157ed1c31dc337e16cbb36e4f9656cf1a6eb143999fd056932f36d",
+      "0xfa83519ba3c6f16490616748afee62f565791ed295d000c58feea8b0e359c3a0",
+      "0x06deba58a6ed5d6375108daca95cfa994d493d31c807ceb360b615a180f48232"
+     ],
+     "validator_votes": [
+      1,
+      4,
+      4,
+      4,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "DISAGREE",
+      "DISAGREE",
+      "DISAGREE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 48,
+   "at": "2026-12-18 18:14:25"
+  },
+  {
+   "label": "real-NCD-100.1-v2",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "REFUSED",
+   "tx": "0xf984dae92604aed8813f646e4222c6858e8319357e8df8f550920112fa987bbf",
+   "evm_tx": "0xf984dae92604aed8813f646e4222c6858e8319357e8df8f550920112fa987bbf",
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the validators found registered rules that are not what the policy words say: M_SCHEMA",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "disagree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959"
+     ],
+     "validator_votes_hash": [
+      "0x8a9c135711354e820929aed664e6a64b320a89ba9991815603d18307598dea8e",
+      "0x36313acd5a81e192272b7d4e9a2cd431598572c57f458e14b57b73d44b55846f",
+      "0x5ebc480e6a02cc3073441bcd643609b895da61c2494d01547063a81f6bb42d04",
+      "0x955742c5adf1288ae6a42049b1e7e97723327124c4bac5be58be2e7495c73228",
+      "0x7632f8f4fce40a4283a5c8c18103c5713564c2fffacf80908f98960de8aebac1"
+     ],
+     "validator_votes": [
+      2,
+      4,
+      4,
+      2,
+      2
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "DISAGREE",
+      "DISAGREE",
+      "AGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 38,
+   "at": "2026-12-18 18:15:03"
+  }
+ ],
+ "started": "2026-12-18 18:12:54",
+ "contract": "0x1f3D1A8e6D1EF5Ea9fd62Df66E5a91a6252B8379",
+ "deploy_tx": "0xeb3cbfb299b0b3836b43cb763028cba08b6fe60dc3ca5fea5924a3d7eda66f11",
+ "finished": "2026-12-18 18:15:03"
+}

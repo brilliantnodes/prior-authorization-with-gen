@@ -152,10 +152,14 @@ def test_value_not_in_quote():
     assert {i["id"]: i for i in r["items"]}["C4"]["code"] == "V_NOT_IN_QUOTE"
 
 
-def test_quote_cut_before_the_operator_still_reads_it():
-    """The quote starts after the '<': code reads the operator from the note itself."""
+def test_a_quote_cut_after_the_operator_is_refused():
+    """The quote starts after the '<': stored as evidence it would say "5 events per hour" for a note that says
+    "<5" (the Gen for Med steward's pattern), so since v0.7 it is not in the note and the number is unknown."""
     note = CPAP_NOTE.replace("AHI 22 events per hour", "AHI <5 events per hour")
     r, _ = judge(CPAP, cpap_case(note), cpap_answer("5", "5 events per hour"))
+    assert r["verdict"] == "MISSING_INFO"
+    assert {i["id"]: i for i in r["items"]}["C4"]["code"] in ("Q_NOT_IN_NOTE", "Q_UNVERIFIED")
+    r, _ = judge(CPAP, cpap_case(note), cpap_answer("5", "AHI <5 events per hour"))
     assert r["verdict"] == "NOT_COVERED"
 
 
@@ -260,7 +264,7 @@ def test_result_ok_refuses_tampering():
 
 
 def test_agree_needs_same_reasons():
-    a = {"verdict": "NOT_COVERED", "reasons": ["C1"]}
+    a = {"verdict": "NOT_COVERED", "reasons": ["C1"], "items": []}
     assert C.agree(dict(a), dict(a))
     assert not C.agree(dict(a, reasons=["C3"]), a)
     assert not C.agree(dict(a, verdict="MISSING_INFO"), a)

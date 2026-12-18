@@ -51,7 +51,7 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.7 (18 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.7.1 (18 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
@@ -190,6 +190,11 @@ def find_all(hay: str, needle: str) -> list:
         # a quote may not start just after a decimal point or a digit group, nor end just before one
         if ok and needle[0].isdigit() and before in ".,":
             ok = False
+        # nor start inside a number (".5" of "1.5"), nor just after a sign or an operator ("5" of "<5", "-5")
+        if ok and needle[0] in ".," and len(needle) > 1 and needle[1].isdigit() and (before.isdigit() or before in ".,"):
+            ok = False
+        if ok and (needle[0].isdigit() or needle[0] in ".,") and before in "<>=~+-\u2212\u2264\u2265\u00b1":
+            ok = False
         if ok and needle[-1].isdigit() and after in ".," and j + 1 < len(hay) and hay[j + 1].isdigit():
             ok = False
         if ok:
@@ -200,6 +205,9 @@ def find_all(hay: str, needle: str) -> list:
 
 def quote_problem(quote, note_f: str) -> str:
     q = fold(quote) if isinstance(quote, str) else ""
+    if isinstance(quote, str) and unsafe_text(quote):
+        return "Q_NOT_IN_NOTE"     # an invisible or look-alike character the note itself may not hold (a stored quote
+        #                            must show what the note shows: U+202E would display 41.2 as 2.14)
     if len(q) < MIN_QUOTE:
         return "Q_SHORT"
     if len(q) > MAX_QUOTE:
@@ -598,6 +606,24 @@ def _span_interval(text: str, m, crit: dict, n2):
     return iv
 
 
+VALUE_SIGN = re.compile(r"^\s*(<=|>=|\u2264|\u2265|<|>|=|~|\+/-|\u00b1|\+|-|\u2212)?\s*[0-9.]")
+SIGN_KIND = {"<": "LESS_THAN", "<=": "AT_MOST", "\u2264": "AT_MOST", ">": "MORE_THAN", ">=": "AT_LEAST",
+             "\u2265": "AT_LEAST", "=": "EXACT"}
+
+
+def value_text(iv) -> str:
+    """The stored value: code's own reading of the note, with its bound ("<5", ">=15", "5-14", "37")."""
+    lo, lc, hi, hc = iv
+    f = lambda x: _fmt(x).removesuffix(".0")
+    if lo == hi:
+        return f(lo)
+    if lo == -INF:
+        return ("<=" if hc else "<") + f(hi)
+    if hi == INF:
+        return (">=" if lc else ">") + f(lo)
+    return f(lo) + "-" + f(hi)
+
+
 def kind_of(iv) -> str:
     """How an interval is written, in the words the model uses for "reads"."""
     lo, lc, hi, hc = iv
@@ -799,7 +825,8 @@ POLICY_ITEM_NEG = re.compile(r"\b(?:no|not|never|nor|neither|cannot|[a-z]+n't|un
 POLICY_NONCOVERED = re.compile(r"\b(?:non-covered|noncovered|not covered|uncovered|exclusions?|excluded|ineligible|"
                                r"not eligible|contraindicat[a-z]*|not reasonable and necessary)\b")
 POLICY_RANGE = ("-", "\u2013", "\u2014", "to", "through", "thru")
-POLICY_NUM = re.compile(r"(?<![a-z0-9.^,])[0-9]+(?:\.[0-9]+)?(?![0-9])")
+# ".90" is a number too (FigureLock's steward, 17 Dec): the reader sees it, and reads it as UNREAD
+POLICY_NUM = re.compile(r"(?<![a-z0-9.^,])(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?![0-9])")
 POLICY_LINK = ("of", "a", "an", "the", "is", "was", "be", "has", "have", "with", "at", "value", "level", "score")
 
 
@@ -831,6 +858,8 @@ def policy_bound(text: str, start: int, end: int):
     writes no bound, or ("UNREAD", None) when the words near it are not one bound this reader knows.
     The window is the clause: back to the previous number, ",", ";", ":" or ". "; forward to the next number, ",",
     ";" or ". ". A clause that opens with "or less", "and over" and the like right after such a boundary is UNREAD."""
+    if text[start] == ".":
+        return "UNREAD", None                                   # ".90": a number with no digit before its point
     v = _num(text[start:end])
     if start > 0 and text[start - 1] in "-\u2212" and not (start > 1 and (text[start - 2].isalnum() or text[start - 2] in ".)")):
         return "UNREAD", None                                   # a minus sign
@@ -989,7 +1018,12 @@ def check_policy_words(text_f: str, crits: list, logic) -> None:
                         raise ValueError(f"{c['id']}: a bound on a number must be registered as a NUMBER rule")
             continue
         th = float(c["threshold"])
+        num_at = set(nums)
         for i in places:
+            spots = [(i + a, i + b) for a, b in tokens_in(pq_f, 0, len(pq_f)) if _num(pq_f[a:b]) == th]
+            if not spots or any(sp not in num_at for sp in spots):
+                raise ValueError(f"{c['id']}: the threshold must be a number the policy words write on its own "
+                                 "(not inside a word or a unit, not \".90\")")
             for s0, e0 in nums:
                 if i <= s0 < i + len(pq_f) and _num(text_f[s0:e0]) == th:
                     kind, iv = policy_bound(text_f, s0, e0)
@@ -1036,6 +1070,39 @@ def check_policy_words(text_f: str, crits: list, logic) -> None:
                                          "as the policy words do")
 
 
+def _ids_under(node) -> list:
+    out = []
+    _logic_ids(node, out)
+    return out
+
+
+def check_alternatives(text_f: str, crits: list, logic) -> None:
+    """ANY joins only what the policy's words offer as alternatives: the quoted words of its branches stand apart in
+    the text, in order, each next one after an "or" close by. Anything else under ANY would make a requirement
+    optional ("age 50 - 77" under ANY with "asymptomatic" is refused). Raises ValueError."""
+    at = {}
+    for c in crits:
+        pq_f = fold(c["policy_quote"])
+        i = find_all(text_f, pq_f)[0]
+        at[c["id"]] = (i, i + len(pq_f))
+
+    def walk(node):
+        if isinstance(node, str):
+            return
+        kind = next(iter(node))
+        for k in node[kind]:
+            walk(k)
+        if kind != "any":
+            return
+        spans = sorted((min(at[i][0] for i in _ids_under(k)), max(at[i][1] for i in _ids_under(k))) for k in node["any"])
+        for (a0, a1), (b0, b1) in zip(spans, spans[1:]):
+            between = text_f[a1:b0]
+            if b0 < a1 or len(between) > 60 or not re.search(r"\bor\b", between):
+                raise ValueError("ANY joins only alternatives the policy words offer with \"or\": "
+                                 + ", ".join(_ids_under(node)))
+    walk(logic)
+
+
 def normalise_policy(p) -> dict:
     """A policy as registered. Raises ValueError with a short reason."""
     if not isinstance(p, dict):
@@ -1045,6 +1112,8 @@ def normalise_policy(p) -> dict:
         raise ValueError("id: 1 to 40 letters, digits, _ . -")
     if not isinstance(title, str) or not 3 <= len(title) <= 160:
         raise ValueError("title: 3 to 160 characters")
+    if unsafe_text(title):                       # every plan-written text reaches the models' prompts: same checks
+        raise ValueError("title: " + unsafe_text(title))
     if not isinstance(url, str) or not url.startswith("https://") or len(url) > 300:
         raise ValueError("source_url: an https address")
     if not isinstance(text, str) or not 40 <= len(text) <= MAX_POLICY_TEXT:
@@ -1073,6 +1142,8 @@ def normalise_policy(p) -> dict:
             raise ValueError("kind is FACT or NUMBER")
         if not isinstance(ask, str) or not 8 <= len(ask) <= 500:
             raise ValueError(f"{cid}: ask is 8 to 500 characters")
+        if unsafe_text(ask):
+            raise ValueError(f"{cid}: ask: " + unsafe_text(ask))
         if not isinstance(pq, str) or quote_problem(pq, text_f) not in ("",):
             raise ValueError(f"{cid}: policy_quote must be the policy's own words, word for word")
         n = {"id": cid, "kind": kind, "ask": ask, "policy_quote": pq}
@@ -1082,6 +1153,8 @@ def normalise_policy(p) -> dict:
                 raise ValueError(f"{cid}: measure, 2 to 60 characters")
             if not isinstance(unit, str) or len(unit) > 20 or not unit.isascii():
                 raise ValueError(f"{cid}: unit, up to 20 ASCII characters")
+            if unsafe_text(measure) or unsafe_text(unit):
+                raise ValueError(f"{cid}: measure and unit: " + (unsafe_text(measure) or unsafe_text(unit)))
             if op not in OPS:
                 raise ValueError(f"{cid}: op is one of " + " ".join(OPS))
             if isinstance(th, bool) or not isinstance(th, (int, float)) or not math.isfinite(float(th)):
@@ -1126,6 +1199,7 @@ def normalise_policy(p) -> dict:
     if sorted(set(used)) != sorted(ids) or len(used) != len(set(used)):
         raise ValueError("logic must use every criterion exactly once")
     check_policy_words(text_f, out, logic)
+    check_alternatives(text_f, out, logic)
     return {"id": pid, "title": title, "source_url": url, "text": text, "services": services, "service_names": names,
             "criteria": out, "logic": logic}
 
@@ -1445,12 +1519,16 @@ def read_items(raw, policy: dict, case: dict):
                 iv, code = formula_value(note_l, quote, formula, vy, c) if c["derive"] else (None, "F_NOT_ALLOWED")
                 kind = "EXACT"
             else:
-                # a value written with its sign or bound ("<5", ">=15 events") is read by its number only; the bound
-                # is always read from the note itself
+                # the bound is always read from the note itself; a sign or bound the model wrote into the value
+                # ("<5", ">5", "-5") must be the one code reads there, and what is stored is code's own reading
                 item["value"] = rv
                 m = re.search(r"[0-9]+(?:\.[0-9]+)?", rv)
                 iv, code = value_in_quote(note_l, quote, m.group(0) if m else rv, c)
                 kind = kind_of(iv) if iv is not None else ""
+                sg = VALUE_SIGN.match(rv)
+                if iv is not None and not code and (not sg or (sg.group(1) or "") not in ("", *SIGN_KIND)
+                                                    or (sg.group(1) and SIGN_KIND[sg.group(1)] != kind)):
+                    iv, code = None, "V_DISAGREE"
                 if iv is not None and not code and c["derive"] == "years_since" and kind == "EXACT":
                     iv = (iv[0], True, iv[0] + 1, False)     # "quit 8 years ago": 8 years or more, under 9
             # two readers must agree: the validator's model says how the note writes the number, and code must
@@ -1462,6 +1540,8 @@ def read_items(raw, policy: dict, case: dict):
                     iv, code = None, "V_DISAGREE"
             item["code"] = code
             item["interval"] = iv
+            if iv is not None and not code and not item["formula"]:
+                item["value"] = value_text(iv)
             if iv is not None and not code:
                 t = holds(iv, c["op"], float(c["threshold"]))
                 item["truth"] = t
@@ -1586,9 +1666,25 @@ def judge_raw(raw, policy: dict, case: dict) -> dict:
     return decide(items, policy, case, code)
 
 
+def _bound(item: dict) -> tuple:
+    """What the record keeps of one criterion and uses again: its truth, its interval, and why it is unknown as far as
+    round 2 tells the cases apart (not documented, between, or any other unknown)."""
+    if item["truth"] is not None:
+        why = ""
+    elif item["code"] in ("M_NOT_DOCUMENTED", "N_BETWEEN"):
+        why = item["code"]
+    else:
+        why = "UNKNOWN"
+    return item["id"], item["truth"], why, tuple(item["interval"]) if item["interval"] else None
+
+
 def agree(mine: dict, leader: dict) -> bool:
-    """A validator accepts the leader's result only with the same verdict for the same deciding criteria."""
-    return mine["verdict"] == leader["verdict"] and mine["reasons"] == leader["reasons"]
+    """A validator accepts the leader's result only when it is the validator's own in full: the same verdict, the same
+    deciding criteria, and for every criterion the same truth, interval and kind of unknown. Each is stored, and the
+    record of round 1 decides what an addendum may change in round 2 (a steward's rule for this team: the leader's
+    full verdict must match the validator's own)."""
+    return (mine["verdict"] == leader["verdict"] and mine["reasons"] == leader["reasons"]
+            and [_bound(i) for i in mine["items"]] == [_bound(i) for i in leader["items"]])
 
 
 RESULT_KEYS = {"verdict", "reasons", "code", "items"}
@@ -1616,14 +1712,14 @@ def denial_check(denial: dict, policy: dict, result: dict) -> str:
     if not denial:
         return ""
     cited = denial.get("criteria", [])
-    ids = {c["id"] for c in policy["criteria"]}
+    ids = {c["id"] for c in policy["criteria"]} | {"SERVICE"}
     if "NOT_IN_POLICY" in cited or any(c not in ids for c in cited):
         return "CITES_RULE_NOT_IN_POLICY"
     v = result["verdict"]
     if v == "COVERED":
         return "DENIAL_NOT_SUPPORTED"
     if v == "NOT_COVERED":
-        if result["reasons"] == ["SERVICE"] or set(cited) == set(result["reasons"]):
+        if set(cited) == set(result["reasons"]):
             return "DENIAL_SUPPORTED"
         if set(cited) & set(result["reasons"]):
             return "DENIAL_PARTLY_SUPPORTED"
@@ -1651,9 +1747,10 @@ def normalise_case(raw, policy: dict) -> dict:
         raise ValueError("denial: an object or nothing")
     if denial:
         cited = denial.get("criteria")
-        ids = [c["id"] for c in policy["criteria"]] + ["NOT_IN_POLICY"]
+        ids = [c["id"] for c in policy["criteria"]] + ["NOT_IN_POLICY", "SERVICE"]
         if not isinstance(cited, list) or not 1 <= len(cited) <= MAX_CRITERIA or not all(isinstance(c, str) and (c in ids or CRIT_RE.match(c)) for c in cited):
-            raise ValueError("denial.criteria: the criteria the insurer says are not met (or NOT_IN_POLICY)")
+            raise ValueError("denial.criteria: the criteria the insurer says are not met (or SERVICE: the service is "
+                             "not one the policy covers; or NOT_IN_POLICY)")
         text = denial.get("text", "")
         if not isinstance(text, str) or len(text) > 600 or unsafe_text(text):
             raise ValueError("denial.text: up to 600 characters of plain text")

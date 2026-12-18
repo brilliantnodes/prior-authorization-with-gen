@@ -1,0 +1,13 @@
+2026-12-18 18:37:31 deployed 0x1869cf3572d67863aF1F09bf08bd053819Ca8424 (ACCEPTED)
+2026-12-18 18:37:38 create_plan 0x9be454c74f7abcbfb9396e056249fbd003a850afb8a918b2b821d0084226cef4 ACCEPTED
+2026-12-18 18:38:40 real-NCD-210.14-v3: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-210.14-v3-check', 'text_sha256': 'd8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98'} 60 s
+2026-12-18 18:39:02 real-NCD-240.4-v3: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-240.4-v3-check', 'text_sha256': '9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00'} 21 s
+2026-12-18 18:39:41 real-NCD-100.1-v2: ACCEPTED (expected ACCEPTED) {'criteria': 3, 'policy': 'demo-plan/NCD-100.1-v2-check', 'text_sha256': 'dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00'} 38 s
+2026-12-18 18:39:48 steward-or-less: REFUSED (expected REFUSED) C1: op must be the bound the policy words write 7 s
+2026-12-18 18:39:55 age-range-any: REFUSED (expected REFUSED) C1 and C2: the logic must join them with all, as the policy words do 7 s
+2026-12-18 18:40:03 channels-as-ahi: REFUSED (expected REFUSED) every bound in the clause of a registered threshold must be registered: 15 in "ahi or rdi greater than or equal to 15 events per hour, or ahi or rdi greater th" 7 s
+2026-12-18 18:40:23 gastric-balloon-service: REFUSED (expected REFUSED) the validators found registered rules that are not what the policy words say: SERVICES (Policy lists gastric balloon as a non‑covered procedure, yet the plan includes it as covered.) 21 s
+2026-12-18 18:40:48 reversed-symptoms: REFUSED (expected REFUSED) the validators found registered rules that are not what the policy words say: C3 (Question is reversed: policy requires asymptomatic, but the rule asks whether the patient has symptoms, so a symptomatic patient would be covered and an asymptomatic one refused.) 25 s
+2026-12-18 18:41:14 widened-treatment: REFUSED (expected REFUSED) the validators found registered rules that are not what the policy words say: C3 (A patient who is merely 'willing to try' medical treatment would be covered by the rule but not by the policy, which requires they have been 'previously unsuccessful'.) 25 s
+2026-12-18 18:42:17 dropped-symptoms: REFUSED (expected REFUSED) the validators found registered rules that are not what the policy words say: LOGIC (Rule set omits the required symptom criteria for the 5‑14 AHI/RDI band and later‑coverage conditions.), UNREGISTERED (for AHI 5‑14, documented symptoms or hypertension/IHD/stroke required) 64 s
+2026-12-18 18:42:17 done

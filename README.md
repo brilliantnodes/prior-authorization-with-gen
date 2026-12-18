@@ -20,16 +20,31 @@ when the records were in fact enough
 ## How it works
 
 1. **The plan registers a policy** in its own words (here: three public Medicare National Coverage Determinations,
-   copied word for word from cms.gov) plus a list of criteria. Each criterion quotes the policy text (code checks
-   this), and fixed logic (all of / any of) joins them. A criterion is a **FACT** read by the validators' models or a
-   **NUMBER** with a fixed threshold that **code** compares (BMI >= 35, AHI >= 15, age 50 to 77, 20 pack-years).
+   copied word for word from cms.gov) plus a list of criteria. Each criterion quotes the policy text, and fixed logic
+   (all of / any of) joins them. A criterion is a **FACT** read by the validators' models or a **NUMBER** with a fixed
+   threshold that **code** compares (BMI >= 35, AHI >= 15, age 50 to 77, 20 pack-years). Since v0.7 every
+   registration is checked twice before it is stored (a GenLayer steward showed on 18 December 2026 that v0.5.1 let
+   a plan register "BMI 35 or less" as ">= 35"):
+   - **code reads the policy's own words** with a strict reader: the threshold must be a plain number in the quote,
+     with the operator the words write ("35 or less" is `<=`, "50 - 77" is a range whose two ends are both
+     registered and joined by ALL), on the measure the words name, with no negation, exception or other time on it,
+     every bound in that clause registered, and ANY used only where the words offer alternatives with "or". Anything
+     it cannot read ("35 minimum", ".90", "between 50 and 77") is refused;
+   - **the validators' own models** then check every rule, the logic and the services against the whole policy text,
+     and list each condition of the policy that no rule asks about. An objection must name a patient who would be
+     covered or refused differently. Any rule found unfaithful, or any unasked clinical condition, refuses the
+     registration; the validators must reach the same accept or refuse as the leader. The check and its reasons are
+     stored with the policy. A registration accepted once is reused, as it was accepted, when the same registration
+     (same id, text, services, rules and logic) is sent again, so it is never judged again differently.
 2. **The plan funds a pool** and registers its providers. A provider opens a case (policy, service, amount, visit
    date, clinical note, optionally the insurer's denial). The amount is held from the pool.
 3. **Review.** Each validator's own Artificial Intelligence Agent reports, per criterion, a status and the note's
    exact words. Code then:
-   - checks every quote is in the note, and stores only text it has checked;
-   - reads every number **and the sign written with it from the note itself** (so `AHI <5` is stored as "below
-     5", never as 5), with **two readers that must agree**. Code reads a number only in two plain forms, the
+   - checks every quote is in the note (a quote may not start right after a sign such as "<" or "-", or inside a
+     number, and may hold no invisible character), and stores only text it has checked;
+   - reads every number **and the sign written with it from the note itself**, and stores code's own reading as the
+     value (`AHI <5` is stored as `<5`; a model value whose sign contradicts the note, such as ">5" or "-5", makes the
+     number unknown), with **two readers that must agree**. Code reads a number only in two plain forms, the
      measure's name then the number ("AHI 18 events per hour", "AHI on the PSG was 18", "BMI today 43.9 kg/m2") or
      the number then its unit ("53-year-old", "20 pack-years"), in a sentence of plain ASCII with no "?" or "...",
      and only when none of the words it knows to change a meaning stands near it (comparison, approximation,
@@ -50,8 +65,10 @@ when the records were in fact enough
      the human reviewer; S0 never denies and never pays.
 4. **Verdicts:** `COVERED` (provider credited), `NOT_COVERED` (hold released to the plan), `MISSING_INFO` (the
    provider may add one addendum for a second and last review), `CANNOT_JUDGE` (to the human).
-5. **Agreement:** a validator accepts the leader's result only if its own reading gives the same verdict for the same
-   deciding criteria, and the leader's stored record re-checks in code. A review is accepted by a **majority of the
+5. **Agreement:** a validator accepts the leader's result only if it is the validator's own in full: the same
+   verdict, the same deciding criteria, and for every criterion the same truth, the same number read and the same kind
+   of unknown (since v0.7.1: the first review's record decides what an addendum may change, so all of it is bound).
+   The leader's stored record must also re-check in code. A review is accepted by a **majority of the
    validators that vote** (on Studio, 3 or 4 of the 5 chosen usually vote), not by all of them.
 6. **One review, one leader.** Only the provider or the plan can ask for a review, within 15 minutes of the case (or
    of the addendum). Our runner and the try page send it once, with no leader rotations, so a split network leaves the
@@ -61,7 +78,9 @@ when the records were in fact enough
    only what the first review found not documented, or narrow a range the first review read; a change to anything
    else sends the case to the human (A_CONFLICT or A_HUMAN).
 8. **Denials are checked too:** the record says whether the insurer's stated reason is supported, partly supported,
-   not supported, or cites a rule that is not in the written policy.
+   not supported, or cites a rule that is not in the written policy. A denial may also cite SERVICE (the service is
+   not one the policy covers); a denial that cites a criterion when the real reason is the service is "denied for
+   another reason".
 
 ## Results
 
@@ -81,21 +100,38 @@ approvals, 0 wrong denials, 16 of 18 as labelled and 2 sent to the human reviewe
 and denied none (the baseline: 8 wrong approvals, 4 wrong denials). 7 of the 27 reviews were not agreed and went to
 the human reviewer; in 2 of those the leader had proposed a wrong payment that the other validators voted down.
 
-**v0.5.1** (this code) fixes the two weak spots that run showed. A short live check on 17 new wordings (also not
-blind) paid all 7 ordinary ones and **made one wrong payment**: "AHI 17 events per hour on the preliminary read",
-where neither code nor the models saw "preliminary" as a reason for doubt (the baseline: 2 wrong payments). Full
-tables, errata and the review findings: [eval/RESULTS.md](eval/RESULTS.md).
+**v0.5.1** fixed the two weak spots that run showed. A short live check on 17 new wordings (also not blind) paid
+all 7 ordinary ones and **made one wrong payment**: "AHI 17 events per hour on the preliminary read", where neither
+code nor the models saw "preliminary" as a reason for doubt (the baseline: 2 wrong payments).
+
+**Steward finding and v0.7 (18 December 2026).** A GenLayer steward rejected v0.5.1: a plan could register
+"BMI >= 35" against the words "BMI 35 or less", and a BMI 40 note was then paid. A fourth independent review found
+six more ways to register a rule the words do not say; v0.7 closes them in code and adds the validators' own check of
+every registration. **Pre-registered live check of registration** (10 registrations, each sent once): our three real
+policies accepted (3 of 3); the steward's case, an age range joined by ANY and a device's "3 channels" registered as
+the AHI refused by code (3 of 3); a non-covered gastric balloon listed as covered, a reversed symptom question, a
+widened treatment question and a dropped symptom requirement refused by the validators' models (4 of 4). Six dev
+runs before it found that our own v2 rules were narrower or looser than the words in four places, now fixed in the
+v3 policies. A simulated steward review then found four more ways a steward could reject v0.7 (a ".90" policy
+number, validators accepting a first review that differs from their own, stored evidence that drops a "<", the try
+page on the old contract); v0.7.1 fixes all four. Full tables, errata and the review findings:
+[eval/RESULTS.md](eval/RESULTS.md).
 
 ## Policies in this demo
 
 | Policy | Service | Criteria |
 |---|---|---|
-| NCD 210.14 Lung cancer screening with LDCT | `LDCT_LUNG_SCREENING` | age 50 to 77, no symptoms, >= 20 pack-years, current smoker or quit within 15 years, order, counseling visit |
-| NCD 240.4 CPAP for obstructive sleep apnea (first 12 weeks) | `CPAP_INITIAL_12_WEEKS` | adult OSA, clinical evaluation, accepted sleep test, AHI/RDI >= 15, or 5 to 14 with documented symptoms |
+| NCD 210.14 Lung cancer screening with LDCT (v3) | `LDCT_LUNG_SCREENING` | age 50 to 77, no symptoms, >= 20 pack-years, current smoker or quit within 15 years, an order, the full counseling visit before a first screening |
+| NCD 240.4 CPAP for obstructive sleep apnea, first 12 weeks (v3) | `CPAP_INITIAL_12_WEEKS` | adult OSA, clinical evaluation, accepted sleep test, ordered by the treating physician and furnished under physician supervision, AHI/RDI >= 15, or 5 to 14 with documented symptoms |
 | NCD 100.1 Bariatric surgery (national coverage) | gastric bypass, BPD/DS, laparoscopic banding | BMI >= 35, an obesity co-morbidity, earlier medical treatment failed |
 
-Texts: `policies/*.txt` (each paragraph checked word for word against cms.gov on 16 December 2026). Parts not
-encoded: CPAP education, the 2-hour minimum for the AHI and "furnished under appropriate physician supervision";
+Texts: `policies/*.txt` (each paragraph checked word for word against cms.gov on 16 December 2026). The try page
+registers lung v3, CPAP v3 and bariatric v2. The v3 rules ask what the words ask where v2 did not: any order for LDCT
+(v2 asked for the treating practitioner's), every part of the counseling visit, the physician supervision of the
+sleep test, and the AHI or RDI only (v2 also read REI and pAHI). The earlier records were made with v2, which is kept.
+The try page's copies of the development notes add the facts v3 asks ("supervised by a board-certified sleep
+physician", "diagnosis and treatment"). Parts not encoded: dates of service, the yearly frequency of screening,
+coverage after the first 12 weeks, Medicare membership (the registration check lists these as not registered);
 facility rules; MAC discretion (for example laparoscopic
 sleeve gastrectomy is left to local contractors, so this demo, which encodes only national coverage, does not cover it).
 Read literally, NCD 240.4 has a gap between an AHI of 14 and 15 (for example 14.5); the contract applies the written
@@ -104,10 +140,15 @@ words and says so.
 ## Limits
 
 - The plan writes each criterion's question ("ask"), the logic, and the words that name each measure. Code checks
-  that every criterion quotes the policy word for word, that a threshold is written in its own quote with the same
-  bound (in "50 - 77" the 50 may only be a lower bound and the 77 an upper one), and that the logic uses every
-  criterion once; it cannot check that the questions and the logic mean what the policy means (a plan could register
-  logic stricter than its text). Policies are public and can never be changed, so anyone can read them.
+  the numbers, operators, measures, ranges, negations and alternatives against the policy's words; whether a FACT
+  question means what the words mean, whether a service is covered and whether a condition was left out are judged
+  only by the validators' models. That is an Artificial Intelligence Agent reading, not a proof: in our runs it
+  refused every wrong registration we sent, and in the dev runs about 1 validator in 20 objected to a correct one.
+  A refused registration leaves no record, so a plan can send it again (under the same or another id) and hope for
+  another answer; every accepted registration stores the validators' reasons, and policies are public and can never
+  be changed, so anyone can read them.
+- The registration reader refuses many correct wordings too ("35 minimum", "between 50 and 77", a number written
+  ".90"); the plan must then quote a plain form, or the policy cannot be registered.
 - The reader is strict on purpose: it gives MISSING_INFO for many ordinary wordings too. In the third review's set
   of 145 ordinary wordings, 53 are not read (for example "AHI 22 events per hour, CPAP recommended", "67-year-old
   woman with no cough", "Former smoker; quit 8 years ago", "PSG on 11/02/2026: AHI 22", a line that starts with a
@@ -119,6 +160,11 @@ words and says so.
   the last year; "years since quitting" from a quit year is known only to within a year, "quit N years ago" is read
   as N to N+1 years, and the year used is the one of the visit date the provider gives (so a visit date a year
   earlier can turn "quit in 2011" from 15 or 16 years into 14 or 15).
+- Validators must agree on the whole record, so a review where they read any criterion differently is not
+  accepted and the case goes to the human reviewer after its window; this costs more human reviews than agreeing on
+  the verdict alone.
+- An addendum's first line is read only if it names what it gives ("Exam: BMI 41.2 kg/m2"); an unlabelled first line
+  sits next to the addendum's date, which the reader treats as a time word, so the value is unknown.
 - An S0 answer of "asks for a different procedure" from the validators' models, even a wrong one, sends the case to
   the human reviewer. S0 has not been run live.
 - A case sent to the human reviewer has no deadline in this demo.

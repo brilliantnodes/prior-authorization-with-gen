@@ -1,0 +1,6 @@
+2026-12-18 18:17:47 deployed 0xc2C984fA2535758a2c059e076FD16CfBC915b670 (ACCEPTED)
+2026-12-18 18:17:54 create_plan 0xbd5418b98c6424278ea369c96459b6be4f857f5c1291c0764ed912a120f1c8cc ACCEPTED
+2026-12-18 18:18:29 real-NCD-210.14-v2: ACCEPTED (expected ACCEPTED) {'criteria': 8, 'policy': 'demo-plan/NCD-210.14-v2', 'text_sha256': 'd8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98'} 34 s
+2026-12-18 18:18:46 real-NCD-240.4-v3: REFUSED (expected ACCEPTED) the validators found registered rules that are not what the policy words say: UNREGISTERED (Positive result of the sleep test (a positive PSG or HST) for the OSA diagnosis) 16 s
+2026-12-18 18:19:37 real-NCD-100.1-v2: REFUSED (expected ACCEPTED) the validators found registered rules that are not what the policy words say: M_SCHEMA 51 s
+2026-12-18 18:19:37 done

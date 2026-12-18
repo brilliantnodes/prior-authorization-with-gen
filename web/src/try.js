@@ -120,8 +120,9 @@ const VERDICT_TEXT = {
   MISSING_INFO: "MISSING INFORMATION: the outcome turns on criteria the note does not show. The provider may add one addendum for a second and last review.",
   CANNOT_JUDGE: "CANNOT JUDGE: the model gave no usable answer. The case goes to the human reviewer.",
 };
+const SERVICE_TEXT = "NOT COVERED: the requested service is not one this policy covers (the note's criteria were not needed). The hold goes back to the plan's pool.";
 function describe(fn, a) {
-  if (fn === "review") return `${VERDICT_TEXT[a.verdict] || a.verdict}${a.reasons && a.reasons.length ? ` Deciding criteria: ${a.reasons.join(", ")}.` : ""}${a.denial_check ? ` Against the stated denial: ${a.denial_check.replaceAll("_", " ").toLowerCase()}.` : ""}`;
+  if (fn === "review") return `${(a.verdict === "NOT_COVERED" && a.reasons && a.reasons.join() === "SERVICE" ? SERVICE_TEXT : VERDICT_TEXT[a.verdict]) || a.verdict}${a.reasons && a.reasons.length ? ` Deciding criteria: ${a.reasons.join(", ")}.` : ""}${a.denial_check ? ` Against the stated denial: ${a.denial_check.replaceAll("_", " ").toLowerCase()}.` : ""}`;
   if (fn === "open_case") return `Case ${a.case_id} is open; 1 test GEN is held from the pool. Ask the validators within 15 minutes.`;
   if (fn === "baseline_review") return `One model, asked the plain question with no checks, said: ${a.baseline}. This is stored for comparison and moves no money.`;
   if (fn === "withdraw") return `${gen(a.amount)} is on its way; it reaches the wallet when the transaction is finalized.`;
@@ -131,7 +132,7 @@ function describe(fn, a) {
   return "Accepted.";
 }
 let busy = false;
-async function send(functionName, args, value, what) {
+async function send(functionName, args, value, what, onSent) {
   if (busy) { $("life").hidden = false; $("life-note").textContent = "A transaction is already running; wait for it to finish."; return null; }
   if (!me) { acctError("Create your account first."); return null; }
   busy = true;
@@ -140,6 +141,7 @@ async function send(functionName, args, value, what) {
   let hash, err, fees;
   try { fees = await studioFees(functionName); } catch (e) { drawSteps("SENT", true); $("life-note").textContent = short(e); busy = false; return null; }
   try { hash = await me.client.writeContract({ address: ADDRESS, functionName, args, value: value || 0n, fees, ...(functionName === "review" ? { consensusMaxRotations: 0 } : {}) }); } catch (e) { err = e; }
+  if (onSent) onSent();     // sent, or perhaps sent: never sent again from this page
   if (err) { drawSteps("SENT", true); $("life-note").textContent = `The network did not confirm the send (${short(err)}). It may or may not have gone out, so this page does not resend it: press Refresh in a minute and look before trying again.`; busy = false; return null; }
   $("life-hash").append(el("span", null, "Transaction "), el("code", null, hash), el("span", null, " · "), link(`${EXPLORER}/tx/${hash}`, "view on the explorer"));
   drawSteps("SENT", false);
@@ -175,8 +177,8 @@ const markReview = (id) => store.set("pa.reviewed", JSON.stringify([id, ...sentR
 function reviewOnce(id, round = 1) {
   const key = `${id}/${round}`;
   if (sentReview().includes(key)) { $("life-note").textContent = `A review of ${id} was already sent from this page. If it was not accepted, escalate the case after the 15 minutes.`; return null; }
-  markReview(key); $("btn-review").disabled = true;
-  return send("review", [id], 0n, `Validators review ${id}`);
+  // marked only once the review has gone out (or may have): a click while another step runs sends nothing
+  return send("review", [id], 0n, `Validators review ${id}`, () => { markReview(key); $("btn-review").disabled = true; });
 }
 const planId = () => (me ? `try-${me.address.slice(2, 10).toLowerCase()}` : "");
 for (const [id, p] of Object.entries(DATA.policies)) { const o = el("option", null, p.title); o.value = id; $("policy").append(o); }
@@ -190,6 +192,7 @@ function policyChanged() {
   const d = $("denial"); d.replaceChildren(el("option", null, "no denial given"));
   d.firstChild.value = "";
   p.criteria.forEach((c) => { const o = el("option", null, `${c.id}: ${c.ask.slice(0, 80)}`); o.value = c.id; d.append(o); });
+  const os = el("option", null, "SERVICE: the service is not one this policy covers"); os.value = "SERVICE"; d.append(os);
   const o = el("option", null, "A rule that is not in the written policy"); o.value = "NOT_IN_POLICY"; d.append(o);
   sampleChanged();
   refreshPlan();

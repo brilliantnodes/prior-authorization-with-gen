@@ -1,0 +1,271 @@
+{
+ "tag": "reg-v07-dev-1",
+ "set": "dev",
+ "network": "studionet",
+ "version": "prior-authorization-with-gen v0.7 (18 Dec 2026)",
+ "rotations": 0,
+ "code_sha256": "2b5a6758e8f9331ef807dd56bbd5335b978966cfb05fe7ffc372429ddf8a366d",
+ "steps": [
+  {
+   "label": "real-NCD-210.14-v2",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x406060d3e6b61f2f8ededa8f30c4a586e292f216a60f86263cbe75d84f826f42",
+   "evm_tx": "0x406060d3e6b61f2f8ededa8f30c4a586e292f216a60f86263cbe75d84f826f42",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "demo-plan/NCD-210.14-v2",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0x6DC61b906F74F44612c5545b0b79486133B3556d"
+     ],
+     "validator_votes_hash": [
+      "0x870a34030427b7e017e2b435fcad273133b17aa85ccef87b537e96c769100bc5",
+      "0xf2a83f1e1f8842cc2a278a300c47a435d20729e7ee77eaa1bdbde4b080714194",
+      "0xc52d6e9cf60e8ebc4733c6c76229e7bd7c98263724b62683121c32ff445f31f6",
+      "0xec92acc35a7dab093a819bed3b2f97e6669657879a61e4bed5fd5be53551a8f4",
+      "0x4106f0db0545e95de852f723129e98f73521e43cd5ccb5eda864de2d0ca588c5"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      1,
+      3,
+      3
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE"
+     ]
+    }
+   },
+   "seconds": 21,
+   "at": "2026-12-18 18:07:59",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "dates of service on or after February 10, 2022",
+     "annual screening"
+    ],
+    "why": {
+     "C1": "The rule correctly requires age to be at least 50 years, matching the policy range.",
+     "C2": "The rule correctly requires age to be at most 77 years, matching the policy range.",
+     "C3": "The question faithfully asks about being asymptomatic for lung cancer as stated in the policy.",
+     "C4": "The rule faithfully requires a tobacco smoking history of at least 20 pack-years.",
+     "C5": "The question faithfully asks if the patient currently smokes as stated in the policy.",
+     "C6": "The rule faithfully captures quitting smoking within the last 15 years.",
+     "C7": "The question accurately checks for receiving an order for lung cancer screening with LDCT.",
+     "C8": "The question accurately reflects the pre-screening counseling and shared decision-making visit requirements.",
+     "LOGIC": "The logic combines all required criteria correctly using ALL, and correctly uses ANY for the current smoker or quit within 15 years alternative.",
+     "SERVICES": "The service listed is explicitly covered in the policy text as an additional preventive service benefit."
+    }
+   }
+  },
+  {
+   "label": "real-NCD-240.4-v2",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0xb792d053543614850991d707debc6650015cadec276ce796d70f7b8a41f76795",
+   "evm_tx": "0xb792d053543614850991d707debc6650015cadec276ce796d70f7b8a41f76795",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 7,
+    "policy": "demo-plan/NCD-240.4-v2",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+      "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa"
+     ],
+     "validator_votes_hash": [
+      "0x548e6fd5df490791b1145a08f6c0ec85934a5a71160a62e5a53549c6b0b67cf0",
+      "0xa7ac9cf8fbebe88bedb3647bafc8f6a7f2af11b504dabeac9051b1574871fb43",
+      "0xea921e43994b8ed39ff696bc1e060713ed960756512ad78749b05b84743b9f1f",
+      "0xe273ee2f8921ca0a5e1040d3b57492ce290fc67a07e00f713a8b3758130d0a32",
+      "0xbf84fed596d99b182eeabf0f467d30c53a6de7904922153843a212474526f07e"
+     ],
+     "validator_votes": [
+      1,
+      3,
+      1,
+      3,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "IDLE",
+      "AGREE",
+      "IDLE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 106,
+   "at": "2026-12-18 18:09:46",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "Appropriate physician supervision of the sleep test",
+     "Sleep test ordered by the beneficiary's treating physician (C3 partially covers but supervision is separate)",
+     "12-week period limit on initial coverage",
+     "Subsequent coverage only for those who benefit during the initial 12 weeks"
+    ],
+    "why": {
+     "C1": "Policy says CPAP is covered when used in adult patients with OSA.",
+     "C2": "Policy says positive OSA diagnosis must include a clinical evaluation.",
+     "C3": "Policy lists accepted test types and physician ordering; rule matches.",
+     "C4": "Policy says AHI or RDI greater than or equal to 15 events per hour; rule matches.",
+     "C5": "Policy says AHI or RDI greater than or equal to 5; rule matches lower bound.",
+     "C6": "Policy says AHI or RDI less than or equal to 14; rule matches upper bound.",
+     "C7": "Policy lists these exact symptoms/conditions; rule matches without reversal or narrowing.",
+     "LOGIC": "Policy offers two alternatives (AHI/RDI >=15 OR 5-14 with symptoms); rules use ANY for the alternatives and ALL within the second branch.",
+     "SERVICES": "Policy covers CPAP for initial 12-week period; service listed matches."
+    }
+   }
+  },
+  {
+   "label": "real-NCD-100.1-v2",
+   "group": "REAL",
+   "expected": "ACCEPTED",
+   "got": "ACCEPTED",
+   "tx": "0x38c3e221c1a8e851acc8122301d8fbe03d1b77bf33fb9b0202db6ce46b841904",
+   "evm_tx": "0x38c3e221c1a8e851acc8122301d8fbe03d1b77bf33fb9b0202db6ce46b841904",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 3,
+    "policy": "demo-plan/NCD-100.1-v2",
+    "text_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "rounds": {
+    "num_of_initial_validators": 5,
+    "rotation_count": 0,
+    "leader_only": false,
+    "appealed": false,
+    "config_rotation_rounds": 0,
+    "last_round": {
+     "round": "0",
+     "leader_index": "0",
+     "votes_committed": "5",
+     "votes_revealed": "5",
+     "appeal_bond": "0",
+     "rotations_left": "0",
+     "result": 1,
+     "round_validators": [
+      "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1"
+     ],
+     "validator_votes_hash": [
+      "0xc6a1dff829464be0d52f7f81f84b3f2fcef6303e4e78968c2ed02182214cbe15",
+      "0x3c308f3e74ff9a4d003074007f05fbfa08fc0642aacb3a78fa6784ccc0fa91d5",
+      "0xc2d6034f8bd4128aedc66e5af48dd11dff6a705b411f1d7a303ccf2ccffa40b9",
+      "0xb83cb3eee4444ca9a750b58326b0188628cae82f8b69654bf7378868eba7ef97",
+      "0xb6c07e854a6a4d9706bdcdd9c7b604744b9294ce68078afa3675d4f117c903df"
+     ],
+     "validator_votes": [
+      1,
+      1,
+      3,
+      4,
+      1
+     ],
+     "validator_votes_name": [
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "DISAGREE",
+      "AGREE"
+     ]
+    }
+   },
+   "seconds": 25,
+   "at": "2026-12-18 18:10:12",
+   "stored": {
+    "accepted": true,
+    "not_registered": [
+     "Covered procedures effective February 21, 2006",
+     "Type 2 diabetes recognition effective February 12, 2009"
+    ],
+    "why": {
+     "C1": "Matches the policy\u2019s inclusive BMI threshold of 35; the listed names and units describe the same measure.",
+     "C2": "Requires at least one obesity-related co-morbidity and correctly includes type 2 diabetes; examples retain the obesity-related requirement.",
+     "C3": "Requires prior unsuccessful medical treatment for obesity, matching the policy.",
+     "LOGIC": "ALL requires the three stated clinical coverage conditions together: BMI threshold, an obesity-related co-morbidity, and prior unsuccessful medical treatment.",
+     "SERVICES": "Each listed procedure is explicitly nationally covered; none is among the excluded procedures."
+    }
+   }
+  }
+ ],
+ "started": "2026-12-18 18:07:20",
+ "contract": "0xcE1755f5769556bd10aAb0C02B018C008F70f123",
+ "deploy_tx": "0xcaf31987cb602abe6a53ca7f94dc302d0c235cc5bf4a8e6c7065848675fd380a",
+ "finished": "2026-12-18 18:10:13"
+}
