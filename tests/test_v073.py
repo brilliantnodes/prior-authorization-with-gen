@@ -155,3 +155,30 @@ def test_the_plan_after_the_result_does_not_hide_it():
     r = judge(CPAP3, cpap_case(note), cpap_answer("22", "AHI 22 events per hour", reads="EXACT",
                                                   C8={"status": "MET", "quote": "ordered by Dr. Lee"}))[0]
     assert items(r)["C4"]["truth"] is True
+
+
+# ------------------------------------------------------------------ steward simulation 4 (v0.7.5): a split list of rules
+
+SYM = "documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia"
+CV = "documented hypertension, ischemic heart disease, or history of stroke"
+
+
+def cpap_split(logic, parts=(CV,)):
+    raw = copy.deepcopy(policy_raw("NCD-240.4-v3"))
+    raw["id"] = "cpap-split-test"
+    next(c for c in raw["criteria"] if c["id"] == "C7").update(policy_quote=SYM)
+    for k, q in enumerate(parts):
+        raw["criteria"].append({"id": f"C{9 + k}", "kind": "FACT", "policy_quote": q, "ask": "The note documents it."})
+    raw["logic"] = logic
+    return raw
+
+
+def test_a_rule_after_with_cannot_become_its_own_alternative():
+    refused(cpap_split({"all": ["C1", "C2", "C3", "C8", {"any": ["C4", {"all": ["C5", "C6", "C7"]}, "C9"]}]}))
+
+
+def test_a_list_ending_in_or_is_one_set_of_alternatives():
+    parts = ("documented hypertension", "ischemic heart disease", "history of stroke")
+    for inner in ({"all": ["C9", {"any": ["C10", "C11"]}]}, {"any": [{"all": ["C9", "C10"]}, "C11"]}):
+        refused(cpap_split({"all": ["C1", "C2", "C3", "C8", {"any": ["C4", {"all": ["C5", "C6", {"any": ["C7", inner]}]}]}]},
+                           parts))

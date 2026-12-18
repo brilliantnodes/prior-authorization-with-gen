@@ -51,7 +51,7 @@ import math
 import re
 import unicodedata
 
-VERSION = "prior-authorization-with-gen v0.7.4 (18 Dec 2026)"
+VERSION = "prior-authorization-with-gen v0.7.5 (18 Dec 2026)"
 VERDICTS = ("COVERED", "NOT_COVERED", "MISSING_INFO", "CANNOT_JUDGE")
 FACT_STATUSES = ("MET", "NOT_MET", "NOT_DOCUMENTED", "CONFLICTING")
 NUMBER_STATUSES = ("FOUND", "NOT_DOCUMENTED", "CONFLICTING")
@@ -1254,6 +1254,36 @@ def check_alternatives(text_f: str, crits: list, logic) -> None:
         bare_or = re.search(r"\bor\b", gap) and not re.search(r"\b(?:and|but)\b|;|:|\.\s|\n", gap)
         if (led_by_or or bare_or) and logic_join(logic, x, y) != "any":
             raise ValueError(f"{x} and {y}: the policy words join them with \"or\", so the logic must too (ANY)")
+    # v0.7.5 (steward simulation 4): a list "a, b, or c" split into rules is one set of alternatives: every member is a
+    # direct part of one ANY; and the rules quoted after "with" in a clause join the bound before "with" by ALL
+    def parent(cid):
+        p = _logic_path(logic, cid)
+        return p[-1] if p else None
+    run = [order[0]] if order else []
+    runs = []
+    for prev, cur in zip(order, order[1:]):
+        gap = text_f[prev[1]:cur[0]] if cur[0] > prev[1] else ""
+        if re.fullmatch(r"[\s,]*(?:(?:either\s+)?or[\s,]*)?", gap) and "," in gap + " or" and not re.search(r";|:|\.\s|\n", gap):
+            run.append(cur)
+        else:
+            runs.append(run)
+            run = [cur]
+    runs.append(run)
+    for r in runs:
+        gaps = [text_f[u[1]:v[0]] if v[0] > u[1] else "" for u, v in zip(r, r[1:])]
+        if len(r) >= 3 and gaps and re.search(r"\bor\b", gaps[-1]) and all("," in g for g in gaps[:-1]):
+            ps = {parent(m[2]) for m in r}
+            if len(ps) != 1 or next(iter(ps))[1] != "any":
+                raise ValueError("the list " + ", ".join(m[2] for m in r) + " is one set of alternatives in the policy "
+                                 "words: all must be parts of one ANY")
+    for k, (x0, x1, x) in enumerate(order[:-1]):
+        y0 = order[k + 1][0]
+        if re.match(r"[\s,]*with\b", text_f[x1:y0] if y0 > x1 else ""):
+            end = re.search(r";|:|\.\s|\n", text_f[x1:])
+            stop = x1 + end.start() if end else len(text_f)
+            for z0, z1, z in order[k + 1:]:
+                if z0 < stop and logic_join(logic, x, z) != "all":
+                    raise ValueError(f"{z} is quoted after \"with\" on {x}'s bound: the logic must join them with ALL")
 
 
 # The five measures code reads in a note, with code's own names, units and reading rules. A plan's NUMBER rule names one
