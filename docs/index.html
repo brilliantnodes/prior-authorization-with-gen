@@ -97,6 +97,16 @@
             <tr><td>Wrong rules only the models can see (a non-covered service, a reversed, a widened and a dropped requirement)</td><td>refused</td><td class="yes">4 of 4</td></tr></table>
           <p class="small">A simulated steward review then found four more gaps (a ".90" policy number, validators accepting a different first review, a stored value that dropped a "&lt;", the try page on the old contract); v0.7.1 fixes all four.</p>
         </div>
+        <div class="run">
+          <h4>Try page check · v0.7.4 · 18 samples</h4>
+          <p class="small">18 December 2026, after three more simulated steward reviews (v0.7.2 to v0.7.5; the fourth found nothing a steward would reject). Pre-registered, each review sent once, development cases (not blind).</p>
+          <table><tr><th></th><th>Result</th></tr>
+            <tr><td>Right verdict, agreed</td><td class="yes">15 of 18</td></tr>
+            <tr><td>No agreement, sent to a person</td><td>3 (the leader's model gave no usable answer twice, and left numbers unread once; every voting validator refused it)</td></tr>
+            <tr><td>Wrong payments</td><td class="yes">0</td></tr>
+            <tr><td>Wrong denials</td><td class="yes">0</td></tr></table>
+          <p class="small">v0.7.5 changes registration only: a list of rules ending in "or" must stay one set of alternatives, and rules after "with" join their bound.</p>
+        </div>
       </div>
       <p class="small">Full tables, errata and every transaction: <a href="https://github.com/brilliantnodes/prior-authorization-with-gen/blob/main/eval/RESULTS.md">eval/RESULTS.md</a>.</p>
     </section>
@@ -107,7 +117,7 @@
         <li><b>The word lists cannot be complete.</b> Each review found new wordings, and the live check found one more that paid. The second reader lowers the chance that a new wording pays; it is not a proof.</li>
         <li><b>It is strict on purpose.</b> About a third of ordinary wordings tested (53 of 145) are not read and cost an addendum or a human review.</li>
         <li><b>Agreement is by majority.</b> A review is accepted by a majority of the validators that vote, not by all of them. Each must agree on the whole record, so reviews read differently go to the human reviewer more often.</li>
-        <li><b>The registration check is partly an Artificial Intelligence Agent reading.</b> Code checks numbers, bounds, measures, ranges, negations and alternatives; whether a question, a service or a left-out condition matches the words is judged by the validators' models. A refused registration can be sent again. The strict reader also refuses some correct wordings ("35 minimum", ".90").</li>
+        <li><b>The registration check is partly an Artificial Intelligence Agent reading.</b> Code checks numbers, bounds, measures, ranges, negations and alternatives; whether a question, a service or a left-out condition matches the words is judged by the validators' models. A refused registration can be sent again. The models are also noisy here: on three deployments our real CPAP policy was accepted at the first send once. The strict reader also refuses some correct wordings ("35 minimum", ".90").</li>
         <li><b>Not blind since the first run.</b> The later checks were written by the person who wrote the code. A fair test of the current version needs new cases from someone who has not seen it.</li>
         <li><b>Validators read what the note says.</b> They cannot tell a true note from a false one, and the visit date is the provider's own statement.</li>
         <li><b>Real use needs privacy and regulation.</b> Notes would have to stay off chain (for example only hashes on chain), with a regulatory review and policies kept current.</li>

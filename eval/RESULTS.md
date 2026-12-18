@@ -362,3 +362,36 @@ v0.5.1 wrong payment "AHI 17 events per hour on the preliminary read", now MISSI
 
 Deployment of the v0.7.3 try contract (`runs/try-v073`): the CPAP policy's first library registration was not accepted
 (the leader's model returned no rules list); it was sent once more, before the check below, and accepted.
+
+### Try page check of v0.7.3 (`runs/check-v073-try`)
+
+Pre-registration `eval/PREREGISTRATION-v073-try.md`, try contract `0xA06C234F52D660D7E62626aa5944496B3051EFD7`: 11
+right, 7 with no agreement (escalated), 0 wrong payments, 0 wrong denials. The leaders' stored records show that in
+at least four of the seven the leader's own model left numbers unread (for example both formula rules of
+dev-lung-01), so validators that read them correctly refused the leader. The validators then printed nothing about
+why, so v0.7.4 makes each validator print which criteria it disagreed on, and asks the evidence question more fairly
+for findings with several parts (a sentence may show some of them; a negated, other-person, hypothetical, past,
+template or unrelated sentence still fails).
+
+### Try page check of v0.7.4 (`runs/check-v074-try`)
+
+Pre-registration `eval/PREREGISTRATION-v074-try.md`, try contract `0x1593713AD1292e94E4Dcb92ac96be1704082c6ba` (its
+CPAP library registration was not accepted the first time, validators' models disagreeing, and was sent once more
+before the run): **15 right, 3 with no agreement (escalated), 0 wrong payments, 0 wrong denials.** The validators' own
+logs (measure D) show why the three failed: in dev-cpap-02 and dev-cpap-03 the leader's model returned no usable
+answer (CANNOT_JUDGE), and in dev-lung-04 the leader left five criteria unread; every validator that voted read the
+note correctly and refused. No review failed because of the evidence check.
+
+### Steward simulation 4 and v0.7.5
+
+A fourth fresh reviewer (on v0.7.4) found no must-fix item: no input where honest models and code pay, deny or store
+something the words do not say, and no validator accepting a record other than its own. It found two weaker items in
+registration, one cause: a plan splitting CPAP's "documented hypertension, ischemic heart disease, or history of
+stroke" into three rules could group them as "hypertension AND (heart disease or stroke)", or make the list an
+alternative of its own with no AHI needed; only the validators' registration vote stood behind it. v0.7.5 refuses
+both in code: a list ending in "or" must be one set of alternatives under one ANY, and rules quoted after "with" join
+the bound before it by ALL (`tests/test_v073.py`). Left as a limit: code also refuses the faithful split reading
+ANY(symptoms, hypertension, heart disease, stroke), so such a plan must keep the list in one rule, as the library
+policy does. v0.7.5 changes registration only; the review path measured above is unchanged.
+
+The try page runs v0.7.5 at `0x13a48C1499D87cea62851aCE6f663DaE30Fd8190` (`runs/try-v075`; its CPAP library registration was again accepted only on the second send). Registration by the validators' models is the weakest live step: on three deployments the real CPAP policy was accepted at the first send once in three. It fails closed (nothing is registered), and a visitor's plan reuses the library's accepted check.

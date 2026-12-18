@@ -41,7 +41,8 @@ when the records were in fact enough
 3. **Review.** Each validator's own Artificial Intelligence Agent reports, per criterion, a status and the note's
    exact words. Code then:
    - checks every quote is in the note (a quote may not start right after a sign such as "<" or "-", or inside a
-     number, and may hold no invisible character), and stores only text it has checked;
+     number, and may hold no invisible character); the evidence stored for a finding is the note's whole sentence
+     (lower-cased and normalised), never a piece cut out of it;
    - reads every number **and the sign written with it from the note itself**, and stores code's own reading as the
      value (`AHI <5` is stored as `<5`; a model value whose sign contradicts the note, such as ">5" or "-5", makes the
      number unknown), with **two readers that must agree**. Code reads a number only in two plain forms, the
@@ -68,6 +69,9 @@ when the records were in fact enough
 5. **Agreement:** a validator accepts the leader's result only if it is the validator's own in full: the same
    verdict, the same deciding criteria, and for every criterion the same truth, the same number read and the same kind
    of unknown (since v0.7.1: the first review's record decides what an addendum may change, so all of it is bound).
+   Since v0.7.3 the evidence sentence is bound too: if the leader cites another sentence than the validator, the
+   validator's own model must say the leader's sentence shows the finding. A number code does not read is stored
+   blank (`V_UNREAD`), with nothing the model wrote.
    The leader's stored record must also re-check in code. A review is accepted by a **majority of the
    validators that vote** (on Studio, 3 or 4 of the 5 chosen usually vote), not by all of them.
 6. **One review, one leader.** Only the provider or the plan can ask for a review, within 15 minutes of the case (or
@@ -114,7 +118,14 @@ widened treatment question and a dropped symptom requirement refused by the vali
 runs before it found that our own v2 rules were narrower or looser than the words in four places, now fixed in the
 v3 policies. A simulated steward review then found four more ways a steward could reject v0.7 (a ".90" policy
 number, validators accepting a first review that differs from their own, stored evidence that drops a "<", the try
-page on the old contract); v0.7.1 fixes all four. Full tables, errata and the review findings:
+page on the old contract); v0.7.1 fixes all four. Three more simulated steward reviews followed (v0.7.2 to v0.7.5):
+they hold the logic to the policy's words in code (rules joined by "or" are alternatives, a list ending in "or" is
+one set of alternatives), refuse rules of another time or that end coverage, keep each measure's reader to its own
+name and unit, store a finding's whole sentence, and read status words ("preliminary", "draft", "unsigned") and
+list headers around a number. The fourth found nothing a steward would reject. **Pre-registered try page check of
+v0.7.4** (18 samples, each sent once): 15 right, 3 escalated to a person (two where the leader's model gave no
+usable answer, one where it left numbers unread; every voting validator refused it), 0 wrong payments, 0 wrong
+denials. Full tables, errata and the review findings:
 [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Policies in this demo
