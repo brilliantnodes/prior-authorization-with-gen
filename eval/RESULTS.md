@@ -303,3 +303,62 @@ It also found weaker issues, fixed: plan-written questions and titles now get th
 the policy text; ANY must join alternatives the words offer with "or"; a SERVICE verdict supports only a denial that
 cites SERVICE; the try page no longer marks a review as sent when a click sent nothing. Left as limits (README): a
 refused registration can be sent again; an addendum's unlabelled first line is not read.
+
+### Try page check of v0.7.1 (`runs/check-v071-try`)
+
+Pre-registration `eval/PREREGISTRATION-v071-try.md`. The try page's 18 development samples, each reviewed once with no
+leader rotations on the try contract `0x8b3c…D8a5`: 14 right, 4 with no agreement (dev-lung-02, dev-lung-04,
+dev-cpap-04, dev-cpap-05; escalated to the plan's person), 0 wrong payments, 0 wrong denials. The runner process
+stopped during the escalation wait; `tools/try_live.py --finish` sent the missing escalations once, from the log.
+
+### Steward simulation 2 and v0.7.2
+
+A second fresh reviewer, given every steward comment and the portal rules, found three must-fix items in v0.7.1:
+a FACT quote could leave out its sentence's "Denies"; "AHI 17 on the preliminary read" (a live wrong payment of
+v0.5.1) was still read as the patient's value; an unknown number could store a sign the model wrote (">5" beside
+"AHI <5"). It also found eight weaker issues (retired or exclusion sentences, joins read from an "or" inside a measure
+name, units a plan could add to a reader). v0.7.2 fixed all of them (`tests/test_v072.py`): measures are read by
+code-owned readers a plan names but cannot change, and many more status, time and person words make a number unknown.
+
+### Try page check of v0.7.2 (`runs/check-v072-try`)
+
+Pre-registration `eval/PREREGISTRATION-v072-try.md`, try contract `0x2b790199cB0F00227DC6D74Da5CEeED6a1A43fB4`, same
+samples and protocol: 15 right, 3 with no agreement (dev-cpap-02, dev-cpap-04, dev-bari-01; escalated), 0 wrong
+payments, 0 wrong denials. The runner stopped once after handing over dev-bari-06's review; `--finish` recovered that
+review from its logged hash (not resent: FINALIZED, COVERED, paid) and sent the escalations once.
+
+### Steward simulation 3 and v0.7.3
+
+A third fresh reviewer found two must-fix items in v0.7.2, both about what the record stores:
+
+1. A negated finding written in other ways ("Hypertension: no.", "(-)", "never been diagnosed", "Non-diabetic.", a
+   roommate's condition, a "negative for:" list) could be stored as the evidence for that finding.
+2. A number code did not read still stored digits the model wrote ("55" beside "AHI <5") and its reading.
+
+and four weaker ones: the logic was not held to the words by code (an ANY branch could absorb the rules after it, or
+ALL could join "current smoker or quit within 15 years"); retired-rule and exclusion sentences in new forms
+("Previously, coverage required ...", "Coverage ends at ..."); a reader accepting another measure's threshold by its
+unit ("oxygen desaturation index of at least 10 per hour" as the AHI, "aged under 18 months"); and status, person or
+treatment words outside the number's own sentence ("AHI 17 events per hour. Preliminary read.", a list header
+"Brother's sleep study:").
+
+v0.7.3 (`tests/test_v073.py`):
+
+- The evidence stored for a FACT finding is the note's whole sentence, never a piece of it. Validators bind it; when
+  the leader and a validator cite different sentences, the validator's own model must say the leader's sentence shows
+  the finding (`evidence_prompt`), or the leader is refused.
+- A number code does not read is stored blank, with the code `V_UNREAD`: no value, reading or formula the model wrote.
+- Code holds the logic to the words: rules the words join by "or" must be alternatives; no other rule may be quoted
+  inside an ANY's span; inside it, rules in different clauses must be joined by "or".
+- A threshold's sentence must state coverage in the present tense ("are covered", "must meet"); a sentence of another
+  time or one that ends coverage is refused; each reader refuses another measure's name or unit at the threshold.
+- The note reader also checks the next sentence and the list header, and status words anywhere in the note
+  ("preliminary", "draft", "unsigned", "auto-scored", ...) leave a current value (AHI, BMI, age) unknown.
+
+Every reproducer of simulation 3 stops reproducing; its 26 note wordings are all read as unknown (v0.7.2: 25 known);
+all 22 retired or exclusion sentences and all 5 other-measure thresholds are refused; the real policies still
+register. Replaying every stored live leader answer (v0.5 to v0.7.2 runs) through v0.7.3 changes one result, the
+v0.5.1 wrong payment "AHI 17 events per hour on the preliminary read", now MISSING_INFO. 795 tests.
+
+Deployment of the v0.7.3 try contract (`runs/try-v073`): the CPAP policy's first library registration was not accepted
+(the leader's model returned no rules list); it was sent once more, before the check below, and accepted.
