@@ -1,0 +1,88 @@
+{
+ "tag": "try-v074",
+ "contract": "0x1593713AD1292e94E4Dcb92ac96be1704082c6ba",
+ "deploy_tx": "0xefe9fd7bc9a7efc6538b113a68e6b9abc508ad2571b9503c156375d5fd7556a2",
+ "deploy_status": "ACCEPTED",
+ "steps": [
+  {
+   "step": "create_plan library",
+   "tx": "0xf0bc52159d2f397927183e727a32b9f0dcce3a61e28c7ad63f1bbae594ae9c5b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS"
+  },
+  {
+   "step": "add_policy NCD-210.14-v3",
+   "tx": "0x36c109be2caba97249be99b9da6450dbbbb7754c2d8ea93842ae232adcc03041",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "library/NCD-210.14-v3",
+    "text_sha256": "d8841714fab31e08a1a2d865a440cd71872d087facd5fd5992b5c236175d5d98"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle"
+   }
+  },
+  {
+   "step": "add_policy NCD-240.4-v3",
+   "tx": "0xd28802d9643808963f48c69ad02078a40dc6996b9b1a4a79e7a9e574504da156",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "library/NCD-240.4-v3",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   }
+  },
+  {
+   "step": "add_policy NCD-100.1-v2",
+   "tx": "0x49b5b3b5607f3384d355dc60c1cefd909b39d709a38a962937026a6c98622b76",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 3,
+    "policy": "library/NCD-100.1-v2",
+    "text_sha256": "dc6d50182289c21c14043fba83c7ffd5c8861af6498ee7519388793e95ce0f00"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  },
+  {
+   "step": "add_policy NCD-240.4-v3 (second send: the first was not accepted)",
+   "tx": "0xf4792d3759237169cc072debb76f4df852f509e389838cd6f0ffe4ae52c1cadf",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "criteria": 8,
+    "policy": "library/NCD-240.4-v3",
+    "text_sha256": "9df5c9075ce5c3427a481b522cf8b332585c2d40061cfcbeb4b054e0a0fe7b00"
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   }
+  }
+ ],
+ "started": "2026-12-18 21:28:00",
+ "finished": "2026-12-18 21:30:57"
+}
