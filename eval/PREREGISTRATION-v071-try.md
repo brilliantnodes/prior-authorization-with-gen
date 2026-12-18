@@ -19,8 +19,8 @@ the samples the try page offers.
   development cases as the try page shows them (CPAP notes add physician supervision of the sleep test, five lung
   notes say "diagnosis and treatment"; see `tools/web_data.py`). Policies: `web/src/policies.json` (SHA-256
   `70f7386c129e63ab86471abf96eb668808a5e641c3174f3adb883a817cbab431`).
-- Expected verdict of each sample: its label in `eval/cases-dev.json` (12 COVERED, 2 NOT_COVERED, 2 MISSING_INFO for
-  CPAP and bariatric, 6 COVERED for lung; 14 COVERED, 2 NOT_COVERED, 2 MISSING_INFO in all). These are the
+- Expected verdict of each sample: its label in `eval/cases-dev.json` (lung 6 COVERED; CPAP 3 COVERED, 1 NOT_COVERED, 2 MISSING_INFO;
+  bariatric 5 COVERED, 1 NOT_COVERED; 14 COVERED, 2 NOT_COVERED, 2 MISSING_INFO in all). These are the
   development cases: the prompt was tuned on them, so this run is **not** a blind test. The held-out record is
   `heldout-1` (v0.1) and is not repeated here.
 
