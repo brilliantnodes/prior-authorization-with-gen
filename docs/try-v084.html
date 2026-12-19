@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prior Authorization with Gen · try it on GenLayer Studio</title>
+  <meta name="description" content="Try Prior Authorization with Gen on GenLayer Studio: the clinic types the measurements, code checks them against the note and does every sum, GenLayer validators answer only yes, no or unclear, and escrowed test GEN moves on the verdict.">
+  <link rel="icon" href="./logo-96.png">
+  <script type="module" crossorigin src="./assets/try-v084-DuAOV5P5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/try-v084-CDvNZqFC.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html"><img src="./logo-96.png" alt="" width="30" height="30"><span>Prior Authorization with Gen</span></a>
+      <nav><a href="./index.html">How it works</a><a href="./index.html#results">Results</a><a href="#try">Try it</a><a href="https://github.com/brilliantnodes/prior-authorization-with-gen">Code</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding-bottom:30px">
+    <div class="wrap">
+      <p class="kicker">Try it on GenLayer Studio · synthetic notes · test GEN only</p>
+      <h1>Does this note meet <em>the insurer's own written rules?</em></h1>
+      <p class="lead">You play the health plan, the doctor's office and the human reviewer with one temporary account kept in this browser. Put test GEN in a pool, adopt a real Medicare coverage policy, then ask for a treatment with a made-up clinical note. The office types each measurement (height, weight, breathing events, hours of sleep, age, smoking) with its unit and the words of the note it comes from. Code checks those words are in the note, and does every sum. Each GenLayer validator's Artificial Intelligence Agent answers only yes, no or unclear. Anything unclear goes to a person.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <p class="note">Research demo. Never paste a real patient's note: everything sent here is public on the test network. Not medical advice, not insurance advice, not a coverage decision.</p>
+
+    <section id="try">
+      <div class="grid2">
+        <div class="card">
+          <h3>1 · Your account</h3>
+          <div class="acct"><div><b>Address</b> <span class="small" id="addr">no account yet</span></div>
+            <div class="row"><button type="button" id="btn-acct">Create</button><button type="button" class="secondary" id="btn-fund">Get 20 test GEN</button></div>
+            <div class="small" id="bal"></div></div>
+          <p class="error" id="acct-error" hidden></p>
+        </div>
+        <div class="card">
+          <h3>2 · Your health plan</h3>
+          <p class="small">Three steps, each one transaction: create the plan with a pool of 5 test GEN (you are its human reviewer), adopt the chosen policy from the contract's fixed library (its words cannot be changed), and register yourself as a provider.</p>
+          <label class="small" for="policy">Policy</label>
+          <select id="policy"></select>
+          <p class="small" id="policy-line"></p>
+          <div class="row"><button type="button" id="btn-plan">Set up the plan</button></div>
+          <p class="small" id="plan-line"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3 · Ask for a treatment</h3>
+        <div class="grid2" style="margin:0">
+          <div>
+            <label class="small" for="sample">Start from a synthetic note</label>
+            <select id="sample"></select>
+            <label class="small" for="service">Service</label>
+            <select id="service"></select>
+            <label class="small" for="vdate">Visit date</label>
+            <input id="vdate" type="text" value="2026-11-20">
+            <label class="small" for="denial">The insurer's denial (optional): the criterion it says is not met</label>
+            <select id="denial"></select>
+            <p class="small">Amount held from the pool for this request: 1 test GEN.</p>
+          </div>
+          <div>
+            <label class="small" for="note">Clinical note (edit it: try removing a fact, or adding a second weight)</label>
+            <textarea id="note" style="min-height:260px"></textarea>
+          </div>
+        </div>
+        <h4 style="margin:18px 0 4px">Typed values</h4>
+        <p class="small">Type each number in digits, pick its unit, and copy the words of the note where it stands (for example "weight 119.5 kg"). Code refuses the case if the number is not written that way in those words. If the note gives a different value elsewhere, or a figure that does not fit (for example a stated BMI that differs from the height and weight), or the value may be someone else's, the case goes to a person. Leave a value empty if the note does not give it.</p>
+        <div id="fields"></div>
+        <div class="row"><button type="button" id="btn-open">Open the case</button><button type="button" class="go" id="btn-review" disabled>Ask the validators</button><button type="button" class="secondary" id="btn-base" disabled>Ask one model (baseline)</button></div>
+        <p class="small">A case must be reviewed within 15 minutes of opening. This page sends one review per case, proposed by one leader with no rotations; the contract itself only limits reviews to the window (it cannot count a review the validators did not settle). If the validators do not agree, escalate the case to the human reviewer (you) after the 15 minutes. The visit date must be within the last year.</p>
+      </div>
+
+      <div class="card" id="life" hidden>
+        <h3>Transaction</h3>
+        <p id="life-what"></p>
+        <p class="small" id="life-hash"></p>
+        <ol class="steps" id="steps"></ol>
+        <p id="life-note"></p>
+        <div id="life-votes" class="small"></div>
+      </div>
+
+      <div class="card">
+        <div class="row between"><h3>4 · Your cases</h3><button type="button" class="secondary" id="btn-refresh">Refresh</button></div>
+        <div id="cases"><p class="small">Open a case to see it here.</p></div>
+      </div>
+      <p class="small" id="contract-line"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap small">Synthetic notes only. Policies: Medicare National Coverage Determinations (public domain), copied word for word into the contract. Version 0.8.4. Test GEN only on GenLayer Studio. Built by Brilliant Nodes.</div>
+  </footer>
+</body>
+</html>
