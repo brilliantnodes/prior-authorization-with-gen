@@ -1,0 +1,266 @@
+{
+ "NCD-100.1-v3": {
+  "title": "Medicare NCD 100.1: Bariatric Surgery for Co-Morbid Conditions Related to Morbid Obesity, national coverage (B, C)",
+  "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=57",
+  "text": "B. Nationally Covered Indications\n\nEffective for services performed on and after February 21, 2006, Open and laparoscopic Roux-en-Y gastric bypass (RYGBP), open and laparoscopic Biliopancreatic Diversion with Duodenal Switch (BPD/DS) or Gastric Reduction Duodenal Switch (BPD/GRDS), and laparoscopic adjustable gastric banding (LAGB) are covered for Medicare beneficiaries who have a body-mass index ≥ 35, have at least one co-morbidity related to obesity, and have been previously unsuccessful with medical treatment for obesity.\n\nEffective for services performed on and after February 12, 2009, the Centers for Medicare & Medicaid Services (CMS) determines that Type 2 diabetes mellitus is a co-morbidity for purposes of this NCD.\n\nC. Nationally Non-Covered Indications\n\nTreatments for obesity alone remain non-covered.\n\nThe following bariatric surgery procedures are non-covered for all Medicare beneficiaries:\n\nOpen adjustable gastric banding;\n\nOpen sleeve gastrectomy;\n\nLaparoscopic sleeve gastrectomy (prior to June 27, 2012);\n\nOpen and laparoscopic vertical banded gastroplasty;\n\nIntestinal bypass surgery; and,\n\nGastric balloon for treatment of obesity.\n",
+  "services": [
+   "RYGBP_OPEN",
+   "RYGBP_LAPAROSCOPIC",
+   "BPD_DS_OPEN",
+   "BPD_DS_LAPAROSCOPIC",
+   "LAGB_LAPAROSCOPIC"
+  ],
+  "service_names": {
+   "RYGBP_OPEN": "open Roux-en-Y gastric bypass",
+   "RYGBP_LAPAROSCOPIC": "laparoscopic Roux-en-Y gastric bypass",
+   "BPD_DS_OPEN": "open biliopancreatic diversion with duodenal switch",
+   "BPD_DS_LAPAROSCOPIC": "laparoscopic biliopancreatic diversion with duodenal switch",
+   "LAGB_LAPAROSCOPIC": "laparoscopic adjustable gastric banding"
+  },
+  "fields": [
+   "height",
+   "weight"
+  ],
+  "criteria": [
+   {
+    "id": "C1",
+    "kind": "MEASURE",
+    "measure": "bmi",
+    "op": ">=",
+    "threshold": "35",
+    "ask": "Body-mass index, computed by code from the typed height and weight (kg / m2), is at least 35.",
+    "policy_quote": "body-mass index ≥ 35"
+   },
+   {
+    "id": "C2",
+    "kind": "FACT",
+    "ask": "The patient has at least one co-morbidity related to obesity (type 2 diabetes counts; examples: hypertension, obstructive sleep apnea, osteoarthritis of a weight-bearing joint).",
+    "policy_quote": "have at least one co-morbidity related to obesity"
+   },
+   {
+    "id": "C3",
+    "kind": "FACT",
+    "ask": "The patient has previously tried medical treatment for obesity (for example a supervised diet, exercise or drug program) without success.",
+    "policy_quote": "have been previously unsuccessful with medical treatment for obesity"
+   }
+  ],
+  "logic": {
+   "all": [
+    "C1",
+    "C2",
+    "C3"
+   ]
+  },
+  "not_encoded": [
+   "The dates in the policy (services on and after 21 February 2006 and 12 February 2009).",
+   "Facility and surgeon requirements outside sections B and C."
+  ]
+ },
+ "NCD-240.4-v4": {
+  "title": "Medicare NCD 240.4: CPAP Therapy for Obstructive Sleep Apnea, initial 12-week period (B)",
+  "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=226",
+  "text": "B.   Nationally Covered Indications\n\nEffective for claims with dates of service on and after March 13, 2008, the Centers for Medicare & Medicaid Services (CMS) determines that CPAP therapy when used in adult patients with OSA is considered reasonable and necessary under the following situations:\n\nThe use of CPAP is covered under Medicare when used in adult patients with OSA. Coverage of CPAP is initially limited to a 12-week period to identify beneficiaries diagnosed with OSA as subsequently described who benefit from CPAP. CPAP is subsequently covered only for those beneficiaries diagnosed with OSA who benefit from CPAP during this 12-week period.\n\nThe provider of CPAP must conduct education of the beneficiary prior to the use of the CPAP device to ensure that the beneficiary has been educated in the proper use of the device. A caregiver, for example a family member, may be compensatory, if consistently available in the beneficiary's home and willing and able to safely operate the CPAP device.\n\nA positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive:\nattended PSG performed in a sleep laboratory; or\nunattended HST with a Type II home sleep monitoring device; or\nunattended HST with a Type III home sleep monitoring device; or\nunattended HST with a Type IV home sleep monitoring device that measures at least 3 channels.\n\nThe sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.\n\nAn initial 12-week period of CPAP is covered in adult patients with OSA if either of the following criterion using the AHI or RDI are met:\nAHI or RDI greater than or equal to 15 events per hour, or\nAHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke.\n\nThe AHI or RDI is calculated on the average number of events of per hour. If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.\n\nApnea is defined as a cessation of airflow for at least 10 seconds. Hypopnea is defined as an abnormal respiratory event lasting at least 10 seconds with at least a 30% reduction in thoracoabdominal movement or airflow as compared to baseline, and with at least a 4% oxygen desaturation.\n",
+  "services": [
+   "CPAP_INITIAL_12_WEEKS"
+  ],
+  "service_names": {
+   "CPAP_INITIAL_12_WEEKS": "continuous positive airway pressure (CPAP) therapy, initial 12-week period"
+  },
+  "fields": [
+   "index_events",
+   "index_hours"
+  ],
+  "criteria": [
+   {
+    "id": "C1",
+    "kind": "FACT",
+    "ask": "The patient is an adult diagnosed with obstructive sleep apnea (OSA).",
+    "policy_quote": "The use of CPAP is covered under Medicare when used in adult patients with OSA."
+   },
+   {
+    "id": "C2",
+    "kind": "FACT",
+    "ask": "The diagnosis includes a clinical evaluation (history and examination by a clinician).",
+    "policy_quote": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation"
+   },
+   {
+    "id": "C3",
+    "kind": "FACT",
+    "ask": "The sleep test was of an accepted type: attended polysomnography (PSG) in a sleep laboratory, or an unattended home sleep test (HST) with a Type II or Type III device, or a Type IV device measuring at least 3 channels. Judge only the type of test here; who ordered and supervised it is C8, and the result is judged by the AHI criteria.",
+    "policy_quote": "attended PSG performed in a sleep laboratory"
+   },
+   {
+    "id": "C4",
+    "kind": "MEASURE",
+    "measure": "ahi",
+    "op": ">=",
+    "threshold": "15",
+    "ask": "The AHI or RDI, computed by code from the typed number of events and hours (events per hour; under 2 hours the events are divided by 2), is at least 15.",
+    "policy_quote": "AHI or RDI greater than or equal to 15 events per hour"
+   },
+   {
+    "id": "C5",
+    "kind": "MEASURE",
+    "measure": "ahi",
+    "op": ">=",
+    "threshold": "5",
+    "ask": "The same computed AHI or RDI is at least 5.",
+    "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour"
+   },
+   {
+    "id": "C6",
+    "kind": "MEASURE",
+    "measure": "ahi",
+    "op": "<=",
+    "threshold": "14",
+    "gap_to": "15",
+    "ask": "The same computed AHI or RDI is at most 14 (a value above 14 and below 15 is in neither band: a person decides).",
+    "policy_quote": "AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour"
+   },
+   {
+    "id": "C7",
+    "kind": "FACT",
+    "ask": "The note documents at least one of: excessive daytime sleepiness, impaired cognition, a mood disorder, insomnia, hypertension, ischemic heart disease, or a history of stroke.",
+    "policy_quote": "documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke"
+   },
+   {
+    "id": "C8",
+    "kind": "FACT",
+    "ask": "The sleep test was ordered beforehand by the patient's treating physician and was furnished under appropriate physician supervision.",
+    "policy_quote": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision."
+   },
+   {
+    "id": "C9",
+    "kind": "FACT",
+    "ask": "The sleep test scored hypopneas only with at least a 4% oxygen desaturation (the report says so, for example 'AHI (4% rule)' or 'hypopneas scored at 4% desaturation'), or it scored no hypopneas at all.",
+    "policy_quote": "and with at least a 4% oxygen desaturation"
+   }
+  ],
+  "logic": {
+   "all": [
+    "C1",
+    "C2",
+    "C3",
+    "C8",
+    "C9",
+    {
+     "any": [
+      "C4",
+      {
+       "all": [
+        "C5",
+        "C6",
+        "C7"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "not_encoded": [
+   "Education of the beneficiary in the use of the device: the supplier gives it before use, after the request is approved.",
+   "Coverage after the first 12 weeks, and coverage with evidence development (clinical studies).",
+   "The date in the policy (claims on and after 13 March 2008)."
+  ]
+ },
+ "NCD-210.14-v4": {
+  "title": "Medicare NCD 210.14: Lung Cancer Screening with Low Dose Computed Tomography (LDCT), eligibility (B)",
+  "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=364",
+  "text": "B. Nationally Covered Indications\n\nEffective for claims with dates of service on or after February 10, 2022, CMS has determined that the evidence is sufficient to cover, under Medicare Part B, a lung cancer screening counseling and shared decision-making visit, and for appropriate beneficiaries, annual screening for lung cancer with LDCT, as an additional preventive service benefit under the Medicare program, only if all of the following eligibility criteria are met.\n\nBeneficiary Eligibility Criteria\n\nBeneficiaries must meet all of the following eligibility criteria:\n\nAge 50 - 77 years;\nAsymptomatic (no signs or symptoms of lung cancer);\nTobacco smoking history of at least 20 pack-years (one pack-year = smoking one pack per day for one year; 1 pack =20 cigarettes);\nCurrent smoker or one who has quit smoking within the last 15 years; and,\nReceive an order for lung cancer screening with LDCT.\n\nCounseling and Shared Decision-Making Visit\n\nBefore the beneficiary's first lung cancer LDCT screening, the beneficiary must receive a counseling and shared decision-making visit that meets all of the following criteria, and is appropriately documented in the beneficiary's medical records:\n\nDetermination of beneficiary eligibility;\nShared decision-making, including the use of one or more decision aids;\nCounseling on the importance of adherence to annual lung cancer LDCT screening, impact of comorbidities and ability or willingness to undergo diagnosis and treatment; and,\nCounseling on the importance of maintaining cigarette smoking abstinence if former smoker; or the importance of smoking cessation if current smoker and, if appropriate, furnishing of information about tobacco cessation interventions.\n",
+  "services": [
+   "LDCT_LUNG_SCREENING"
+  ],
+  "service_names": {
+   "LDCT_LUNG_SCREENING": "lung cancer screening with low dose computed tomography (LDCT)"
+  },
+  "fields": [
+   "age",
+   "smoking_amount",
+   "smoking_years",
+   "quit_year",
+   "quit_month"
+  ],
+  "criteria": [
+   {
+    "id": "C1",
+    "kind": "MEASURE",
+    "measure": "age",
+    "op": ">=",
+    "threshold": "50",
+    "ask": "The typed age at the visit is at least 50.",
+    "policy_quote": "Age 50 - 77 years"
+   },
+   {
+    "id": "C2",
+    "kind": "MEASURE",
+    "measure": "age",
+    "op": "<=",
+    "threshold": "77",
+    "ask": "The typed age at the visit is at most 77.",
+    "policy_quote": "Age 50 - 77 years"
+   },
+   {
+    "id": "C3",
+    "kind": "FACT",
+    "ask": "The patient has no signs or symptoms of lung cancer (for example no unexplained cough, coughing blood, weight loss or chest pain).",
+    "policy_quote": "Asymptomatic (no signs or symptoms of lung cancer)"
+   },
+   {
+    "id": "C4",
+    "kind": "MEASURE",
+    "measure": "pack_years",
+    "op": ">=",
+    "threshold": "20",
+    "ask": "Pack-years, computed by code from the typed packs (or cigarettes, 20 = 1 pack) per day times the typed years smoked, are at least 20.",
+    "policy_quote": "Tobacco smoking history of at least 20 pack-years"
+   },
+   {
+    "id": "C5",
+    "kind": "FACT",
+    "ask": "The patient currently smokes.",
+    "policy_quote": "Current smoker"
+   },
+   {
+    "id": "C6",
+    "kind": "MEASURE",
+    "measure": "years_since_quit",
+    "op": "<=",
+    "threshold": "15",
+    "ask": "Years since quitting, computed by code from the typed quit year (and month, if typed) and the visit date, are at most 15.",
+    "policy_quote": "one who has quit smoking within the last 15 years"
+   },
+   {
+    "id": "C7",
+    "kind": "FACT",
+    "ask": "The patient has received an order for lung cancer screening with LDCT (an order given, not only discussed).",
+    "policy_quote": "Receive an order for lung cancer screening with LDCT"
+   },
+   {
+    "id": "C8",
+    "kind": "FACT",
+    "ask": "For a first LDCT screening only: a counseling and shared decision-making visit before it, documented in the note, covering eligibility; shared decision-making with one or more decision aids; adherence to annual screening, impact of comorbidities, and ability or willingness to undergo diagnosis and treatment; and staying smoke-free (former smoker) or quitting (current smoker), with cessation information if appropriate. MET also if the note shows this is not the first screening.",
+    "policy_quote": "the beneficiary must receive a counseling and shared decision-making visit"
+   }
+  ],
+  "logic": {
+   "all": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    {
+     "any": [
+      "C5",
+      "C6"
+     ]
+    },
+    "C7",
+    "C8"
+   ]
+  },
+  "not_encoded": [
+   "The yearly frequency of screening and the date in the policy (services on or after 10 February 2022).",
+   "Who may furnish the counseling visit and the reading of the scan (sections outside B)."
+  ]
+ }
+}
